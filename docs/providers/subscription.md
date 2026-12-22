@@ -14,12 +14,34 @@ everything else from the response headers, and re-fetches on an interval.
 | Hysteria2 | `hysteria2://`, `hy2://` | mihomo |
 | TUIC | `tuic://` | mihomo |
 | AnyTLS | `anytls://` | mihomo |
-| AmneziaWG | `awg://`, or a raw `.conf` in the body | awg, mihomo |
-| WireGuard | a raw `.conf` in the body | awg, mihomo |
+| AmneziaWG | `awg://`, `wireguard://` or `wg://` with AmneziaWG parameters, or a raw `.conf` in the body | awg, mihomo |
+| WireGuard | `wireguard://`, `wg://`, or a raw `.conf` in the body | awg, mihomo |
+| SOCKS5 | `socks://`, `socks5://`, `socks5h://` | xray, mihomo |
+| HTTP proxy | `http://`, `https://` | xray |
 
-**Not supported:** `socks://`, `socks5://`, `http://` proxies, `ssr://`, `hysteria://` (version 1 —
-only Hysteria 2 is carried), and `wireguard://`. A WireGuard config arrives as a `.conf`, not as a
-link.
+**Not supported:** `socks4://`, `ssr://` and `hysteria://` (version 1 — only Hysteria 2 is carried).
+
+### Links the client reads like the rest of the field
+
+- **WireGuard:** `wireguard://<private key>@host:port?publickey=…&address=…#name`, as v2rayNG, v2rayN
+  and Hiddify write it. Also read: `privatekey`, `pk`, `peerpublickey`, `pub`, `peerpub`,
+  `presharedkey`, `psk`, `ip`, `localaddress`, `allowedips` (default `0.0.0.0/0, ::/0`), `keepalive`,
+  `mtu`, `dns`, `reserved` (`a,b,c` or base64 of three bytes). Any of `jc`, `jmin`, `jmax`, `s1`–`s4`,
+  `h1`–`h4`, `i1`–`i5` makes it AmneziaWG. A link with non-zero `reserved` runs on mihomo, not the
+  awg engine. The port is required, and no address is assumed when none is given.
+- **SOCKS5:** `socks5://user:pass@host:port#name`; the login may also be base64 of `user:pass`.
+- **HTTP proxy:** `http://user:pass@host:port#name`, or `https://` for a proxy reached over TLS, with
+  `sni` and `pcs` (a pinned certificate) read for `https`. An `https` proxy with `insecure`,
+  `allowInsecure` or `allow_insecure` is refused. HTTP proxies carry no UDP, so they run on xray, which
+  drops UDP rather than sending it outside the tunnel.
+- **The login and the host are never ambiguous.** The login runs up to the last `@`. A login that holds
+  `/` or `@` as written is read only when it is base64 decoding to `user:pass` (SOCKS, HTTP) or to a
+  32-byte key (WireGuard); otherwise the link is refused. Percent-encode `/` and `@` in a plain password.
+- **An `http://` or `https://` line is a server only in a response you vouch for**, one that carries a
+  subscription header or a metadata line, and only in the strict shape: an explicit port, an empty path
+  or `/`, no query but `sni` and `pcs`. Any other such line is read as a page, not a server.
+- Plain `socks5://` and `http://` send the login and every destination in the clear; the client marks
+  such a server as unencrypted. Prefer `https://` or a protocol with its own encryption.
 
 An unsupported line is reported to the user as a skipped entry, and the rest of the subscription
 loads normally.
@@ -27,11 +49,12 @@ loads normally.
 ### What you mix decides which engine runs the whole subscription
 
 A subscription's servers connect as one group, and a group runs on one engine: the one that carries
-every protocol in it. Only VLESS, VMess, Trojan and Shadowsocks run on xray. Everything else runs on
-mihomo, which carries those four as well.
+every protocol in it. VLESS, VMess, Trojan, Shadowsocks, SOCKS5 and HTTP proxies run on xray. Everything else
+runs on mihomo, which carries all of those but HTTP proxies.
 
 So a single Hysteria2, TUIC, AnyTLS, WireGuard or AmneziaWG entry moves **all** the servers in that
-subscription from xray to mihomo. The two accept different options: `mux` and `xudp` are xray-only, and the available uTLS
+subscription from xray to mihomo, and an HTTP proxy alongside one of those leaves the group with no
+engine that carries it all. The two accept different options: `mux` and `xudp` are xray-only, and the available uTLS
 fingerprints and balancer strategies differ. If your VLESS servers are tuned for xray, serve the others
 as a separate subscription.
 
