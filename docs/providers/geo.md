@@ -90,7 +90,7 @@ geoip:ru
 
 ## Files over 150 MiB are refused
 
-The limit is per file. In the settings the user sees ""The geo database is too large to download"" next to the
+The limit is per file. In the settings the user sees "The geo database is too large to download" next to the
 file, with its size. Rules that need the file are left out until the client gets one it accepts.
 
 The client reads `Content-Length` first and does not start a download over the limit. Without that header it

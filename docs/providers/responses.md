@@ -32,7 +32,7 @@ Without your headers, an empty answer could come from a captive portal or a brok
 
 ## `402 Payment Required`
 
-The subscription's status line reads ""Payment required. Contact the provider"", and the notification centre says
+The subscription's status line reads "Payment required. Contact the provider", and the notification centre says
 that the subscription has ended. Both clear on the next answer that is not a `402`.
 
 The servers stay in the list and the user can still connect, so your servers decide whether unpaid access
@@ -65,8 +65,8 @@ The fallback address follows the rules in [Addresses you name](routing.md#addres
 
 | Response | Retries | Status line |
 |---|---|---|
-| `401`, `403`, `404` | Once a day, for as long as the subscription is there | ""The provider rejected the update"" |
-| `410 Gone` | None | ""This subscription has ended"" |
+| `401`, `403`, `404` | Once a day, for as long as the subscription is there | "The provider rejected the update" |
+| `410 Gone` | None | "This subscription has ended" |
 
 The notification centre also shows the status code and
 [the text of your answer](#what-the-client-shows-of-your-answer).
@@ -97,7 +97,7 @@ Content-Type: text/plain; charset=utf-8
 Your plan ended on 14 March. To renew, write to @example_support in Telegram.
 ```
 
-The notification centre shows ""Couldn't update the subscription"", `HTTP 403` and the first 200 characters of the
+The notification centre shows "Couldn't update the subscription", `HTTP 403` and the first 200 characters of the
 body.
 
 - Send plain text in UTF-8. The client removes HTML tags, scripts and styles, and shows JSON as it is.
@@ -111,8 +111,8 @@ This covers every `4xx` except `402`, `408` and `429`. The client never shows th
 
 ## Transient failures
 
-The client retries on the subscription's schedule for as long as it takes. The status line reads ""Update failed,
-will retry"".
+The client retries on the subscription's schedule for as long as it takes. The status line reads "Update failed,
+will retry".
 
 | Response | Notes |
 |---|---|
