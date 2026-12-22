@@ -8,15 +8,49 @@ whose server is connected are in effect — profiles never combine across provid
 
 | Delivery | Form |
 |---|---|
-| `routing` response header | base64 of the JSON, or a link |
-| A line in the subscription body | the link form |
-| A deep link the user opens | see [Deep links](deep-links.md) |
+| `routing` response header | the profile, base64 of it, a link, or `off` |
+| A `#routing:` line in the subscription body | the profile, base64 of it, a link, or `off` |
 
 ```http
 routing: ewogICJuYW1lIjogImV4YW1wbGUtcnVsZXMiLAogICJkaXJlY3QiOiBbImdlb3NpdGU6Y2F0ZWdvcnktcnUiLCAiZ2VvaXA6cnUiXQp9
 ```
 
-A profile whose `Name` matches one already attached to that subscription replaces it.
+Any profile the subscription delivers later replaces the one it carries, whatever its `name`.
+
+**Routing reaches the engine when a connection starts.** A profile delivered or withdrawn during a
+live session applies on the next connect.
+
+## Withdrawing your rules
+
+```http
+routing: off
+routing-enable: 0
+```
+
+Either spelling empties your group: the rules go, and so do the geo addresses, the resolvers and the
+domain strategy that came with them. The group stays, and so does the user's switch on it, so
+re-delivering later lands in the state they left it in.
+
+Sending no `routing` at all is not the same. Absence leaves the last profile standing.
+
+## Serving the profile from its own address
+
+```http
+routing: glitchvpn://autorouting/add/https://example.com/rules.json
+```
+
+The client fetches that address once per refresh and reads the reply as a profile.
+
+| Rule | |
+|---|---|
+| `http` or `https` only | An `https` subscription cannot name an `http` address |
+| One hop | A fetched body naming another `autorouting` address is not followed |
+| Not the user's own network | Unless the subscription is served from there too, see [Addresses you name](#addresses-you-name) |
+| Kept from the last response that names it | Shown to the user, and fetched again on a `304`. A response without it, or a withdrawal, clears it |
+| Not fetched while your group is off | The user's switch on your group stops the fetch |
+
+Withdraw on the subscription response itself. `off` served at an `autorouting` address leaves the
+delivered group standing.
 
 ## Format
 
@@ -28,8 +62,7 @@ A profile whose `Name` matches one already attached to that subscription replace
   "domainStrategy": "ipifnonmatch",
   "dns": {
     "servers": ["https://cloudflare-dns.com/dns-query"],
-    "directServers": ["77.88.8.8"],
-    "hosts": { "cloudflare-dns.com": ["1.1.1.1"] }
+    "directServers": ["77.88.8.8"]
   },
   "reject": ["geosite:category-ads-all"],
   "direct": ["geosite:category-ru", "geoip:ru", "app:com.my.bank"],
@@ -39,15 +72,16 @@ A profile whose `Name` matches one already attached to that subscription replace
 
 | Field | |
 |---|---|
-| `name` | Required. The group name the user sees, and the key by which a later profile replaces this one |
+| `name` | Optional. The label of your group. Without it, the group carries your provider name |
 | `reject`, `direct`, `proxy` | The rules, one list per outcome. At least one list has to be non-empty |
 | `geoip`, `geosite` | URLs of the files that `geoip:` and `geosite:` entries resolve against |
 | `domainStrategy` | `asis` (default), `ipifnonmatch`, or `ipondemand` |
 | `dns.servers` | Resolvers for proxied names |
 | `dns.directServers` | Resolvers for names routed direct |
-| `dns.hosts` | Static name to addresses |
 
-Everything except `name` and the rules is optional. Unknown fields are ignored.
+Everything except the rules is optional. Unknown fields are ignored.
+
+`dns.hosts` is ignored: name your resolver by IP.
 
 ## Rule entries
 
@@ -91,8 +125,28 @@ Unmatched traffic follows the user's Catch All setting, which you cannot set. Th
 tunnel everything, so a profile assuming unlisted traffic goes direct will see all of the user's
 traffic.
 
-The user's own rules, when enabled, are evaluated before yours and win an overlap. `process:` rules
-are the exception: across both groups they resolve by outcome, not by group order.
+## Addresses you name
+
+Every address in a profile — the geo files, the resolvers, an `autorouting` address — is held to two
+rules, measured against the subscription that carried it.
+
+| | |
+|---|---|
+| The transport may not drop | An `https` subscription may not name an `http` address, and no redirect in the chain may leave TLS |
+| Not the user's own network | Loopback, private, link-local and shared-address ranges, IPv6 included, and the names `localhost`, `*.localhost` and `*.local`, however the address is spelled. A subscription served from a LAN address may name LAN addresses freely |
+
+What a broken rule costs depends on the field:
+
+| Field | |
+|---|---|
+| `geoip`, `geosite` | The whole profile is refused |
+| `dns.servers`, `dns.directServers` | That entry is dropped and the rest of the list applies. A list that empties leaves your DNS unapplied |
+| `autorouting` | The profile is skipped and the subscription still loads |
+
+A resolver is also dropped when it asks for whichever resolvers the network hands out (`system`,
+`dhcp://`), or when the client cannot read it.
+
+The rule reads the address you wrote, not where it resolves.
 
 ## Android apps cannot be rejected
 
@@ -107,19 +161,25 @@ not overwrite the user's own split-tunnel choices.
 
 ## DNS
 
-`dns.servers` and `dns.directServers` accept a plain IP, `https://` for DoH, `quic://` and `tcp://`.
-A plain entry may carry a port (`10.0.0.1:5353`). `tls://` (DoT) is unsupported and such an entry is
-dropped.
+`dns.servers` and `dns.directServers` accept a plain IP or name, with or without a port, and an IPv6
+literal bracketed or bare. They also accept a URL with a scheme: `https://` for DoH, `tls://` for DoT,
+`quic://`, `tcp://`. Entries the client keeps reach the engine as written, without any `#…` part. The engine
+judges them: `tls://` works on mihomo and not on xray.
 
-`dns.hosts` exists for bootstrapping: a DoH resolver given only as a URL cannot be reached when its
-own hostname is unresolvable.
+**Your DNS and `domainStrategy` need the user's consent.** The setting **Allow providers use their own
+settings**, off by default, hands both over. Until then yours are stored and theirs are used. Turned
+on, yours take over as a whole, field by field, with theirs filling in what you left empty.
 
-AmneziaWG ignores DNS configuration beyond a single plain resolver.
+Only the awg engine, when the user pins it, takes a single plain resolver: the first one in
+`dns.servers`. mihomo, which carries AmneziaWG by default, applies your DNS in full.
 
 ## `domainStrategy`
 
 `asis` (the default), `ipifnonmatch`, or `ipondemand` — whether the router resolves a request that
 arrived as a domain so that IP rules can match it.
+
+**Only xray has this concept.** A subscription carried by mihomo — any that contains a Hysteria2,
+WireGuard or AmneziaWG server — drops the value, as does the awg engine.
 
 If your rule set does not need it, leave `domainStrategy` at `asis`. The lookups happen before the
 client knows whether a name is proxied, so they leave through the direct path in the clear.
@@ -165,7 +225,6 @@ A profile you already generate in this shape needs no rewriting:
 | `DomainStrategy` | `domainStrategy`, case-insensitively |
 | `RemoteDNSDomain`, `RemoteDNSIP`, `RemoteDns` | `dns.servers` |
 | `DomesticDNSDomain`, `DomesticDNSIP`, `DomesticDns` | `dns.directServers` |
-| `DnsHosts` | `dns.hosts`, a single address becoming a one-element list |
 
 These fields are read and ignored:
 
@@ -173,7 +232,8 @@ These fields are read and ignored:
 |---|---|
 | `GlobalProxy` | Catch All is the user's setting, so a profile written for `GlobalProxy: false` behaves differently here |
 | `RemoteDNSType`, `DomesticDNSType` | The scheme in the URL already says whether a resolver is DoH |
-| `FakeDNS` | fake-ip is always on. It keeps domain rules matching traffic that never asked the client to resolve anything |
+| `DnsHosts` | As `dns.hosts`: name your resolver by IP |
+| `FakeDNS` | FakeIp is the user's setting, on by default. It keeps domain rules matching traffic that never asked the client to resolve anything |
 | `LastUpdated` | A newer fetch replaces the profile it carries, so freshness needs no timestamp |
 
 ## What a profile cannot do

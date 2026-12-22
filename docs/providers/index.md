@@ -22,7 +22,7 @@ website and support links are shown as buttons, and that is the channel.
 
 - Which way unmatched traffic goes, through the tunnel or direct.
 - Whether IPv6 and UDP are blocked.
-- Whether your suggested routing rules apply, and whether the user's own rules override them.
+- Whether your suggested routing rules apply at all.
 
 Parameters that try to set these are read and ignored.
 

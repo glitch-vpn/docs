@@ -35,11 +35,12 @@ as a separate subscription.
 ### The awg engine is chosen only if the user asks for it
 
 WireGuard and AmneziaWG are carried by two engines: mihomo and a dedicated awg engine. The client picks
-mihomo for them, because the awg engine is a plain L3 tunnel that ignores routing rules and takes a
-single plain DNS resolver — mihomo carries the same links with both intact.
+mihomo for them. The awg engine is a plain L3 tunnel that ignores routing rules and takes a single
+plain DNS resolver; mihomo carries the same links with both intact.
 
-The user can pin the awg engine in settings. If they do, your routing profile and DNS settings have no
-effect for that connection. Nothing you send changes this either way; it is their switch.
+The user can pin the awg engine in settings. With it pinned, your routing rules and `domainStrategy`
+have no effect for that connection. Android `app:` rules still apply. The awg engine uses the first
+plain resolver in your `dns.servers`. Nothing you send changes the choice; it is the user's switch.
 
 ## Body formats
 
@@ -97,7 +98,8 @@ header wins over the body, and in-body lines never appear in the server list.
 | `profile-update-interval` | whole hours | How often to re-fetch. Out-of-range values fall back to the client's own interval. Not a polling channel — a subscription is a server list |
 | `support-url` | URL | Adds a support button to the subscription header. An invalid URL hides the button |
 | `profile-web-page-url` | URL | Adds an account or website button. Same validation |
-| `routing` | base64 or a link | A [routing profile](routing.md) |
+| `routing` | the profile, base64 of it, a link, or `off` | A [routing profile](routing.md) |
+| `routing-enable` | `0`, `off` or `false` | Withdraws your rules, as `routing: off` does. Any other value has no effect |
 | `new-url` | URL | The subscription has moved. The user confirms before the stored URL changes |
 | `new-domain` | host | The same, replacing only the host |
 | `fallback-url` | URL | Tried when the primary URL fails. Not stored and not confirmed — a read fallback only |
