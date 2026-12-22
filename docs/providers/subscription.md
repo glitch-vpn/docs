@@ -98,7 +98,7 @@ header wins over the body, and in-body lines never appear in the server list.
 |---|---|---|
 | `profile-title` | text or `base64:…` | The name users see; subscriptions cannot be renamed. It shares a row with the traffic bar and is truncated to fit, so target 25 characters |
 | `subscription-userinfo` | `key=value; …` | Traffic and expiry, below |
-| `profile-update-interval` | whole hours | How often to re-fetch. Out-of-range values fall back to the client's own interval. Not a polling channel — a subscription is a server list |
+| `profile-update-interval` | whole hours | How often to re-fetch, when the user leaves the subscription's interval on Auto. Out-of-range values fall back to the client's own interval. Not a polling channel — a subscription is a server list |
 | `support-url` | URL | Adds a support button to the subscription header. An invalid URL hides the button |
 | `profile-web-page-url` | URL | Adds an account or website button. Same validation |
 | `routing` | the profile, base64 of it, a link, or `off` | A [routing profile](routing.md) |
@@ -143,9 +143,9 @@ Accept: */*
 x-hwid: <random uuid, generated when the app was installed>
 ```
 
-Serve the subscription over `https`. A plain `http` URL works, but the client shows a warning that
-the connection is insecure: the request, token and all, travels in the clear. An `https` URL that
-redirects to `http` is refused.
+Serve the subscription over `https`. A plain `http` URL, or one at an address on the user's own
+network, is accepted with a warning that the connection is insecure: over `http` the request, token
+and all, travels in the clear. An `https` URL that redirects to `http` is refused.
 
 No device model, no OS version, no locale, no hardware fingerprint. The user can switch `x-hwid` off;
 a subscription cannot switch it on. Reinstalling produces a new identifier, and two installs on one
