@@ -58,7 +58,8 @@ with links. To serve several AmneziaWG locations, use one `awg://` line per serv
 Names come from the URL fragment, which is decoded, so `#🇩🇪 Germany` and
 `#%F0%9F%87%A9%F0%9F%87%AA%20Germany` both arrive correctly.
 
-The first flag emoji anywhere in the name selects the server's country icon; other emoji stay as
+The first flag emoji anywhere in the name selects the server's country icon and is removed from the
+name shown next to it, so the flag is never drawn twice. A second flag and every other emoji stay as
 text. Only real regional-indicator pairs count, not two-letter prefixes: `US` inside `RUSSIA` would
 otherwise match.
 
