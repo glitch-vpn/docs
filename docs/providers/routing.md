@@ -73,13 +73,16 @@ delivered group standing.
 | Field | |
 |---|---|
 | `name` | Optional. The label of your group. Without it, the group carries your provider name |
-| `reject`, `direct`, `proxy` | The rules, one list per outcome. At least one list has to be non-empty |
+| `reject`, `direct`, `proxy` | The rules, one list per outcome |
 | `geoip`, `geosite` | URLs of the files that `geoip:` and `geosite:` entries resolve against |
 | `domainStrategy` | `asis` (default), `ipifnonmatch`, or `ipondemand` |
 | `dns.servers` | Resolvers for proxied names |
 | `dns.directServers` | Resolvers for names routed direct |
 
-Everything except the rules is optional. Unknown fields are ignored.
+Every field is optional, but the profile has to carry something: rules, a `domainStrategy` or `dns`
+resolvers. A profile without rules applies its strategy and resolvers. `geoip` and `geosite` count only
+alongside rules. A profile that carries nothing is refused, and your previous group stays. Unknown
+fields are ignored.
 
 `dns.hosts` is ignored: name your resolver by IP.
 
@@ -156,10 +159,10 @@ Desktop `process:` rules are matched inside the client, where reject works.
 
 Changing which applications are in the tunnel takes effect on the next connection.
 
-## Apps kept out of the tunnel
+## Apps in and out of the tunnel
 
 The `per-app-proxy-mode` and `per-app-proxy-list` headers, or the same two as `#` lines in the body,
-name apps to keep out of the tunnel. Send both:
+name apps to keep out of the tunnel, or the only apps to send through it. Send both:
 
 ```
 per-app-proxy-mode: bypass
@@ -169,16 +172,22 @@ per-app-proxy-list: com.google.chrome,com.meta.instagram
 | | |
 |---|---|
 | `bypass` | Each listed app becomes an `app:` rule with the outcome `direct` in your rule group |
-| `on`, `off`, any other value, or no mode | Nothing is applied |
+| `on` | Each listed app becomes an `app:` rule with the outcome `proxy`, and only the listed apps go through the tunnel |
+| `off`, any other value, or no mode | Nothing is applied |
 
 The list is comma-separated, and spaces and square brackets around an entry are ignored. An entry
 must be an Android package name: two or more dot-separated parts, each starting with a letter and
 holding only letters, digits and `_`, at most 255 characters. An entry that is not one is dropped
 and named in the status line, and the rest apply. The first 500 apps count; the rest are dropped.
 
-Each response replaces the apps the last one listed. A response without the list, or without
-`bypass`, removes them. Your profile's own `app:` rules are not touched either way, and neither are
-the user's own split-tunnel choices. A group the user switched off takes no apps.
+Each response replaces the apps the last one listed. A response without the list, or without `bypass`
+or `on`, removes them. Your profile's own `app:` rules are not touched either way. The client's own
+app is never taken into a list.
+
+The user's own app rules meet yours by the order of rule groups: where the user's group is read first,
+their rule for the same app decides. `on` acts only while every server of the session is yours; in a
+pool across providers it is ignored. If the user's rules leave none of your `on` apps in the tunnel,
+the user's own choices apply. A group the user switched off takes no apps.
 
 Android only. On Windows the apps are kept and have no effect.
 
