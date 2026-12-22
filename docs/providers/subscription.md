@@ -10,13 +10,16 @@ everything else from the response headers, and re-fetches on an interval.
 | VLESS | `vless://` | xray, mihomo |
 | Trojan | `trojan://` | xray, mihomo |
 | Shadowsocks | `ss://` | xray, mihomo |
+| VMess | `vmess://`, as base64 JSON or as a URI | xray, mihomo |
 | Hysteria2 | `hysteria2://`, `hy2://` | mihomo |
+| TUIC | `tuic://` | mihomo |
+| AnyTLS | `anytls://` | mihomo |
 | AmneziaWG | `awg://`, or a raw `.conf` in the body | awg, mihomo |
 | WireGuard | a raw `.conf` in the body | awg, mihomo |
 
-**Not supported:** `vmess://`, `socks://`, `socks5://`, `http://` proxies, `ssr://`, `tuic://`,
-`hysteria://` (version 1 — only Hysteria 2 is carried), and `wireguard://`. A WireGuard config arrives as a
-`.conf`, not as a link.
+**Not supported:** `socks://`, `socks5://`, `http://` proxies, `ssr://`, `hysteria://` (version 1 —
+only Hysteria 2 is carried), and `wireguard://`. A WireGuard config arrives as a `.conf`, not as a
+link.
 
 An unsupported line is reported to the user as a skipped entry, and the rest of the subscription
 loads normally.
@@ -24,11 +27,11 @@ loads normally.
 ### What you mix decides which engine runs the whole subscription
 
 A subscription's servers connect as one group, and a group runs on one engine: the one that carries
-every protocol in it. Only VLESS, Trojan and Shadowsocks run on xray. Everything else runs on mihomo,
-which carries those three as well.
+every protocol in it. Only VLESS, VMess, Trojan and Shadowsocks run on xray. Everything else runs on
+mihomo, which carries those four as well.
 
-So a single Hysteria2, WireGuard or AmneziaWG entry moves **all** the servers in that subscription from
-xray to mihomo. The two accept different options: `mux` and `xudp` are xray-only, and the available uTLS
+So a single Hysteria2, TUIC, AnyTLS, WireGuard or AmneziaWG entry moves **all** the servers in that
+subscription from xray to mihomo. The two accept different options: `mux` and `xudp` are xray-only, and the available uTLS
 fingerprints and balancer strategies differ. If your VLESS servers are tuned for xray, serve the others
 as a separate subscription.
 
