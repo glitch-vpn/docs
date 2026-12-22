@@ -9,7 +9,10 @@ The app connects only to:
 - the subscription URLs you added;
 - the geo files your own rules or a routing profile name;
 - a routing-profile address a subscription names;
-- an IP echo service, with one request per connection, through the tunnel.
+- an IP echo service, with one request per connection, through the tunnel;
+- when the user starts a diagnostics run for a provider's support, that provider's servers and the
+  check addresses the user can see and change, always through the server under test;
+- GitHub Releases, when the user taps Check for updates.
 
 It sends no telemetry, no analytics and no crash reports, not behind a flag and not opt-in.
 
