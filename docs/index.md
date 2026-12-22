@@ -7,7 +7,7 @@ The app connects only to:
 
 - your servers;
 - the subscription URLs you added;
-- the geo files a routing profile names;
+- the geo files your own rules or a routing profile name;
 - a routing-profile address a subscription names;
 - an IP echo service, with one request per connection, through the tunnel.
 
