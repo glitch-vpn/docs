@@ -148,10 +148,10 @@ A resolver is also dropped when it asks for whichever resolvers the network hand
 
 The rule reads the address you wrote, not where it resolves.
 
-## Android apps cannot be rejected
+## Android apps are not rejected
 
-Android's split tunneling can only include an application in the tunnel or exclude it.
-**Rejecting an `app:` rule is not possible**; a rule that tries is refused, not treated as direct.
+On Android an `app:` rule includes an application in the tunnel or excludes it.
+**An `app:` rule that rejects is refused**, not treated as direct.
 Desktop `process:` rules are matched inside the client, where reject works.
 
 Changing which applications are in the tunnel takes effect on the next connection.
