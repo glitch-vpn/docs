@@ -84,6 +84,10 @@ the name from `profile-title`. The website and support buttons on that header ar
 
 Manual refresh keeps working after retries stop, so a fix on your side is picked up.
 
+These windows apply to a subscription that has been fetched at least once. A subscription whose very
+first fetch fails, and which the user chose to keep, is retried every hour whatever the answer, until it
+is fetched once.
+
 Use `403` for an account you intend to reinstate and `410` for one that is finished.
 
 ### Only the user removes a subscription
@@ -133,5 +137,8 @@ Your own text appears in two places: the name from `profile-title`, which the me
 A request that has produced nothing for ten seconds is abandoned and counts as transient.
 
 The client fetches a subscription on its interval, when the user asks it to, and once at app start if the
-interval has elapsed. It does not poll. `profile-update-interval` makes it less frequent. Nothing makes
-it more frequent than the user's own refresh button.
+interval has elapsed. It does not poll. The interval is the user's, per subscription: Auto, 1, 4, 12 or
+24 hours. Auto follows your `profile-update-interval`, and 12 hours when you send none.
+
+When the user adds a subscription, a `5xx`, or a `429` whose `Retry-After` is a few seconds, is retried
+twice while the user waits; a longer `Retry-After` is not waited out.
