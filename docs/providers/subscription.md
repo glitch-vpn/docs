@@ -104,8 +104,10 @@ header wins over the body, and in-body lines never appear in the server list.
 | `new-url` | URL | The subscription has moved. The user confirms before the stored URL changes |
 | `new-domain` | host | The same, replacing only the host |
 | `fallback-url` | URL | Kept from the last response that names it, and tried when the primary URL fails. It never replaces the subscription's address |
+| `announce` | text or `base64:…` | One line in the notification centre, as plain text marked as yours, at most 200 characters. See [For providers](index.md#what-this-client-does-not-do) |
 
 `base64:` values are decoded as UTF-8; a value that fails to decode is used verbatim.
+`announce-url`, `banner-*`, `sub-info-*`, `sub-expire*` and `premium-url` are ignored.
 `subscription-name`, `homepage` and `content-disposition` are accepted as fallbacks for
 `profile-title` and `profile-web-page-url`.
 

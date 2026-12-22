@@ -15,8 +15,10 @@ forever will not behave the way they do elsewhere.
 limit is reached. Nothing is cut off. If a subscription must stop working, your server stops serving
 it.
 
-**Render your text.** There is no announcement banner, no push and no provider-styled notice. Your
-website and support links are shown as buttons, and that is the channel.
+**Show banners or push notices.** Your text reaches the user in one place: `announce` appears in the
+notification centre as plain text, marked as yours, at most 200 characters. A link in it opens only
+when it points to the subscription's own host, your `support-url` or your `profile-web-page-url`.
+Other links show as text. The user can turn your notices off.
 
 ## What the user controls
 

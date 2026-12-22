@@ -124,9 +124,9 @@ address and the hop that sent it are themselves inside the user's network.
 `{"error": "Renew at example.com/pay"}` and the user still sees the client's own wording for a rejected
 subscription. The same goes for response headers, HTML error pages and reason phrases.
 
-Three things of yours do appear: the name from `profile-title`, which the message names, and the website
-and support buttons from `profile-web-page-url` and `support-url`. You set all three once, so an error
-path cannot become a place to display "your subscription expired, pay here".
+Your own text appears in two places: the name from `profile-title`, which the message names, and your
+`announce` line in the notification centre. The website and support buttons come from
+`profile-web-page-url` and `support-url`. See [For providers](index.md#what-this-client-does-not-do).
 
 ## Timeouts and rate limits
 
