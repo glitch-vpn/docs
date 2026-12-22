@@ -5,9 +5,9 @@ in the format the ecosystem already uses. A standard subscription endpoint works
 
 ## What this client does not do
 
-**Identify the device.** There is no hardware fingerprint. The client can send a random identifier
-generated at install time in the `x-hwid` header, but sending it is the user's choice, off by
-default, and your subscription cannot switch it on. The identifier resets on reinstall, and two
+**Identify the device.** There is no hardware fingerprint. The client sends a random identifier
+generated at install time in the `x-hwid` header. It is on by default, only the user switches it off,
+and your subscription cannot switch it back on. The identifier resets on reinstall, and two
 installs on one machine are two identifiers. Device limits that assume one id equals one machine
 forever will not behave the way they do elsewhere.
 

@@ -3,8 +3,15 @@
 Glitch VPN is an open-source VPN client for Android and Windows, with no accounts and no backend of
 its own. You bring the servers: a subscription link your provider gave you, or a config you paste in.
 
-The app connects only to your servers, the subscription URLs you added, and the geo-database URLs you
-chose. It sends no telemetry, no analytics and no crash reports, not behind a flag and not opt-in.
+The app connects only to:
+
+- your servers;
+- the subscription URLs you added;
+- the geo files a routing profile names;
+- a routing-profile address a subscription names;
+- an IP echo service, with one request per connection, through the tunnel.
+
+It sends no telemetry, no analytics and no crash reports, not behind a flag and not opt-in.
 
 ## For providers
 
