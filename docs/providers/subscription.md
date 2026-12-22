@@ -100,9 +100,10 @@ header wins over the body, and in-body lines never appear in the server list.
 | `profile-web-page-url` | URL | Adds an account or website button. Same validation |
 | `routing` | the profile, base64 of it, a link, or `off` | A [routing profile](routing.md) |
 | `routing-enable` | `0`, `off` or `false` | Withdraws your rules, as `routing: off` does. Any other value has no effect |
+| `subscription-refill-date` | Unix seconds | When the traffic quota next resets, drawn as a date. It survives `subscription-userinfo: 0` |
 | `new-url` | URL | The subscription has moved. The user confirms before the stored URL changes |
 | `new-domain` | host | The same, replacing only the host |
-| `fallback-url` | URL | Tried when the primary URL fails. Not stored and not confirmed — a read fallback only |
+| `fallback-url` | URL | Kept from the last response that names it, and tried when the primary URL fails. It never replaces the subscription's address |
 
 `base64:` values are decoded as UTF-8; a value that fails to decode is used verbatim.
 `subscription-name`, `homepage` and `content-disposition` are accepted as fallbacks for
@@ -136,6 +137,10 @@ User-Agent: GlitchVPN/<version> (<platform>)
 Accept: */*
 x-hwid: <random uuid, generated when the app was installed>
 ```
+
+Serve the subscription over `https`. A plain `http` URL works, but the client shows a warning that
+the connection is insecure: the request, token and all, travels in the clear. An `https` URL that
+redirects to `http` is refused.
 
 No device model, no OS version, no locale, no hardware fingerprint. The user can switch `x-hwid` off;
 a subscription cannot switch it on. Reinstalling produces a new identifier, and two installs on one

@@ -66,6 +66,10 @@ host loses you every user's subscription.
 It is not tried for `200`, `304` or `402` — those are answers. The sections below apply once the fallback
 has answered the same way.
 
+The address follows the same rules as a profile's. An `https` subscription may not name an `http`
+fallback. Neither may name the user's own network unless the subscription is served from there. See
+[Addresses you name](routing.md#addresses-you-name).
+
 ## Rejected subscriptions
 
 The subscription's header gains a line: **the subscription could not be updated, contact _your name_** —
@@ -110,6 +114,9 @@ refreshed right now, and is not asked to do anything.
 
 `301`, `302`, `307` and `308` are followed, up to five hops, including to another host. The final URL
 applies to that fetch only; it does not replace the stored subscription URL.
+
+A `Location` naming loopback or a private address is followed only when both the subscription's own
+address and the hop that sent it are themselves inside the user's network.
 
 ## What the client never shows
 
