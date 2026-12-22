@@ -8,7 +8,7 @@
 // fetched by the browser straight from that host.
 
 (() => {
-  const SIZE_LIMIT = 40 * 1024 * 1024;
+  const SIZE_LIMIT = 150 * 1024 * 1024;
   const KINDS = ['geosite', 'geoip'];
 
   const readVarint = (bytes, i) => {
@@ -151,6 +151,9 @@
     if (!url) {
       const file = root.querySelector(`[data-geo-file="${kind}"]`).files[0];
       if (!file) return null;
+      if (file.size > SIZE_LIMIT) {
+        return { bytes: new Uint8Array(0), name: file.name, size: file.size, refused: true };
+      }
       onProgress(kind, { phase: 'reading', name: file.name });
       const buffer = await file.arrayBuffer();
       return { bytes: new Uint8Array(buffer), name: file.name, size: file.size };
@@ -164,7 +167,7 @@
 
     const declared = Number(response.headers.get('content-length')) || 0;
     // The client refuses these before spending the transfer, so this does too.
-    if (declared >= SIZE_LIMIT) {
+    if (declared > SIZE_LIMIT) {
       return { bytes: new Uint8Array(0), name, size: declared, refused: true };
     }
 
@@ -181,7 +184,7 @@
       if (done) break;
       chunks.push(value);
       received += value.length;
-      if (received >= SIZE_LIMIT) {
+      if (received > SIZE_LIMIT) {
         // No Content-Length to check up front, so the ceiling is found the hard
         // way — which is what the client does with such a response too.
         await reader.cancel();
@@ -235,9 +238,8 @@
 
     if (result.source.refused) {
       html.push(
-        `<p><strong>Refused at ${size(result.source.size)}.</strong> This file is at or above the ` +
-          '40 MiB limit, so the client would not download it and none of its rules would resolve. ' +
-          'The transfer was abandoned here too.</p>'
+        `<p><strong>Refused at ${size(result.source.size)}.</strong> The limit is 150 MiB. The ` +
+          'client does not take this file and leaves its rules out.</p>'
       );
       return html.join('');
     }
@@ -249,15 +251,8 @@
       return html.join('');
     }
 
-    if (result.source.size >= SIZE_LIMIT) {
-      html.push(
-        `<p><strong>Refused.</strong> At ${size(result.source.size)} this file is at or above the ` +
-          '40 MiB limit, so it would not be downloaded and none of its rules would resolve.</p>'
-      );
-    }
-
     html.push(
-      `<p><strong>${size(result.kept)}</strong> of ${size(result.source.size)} loaded — ` +
+      `<p><strong>${size(result.kept)}</strong> of ${size(result.source.size)} kept — ` +
         `${pct(result.kept, result.source.size)}%, ` +
         `${num(result.keptEntries)} of ${num(result.totalEntries)} entries. ` +
         `<small>${plural(result.records.length, 'list', 'lists')} in the file, read in ` +
@@ -274,7 +269,7 @@
     for (const tag of result.missing.sort()) {
       rows.push(
         `<tr><td><code>${esc(tag)}</code></td><td><strong>missing</strong></td>` +
-          '<td colspan="2">not in this file, so the rule matches nothing</td></tr>'
+          '<td colspan="2">not in this file, so the client leaves the rule out</td></tr>'
       );
     }
     if (rows.length) {
@@ -339,7 +334,7 @@
         const html = [];
         if (given.length > 1) {
           html.push(
-            `<p style="font-size:1.1em"><strong>${size(totalKept)}</strong> loaded from ` +
+            `<p style="font-size:1.1em"><strong>${size(totalKept)}</strong> kept from ` +
               `${size(totalSize)} of files — ${pct(totalKept, totalSize)}% of the pair.</p>`
           );
         }
@@ -354,13 +349,11 @@
           }
         }
 
-        const missingCount = given.reduce((sum, r) => sum + r.missing.length, 0);
+        const missingCount = given.reduce((sum, r) => sum + (r.source.refused ? 0 : r.missing.length), 0);
         if (missingCount) {
           html.push(
             `<p><strong>${plural(missingCount, 'tag', 'tags')}</strong> ` +
-              `${missingCount === 1 ? 'is' : 'are'} not in the file that should define ` +
-              `${missingCount === 1 ? 'it' : 'them'}. Check the names against these builds rather ` +
-              'than against what they are called elsewhere.</p>'
+              `${missingCount === 1 ? 'is' : 'are'} missing. Look up the names in the file you gave.</p>`
           );
         }
         if (wanted.other) {
@@ -375,8 +368,8 @@
         out.innerHTML =
           `<p>Could not read that file${error && error.message ? ` — ${esc(error.message)}` : ''}.</p>` +
           '<p>If you used a URL, the host has to allow a cross-origin read for a page to fetch it, ' +
-          'and most do not. GitHub raw and release URLs work. Otherwise download the file and pick ' +
-          'it instead — the measurement is the same.</p>';
+          'and most do not. GitHub raw URLs work, its release URLs do not. Download the file and pick ' +
+          'it from disk instead.</p>';
       });
   };
 
