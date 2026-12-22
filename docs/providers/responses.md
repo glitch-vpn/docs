@@ -1,154 +1,142 @@
 # Responses and errors
 
-Every failure keeps the previously loaded servers in place and usable. A transient failure is retried on
-the subscription's own schedule; only `410` stops automatic retries.
+A failed update never takes servers away: the user keeps the last list and can connect. The client tries again
+on the subscription's schedule. Only `410` stops it.
 
 ## Success
 
 | Response | Client | User sees |
 |---|---|---|
-| `200` with a parseable body | Replaces the server list. Servers that disappeared are removed, new ones added, existing ones keep their ping history | The list, and the header's "updated" time |
-| `200` with entries the client cannot parse | Keeps every valid server, skips the rest | The valid servers, plus a note naming how many entries were skipped and why |
-| `304 Not Modified` | Keeps the current list | The "updated" time refreshes |
+| `200` with links | Replaces the server list. Servers that stayed keep their ping history | The new list and the time of the update |
+| `200` with some entries the client cannot parse | Takes the valid servers, skips the rest | The valid servers. When the user updated this subscription by hand, also a message with what was skipped and why |
+| `304 Not Modified` | Keeps the list | The time of the update |
 
-When nothing changed and the client sent `If-None-Match` or `If-Modified-Since`, send `304`.
+Send `304` when nothing changed and the request carries `If-None-Match` or `If-Modified-Since`.
 
 ## Serving no servers
 
-A successful response carrying no server links means this subscription currently has none — when it
-carries your word for it: at least one subscription header (`subscription-userinfo`, `profile-title`
-and the others under [Metadata](subscription.md#metadata)) or a metadata line in the body.
-`Content-Disposition` alone does not count; any web server sends it.
+To empty the list, send `204`, or `200` with an empty body, and at least one of your headers (`profile-title`,
+`subscription-userinfo` or another from [Metadata](subscription.md#metadata)). A metadata line in the body
+works too. Do this when a payment lapsed and you expect the user back. The next answer with links restores the
+list.
 
-| Response | Client | User sees |
-|---|---|---|
-| `200` with an empty body and a subscription header | Clears the server list. The subscription stays | The subscription with no servers, and when it last updated |
-| `200` with only metadata lines and no links | The same | The same |
-| `204 No Content` with a subscription header | The same | The same |
-| `200` with an empty body and no subscription header | An error: the list stays, the fallback is tried, then retried as a transient failure | The list, and that it could not be refreshed right now |
-| `200` with no line of a proxy scheme — an HTML page, a "moved to https://…" page, a `wss://` address — and no subscription header | The same | The same |
-| `204 No Content` with no subscription header | The same | The same |
+| Response | Client |
+|---|---|
+| No links, with your header or metadata line | Clears the list. The subscription stays |
+| No links and nothing of yours: an empty body, an HTML page, a "we moved" page | Keeps the list, tries the fallback, then retries as after a [transient failure](#transient-failures) |
+| Links of [unsupported protocols](subscription.md#supported-protocols) only | Keeps the list |
+| Your header, and links that are all broken | Clears the list |
 
-Use this to suspend access without ending the subscription — a lapsed payment, an account you expect to
-reinstate. The next response with links restores the list; the stored URL, name and history are untouched.
-
-**A body whose links are all unsupported is different.** The client keeps the previous list and tells the
-user how many entries were skipped and why.
-
-An empty or unreadable answer without your headers reads as someone else's — a broken deploy, a
-captive portal, a host that took over your domain — and leaves the list alone. To empty the list on
-purpose, send your subscription headers with it.
+Without your headers, an empty answer could come from a captive portal or a broken deploy.
+`Content-Disposition` does not count as yours: any web server sends it.
 
 ## `402 Payment Required`
 
-A notice, not a failure. The subscription's header gains a line telling the user payment is required and
-to contact you. It clears on the next response that is not a `402`.
+The subscription's status line reads ""Payment required. Contact the provider"", and the notification centre says
+that the subscription has ended. Both clear on the next answer that is not a `402`.
 
-**Nothing is taken away.** The server list is kept, the servers stay connectable, and refreshing
-continues on the normal schedule, so payment is picked up automatically. Your servers decide whether
-unpaid access keeps working.
-
-The user contacts you through the website and support buttons on that header, so set
-`profile-web-page-url` and `support-url`. Without them the notice names you and goes nowhere.
-
-The body is read as for any other successful response:
+The servers stay in the list and the user can still connect, so your servers decide whether unpaid access
+works. Updates go on as usual and pick the payment up.
 
 | You send | Result |
 |---|---|
-| `402` with the usual list | Servers updated as normal, plus the notice |
-| `402` with an empty body | Servers cleared, plus the notice |
-| `402` whose body cannot be read | Servers kept, plus the notice |
-| `200` after payment | Notice gone, list restored |
+| `402` with the usual list | Servers updated, notice shown |
+| `402` with an empty body | Servers cleared, notice shown |
+| `402` with a body the client cannot read | Servers kept, notice shown |
+| `200` after the payment | Notice gone, list restored |
 
-`402` states a billing state now; `expire` in `subscription-userinfo` is a date the client displays. Use
-both: the date says when access lapses, the `402` says it has.
+Set `profile-web-page-url` and `support-url`: the user reaches you through them. Send `expire` in
+`subscription-userinfo` as well. It says when access ends; `402` says that it has.
 
 ## The fallback is always tried
 
-`fallback-url`, when you provide one, is tried on **every** failed fetch: refused connections and
-timeouts, `5xx`, and `401` / `403` / `404` / `410`. A status code is a statement by the host that
-answered, not a fact about the subscription. A blocking middlebox answers `403` for a domain it dislikes,
-and a hijacked host can answer anything. The fallback costs one request, and without it a blocked primary
-host loses you every user's subscription.
+The client tries your `fallback-url` after every failed fetch: a refused connection, a timeout, a `5xx`, and
+`401`, `403`, `404` and `410` too. A network that blocks your domain can answer `403` in your name.
 
-It is not tried for `200`, `304` or `402` — those are answers — except a `200` that carries no servers and
-none of your headers, which is tried like a failure. A fallback's `401`, `403` or `404` never leaves the
-subscription worse off than the primary's answer: after a `200` like that or a `5xx`, it still counts as a
-transient failure. A fallback's `410` always ends the subscription. The sections below apply once the fallback has answered the same way.
+After an answer it accepts (`200`, `204`, `304` or `402`), the client does not try the fallback.
 
-The address follows the same rules as a profile's. An `https` subscription may not name an `http`
-fallback. Neither may name the user's own network unless the subscription is served from there. See
-[Addresses you name](routing.md#addresses-you-name).
+The sections below apply when the fallback has failed too. If your main address gave a `5xx` or an empty
+answer without your headers, a `401`, `403` or `404` from the fallback still counts as transient. A `410` from
+the fallback always ends the subscription.
+
+The fallback address follows the rules in [Addresses you name](routing.md#addresses-you-name).
 
 ## Rejected subscriptions
 
-The subscription's header gains a line: **the subscription could not be updated, contact _your name_** —
-the name from `profile-title`. The website and support buttons on that header are how the user acts on it.
-
-| Response | Retries | Reasoning |
+| Response | Retries | Status line |
 |---|---|---|
-| `401 Unauthorized` | Once a day, never stops | The token is not accepted. Recoverable if it was a deployment mistake |
-| `403 Forbidden` | Once a day, never stops | Same. A censoring middlebox produces this code most often, and blocks outlast any window |
-| `404 Not Found` | Once a day, never stops | The path is missing here. A migration or a broken deploy looks like this |
-| `410 Gone` | Stops immediately | You have said the subscription is over. Retrying that answer is noise |
+| `401`, `403`, `404` | Once a day, for as long as the subscription is there | ""The provider rejected the update"" |
+| `410 Gone` | None | ""This subscription has ended"" |
 
-A subscription whose own interval is longer than a day keeps it. Manual refresh always works, so after a
-`410` a fix on your side is picked up when the user refreshes.
+The notification centre also shows the status code and
+[the text of your answer](#what-the-client-shows-of-your-answer).
 
-A subscription that has been fetched at least once is retried as above. One whose very first fetch fails,
-and which the user chose to keep, is retried every hour whatever the answer, until it is fetched once.
+Send `403` for an account you may reinstate and `410` for one that is finished. The user can always update by
+hand, so a `410` sent by mistake can be undone.
 
-Use `403` for an account you intend to reinstate and `410` for one that is finished.
+A subscription with an interval longer than a day keeps its interval. One that has never been fetched is
+tried every hour, whatever the answer.
 
 ### Only the user removes a subscription
 
-No response code deletes a subscription: it holds the user's URL, server list and history. `410` marks it
-ended and stops refreshing it. Removing the entry is an action in the subscription's own menu.
+No status code deletes a subscription or drops a live connection.
 
-To move a subscription, send `new-url` or `new-domain`: the user confirms, everything else is kept. A
-`410` sent to force a migration loses every user who never taps Remove and adds the new link.
+To move a subscription to another address, send
+[`new-url` or `new-domain`](subscription.md#metadata). The user confirms, and the servers and settings stay.
+Do not send `410` to force a move: you lose everyone who does not add the new link by hand.
 
-A refresh never tears down a live connection. A session on one of this subscription's servers continues,
-and the server it uses survives until the session ends.
+## What the client shows of your answer
+
+When you refuse an update with a `4xx`, the user reads your text. Write them a sentence: what happened and what
+to do.
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: text/plain; charset=utf-8
+
+Your plan ended on 14 March. To renew, write to @example_support in Telegram.
+```
+
+The notification centre shows ""Couldn't update the subscription"", `HTTP 403` and the first 200 characters of the
+body.
+
+- Send plain text in UTF-8. The client removes HTML tags, scripts and styles, and shows JSON as it is.
+- Addresses in the text cannot be tapped. The **Account** and **Support** buttons come from
+  `profile-web-page-url` and `support-url`.
+- The first text stays until an update succeeds. If you change it in between, the user does not see the
+  change.
+- Leave out stack traces, internal names and tokens. The user sees those too.
+
+This covers every `4xx` except `402`, `408` and `429`. The client never shows the body of any other answer.
 
 ## Transient failures
 
-Retried indefinitely on the subscription's own schedule. The user is told the subscription could not be
-refreshed right now, and is not asked to do anything.
+The client retries on the subscription's schedule for as long as it takes. The status line reads ""Update failed,
+will retry"".
 
 | Response | Notes |
 |---|---|
-| `408 Request Timeout` | |
-| `429 Too Many Requests` | `Retry-After` is honoured when present, up to a day |
-| `5xx` | Any server error |
-| Anything else unrecognised | A proxy inventing a code should not end a subscription |
-| Connection refused, DNS failure, TLS failure, timeout | Not a status code, handled the same way |
+| `408` | |
+| `429` | The client waits as long as `Retry-After` says, up to a day |
+| `5xx` | |
+| Any other code | A `4xx` also shows the user [your text](#what-the-client-shows-of-your-answer) |
+| Refused connection, DNS or TLS failure, timeout | |
 
 ## Redirects
 
-`301`, `302`, `303`, `307` and `308` are followed, up to five hops, including to another host; every hop
-is a `GET`. The final URL applies to that fetch only; it does not replace the stored subscription URL.
+The client follows `301`, `302`, `303`, `307` and `308`, up to five in a row, to another host too. It does not
+store the new address. To change it for good, send `new-url`.
 
-A `Location` naming loopback or a private address is followed only when both the subscription's own
-address and the hop that sent it are themselves inside the user's network.
+A redirect from `https` to `http` is refused. So is one to the user's own network, unless the subscription is
+served from there.
 
-## What the client never shows
+## Timeouts and schedule
 
-**Your response body is never displayed**, on an error or on success. Answer `403` with
-`{"error": "Renew at example.com/pay"}` and the user still sees the client's own wording for a rejected
-subscription. The same goes for response headers, HTML error pages and reason phrases.
+The client gives up after ten seconds without data, or after five minutes in all.
 
-Your own text appears in two places: the name from `profile-title`, which the message names, and your
-`announce` line in the notification centre. The website and support buttons come from
-`profile-web-page-url` and `support-url`. See [For providers](index.md#what-this-client-does-not-do).
+It fetches a subscription on its interval, at app start when the interval has passed, and when the user asks. On
+Android it also checks in the background, about once an hour, which subscriptions are due. The user picks the
+interval: Auto, 1, 4, 12 or 24 hours. Auto follows your `profile-update-interval`, or 12 hours without it.
 
-## Timeouts and rate limits
-
-A request that has produced nothing for ten seconds is abandoned and counts as transient.
-
-The client fetches a subscription on its interval, when the user asks it to, and once at app start if the
-interval has elapsed. It does not poll. The interval is the user's, per subscription: Auto, 1, 4, 12 or
-24 hours. Auto follows your `profile-update-interval`, and 12 hours when you send none.
-
-When the user adds a subscription, a `5xx`, or a `429` whose `Retry-After` is a few seconds, is retried
-twice while the user waits; a longer `Retry-After` is not waited out.
+While the user is adding a subscription, the client retries a `5xx` or a `429` twice, unless `Retry-After` asks
+for more than 5 seconds.
