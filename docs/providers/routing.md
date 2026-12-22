@@ -156,8 +156,31 @@ Desktop `process:` rules are matched inside the client, where reject works.
 
 Changing which applications are in the tunnel takes effect on the next connection.
 
-The `per-app-proxy-list` header is read as a list of `app:` rules and joins your rule group. It does
-not overwrite the user's own split-tunnel choices.
+## Apps kept out of the tunnel
+
+The `per-app-proxy-mode` and `per-app-proxy-list` headers, or the same two as `#` lines in the body,
+name apps to keep out of the tunnel. Send both:
+
+```
+per-app-proxy-mode: bypass
+per-app-proxy-list: com.google.chrome,com.meta.instagram
+```
+
+| | |
+|---|---|
+| `bypass` | Each listed app becomes an `app:` rule with the outcome `direct` in your rule group |
+| `on`, `off`, any other value, or no mode | Nothing is applied |
+
+The list is comma-separated, and spaces and square brackets around an entry are ignored. An entry
+must be an Android package name: two or more dot-separated parts, each starting with a letter and
+holding only letters, digits and `_`, at most 255 characters. An entry that is not one is dropped
+and named in the status line, and the rest apply. The first 500 apps count; the rest are dropped.
+
+Each response replaces the apps the last one listed. A response without the list, or without
+`bypass`, removes them. Your profile's own `app:` rules are not touched either way, and neither are
+the user's own split-tunnel choices. A group the user switched off takes no apps.
+
+Android only. On Windows the apps are kept and have no effect.
 
 ## DNS
 
