@@ -14,6 +14,9 @@ Rules that name a country or a category — `geoip:ru`, `geosite:category-ads-al
 Files are shared between subscriptions by URL and content: two providers naming the same file cost one
 download.
 
+The addresses follow the rules in [Addresses you name](routing.md#addresses-you-name), and one that
+breaks them refuses the whole profile.
+
 ## A tag only means something inside the file you name
 
 These files have no standard vocabulary. Each builder names its lists as it chooses, so a name in one
@@ -43,23 +46,23 @@ Publish a `<file>.sha256` next to each `.dat`, containing only the 64-character 
 38c25fea171323e0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4
 ```
 
-An `ETag` or `Last-Modified` on the file itself works just as well. Clients re-check on their own
-interval. With a validator they skip the transfer when nothing changed; without one they download the
-file again to find out.
+An `ETag` or `Last-Modified` on the file itself works just as well. The client fetches your files when
+your profile arrives and re-checks them on its own interval. With a validator it skips the transfer
+when nothing changed; without one it downloads the file again to find out. Nothing is fetched while
+the user has your group switched off.
 
 Rebuild on whatever schedule you like. GitHub releases need nothing added — the `/latest/` redirect and
 GitHub's `ETag` are enough.
 
 ## The client slices your file, the user still pays for the download
 
-The client never keeps or loads a `.dat` whole. On download it keeps **only the lists your rules actually
-name** and discards the rest, which never reaches the engine. A rule set naming a country and a category
-or two keeps well under a tenth of a general-purpose build in our measurements. For the geoip half of a
-pair it is closer to one fiftieth.
+The client keeps your file as downloaded and, at each connect, loads **only the lists your rules
+name**. The rest never reaches the engine. A rule set naming a country and a category or two loads
+well under a tenth of a general-purpose build in our measurements. For the geoip half of a pair it is
+closer to one fiftieth.
 
-Slicing does not save the download. The whole file crosses the wire before anything is cut, every time it
-rotates — on a phone, on the user's data plan, possibly while somebody is waiting to connect. So keep the
-file small:
+Slicing does not save the download. The whole file crosses the wire every time it rotates — on a
+phone, on the user's data plan, possibly while somebody is waiting to connect. So keep the file small:
 
 - **Publish only the lists your rules use.** A purpose-built pair of a few hundred kilobytes beats a
   general-purpose one.
@@ -106,10 +109,10 @@ geoip:ru
   </div>
 </div>
 
-## Files of 40 MB or more are refused
+## Files of 40 MiB or more are refused
 
-The client refuses a `.dat` at or above **40 MB** and does not load it. It marks the rules that would have resolved
-against it as failing and shows the user which file was refused and why. The ceiling is roughly twice the
+The client refuses a `.dat` at or above **40 MiB** and does not load it. It marks the rules that would
+have resolved against it as failing and shows the user which file was refused and why. The ceiling is roughly twice the
 size of the largest general-purpose builds we tested.
 
 - **The limit is per file.** A pair can cost up to twice it, another reason to keep the geosite half

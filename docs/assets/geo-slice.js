@@ -120,8 +120,8 @@
   };
 
   const size = (n) => {
-    if (n >= 1048576) return `${(n / 1048576).toFixed(2)} MB`;
-    if (n >= 1024) return `${Math.round(n / 1024)} KB`;
+    if (n >= 1048576) return `${(n / 1048576).toFixed(2)} MiB`;
+    if (n >= 1024) return `${Math.round(n / 1024)} KiB`;
     return `${n} B`;
   };
   const num = (n) => n.toLocaleString('en-US');
@@ -236,7 +236,7 @@
     if (result.source.refused) {
       html.push(
         `<p><strong>Refused at ${size(result.source.size)}.</strong> This file is at or above the ` +
-          '40 MB limit, so the client would not download it and none of its rules would resolve. ' +
+          '40 MiB limit, so the client would not download it and none of its rules would resolve. ' +
           'The transfer was abandoned here too.</p>'
       );
       return html.join('');
@@ -252,7 +252,7 @@
     if (result.source.size >= SIZE_LIMIT) {
       html.push(
         `<p><strong>Refused.</strong> At ${size(result.source.size)} this file is at or above the ` +
-          '40 MB limit, so it would not be downloaded and none of its rules would resolve.</p>'
+          '40 MiB limit, so it would not be downloaded and none of its rules would resolve.</p>'
       );
     }
 
