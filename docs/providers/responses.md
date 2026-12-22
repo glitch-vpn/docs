@@ -1,7 +1,7 @@
 # Responses and errors
 
 Every failure keeps the previously loaded servers in place and usable. A transient failure is retried on
-the subscription's own schedule; a final one stops automatic retries.
+the subscription's own schedule; only `410` stops automatic retries.
 
 ## Success
 
@@ -15,13 +15,19 @@ When nothing changed and the client sent `If-None-Match` or `If-Modified-Since`,
 
 ## Serving no servers
 
-A successful response carrying no server links means this subscription currently has none.
+A successful response carrying no server links means this subscription currently has none — when it
+carries your word for it: at least one subscription header (`subscription-userinfo`, `profile-title`
+and the others under [Metadata](subscription.md#metadata)) or a metadata line in the body.
+`Content-Disposition` alone does not count; any web server sends it.
 
 | Response | Client | User sees |
 |---|---|---|
-| `200` with an empty body | Clears the server list. The subscription stays | The subscription with no servers, and when it last updated |
+| `200` with an empty body and a subscription header | Clears the server list. The subscription stays | The subscription with no servers, and when it last updated |
 | `200` with only metadata lines and no links | The same | The same |
-| `204 No Content` | The same | The same |
+| `204 No Content` with a subscription header | The same | The same |
+| `200` with an empty body and no subscription header | An error: the list stays, the fallback is tried, then retried as a transient failure | The list, and that it could not be refreshed right now |
+| `200` with no line of a proxy scheme — an HTML page, a "moved to https://…" page, a `wss://` address — and no subscription header | The same | The same |
+| `204 No Content` with no subscription header | The same | The same |
 
 Use this to suspend access without ending the subscription — a lapsed payment, an account you expect to
 reinstate. The next response with links restores the list; the stored URL, name and history are untouched.
@@ -29,8 +35,9 @@ reinstate. The next response with links restores the list; the stored URL, name 
 **A body whose links are all unsupported is different.** The client keeps the previous list and tells the
 user how many entries were skipped and why.
 
-A deploy that briefly serves an empty file does clear lists. While you are broken, answer `5xx`, not
-`200` with nothing in it.
+An empty or unreadable answer without your headers reads as someone else's — a broken deploy, a
+captive portal, a host that took over your domain — and leaves the list alone. To empty the list on
+purpose, send your subscription headers with it.
 
 ## `402 Payment Required`
 
@@ -50,6 +57,7 @@ The body is read as for any other successful response:
 |---|---|
 | `402` with the usual list | Servers updated as normal, plus the notice |
 | `402` with an empty body | Servers cleared, plus the notice |
+| `402` whose body cannot be read | Servers kept, plus the notice |
 | `200` after payment | Notice gone, list restored |
 
 `402` states a billing state now; `expire` in `subscription-userinfo` is a date the client displays. Use
@@ -63,8 +71,10 @@ answered, not a fact about the subscription. A blocking middlebox answers `403` 
 and a hijacked host can answer anything. The fallback costs one request, and without it a blocked primary
 host loses you every user's subscription.
 
-It is not tried for `200`, `304` or `402` — those are answers. The sections below apply once the fallback
-has answered the same way.
+It is not tried for `200`, `304` or `402` — those are answers — except a `200` that carries no servers and
+none of your headers, which is tried like a failure. A fallback's `401`, `403` or `404` never leaves the
+subscription worse off than the primary's answer: after a `200` like that or a `5xx`, it still counts as a
+transient failure. A fallback's `410` always ends the subscription. The sections below apply once the fallback has answered the same way.
 
 The address follows the same rules as a profile's. An `https` subscription may not name an `http`
 fallback. Neither may name the user's own network unless the subscription is served from there. See
@@ -77,16 +87,16 @@ the name from `profile-title`. The website and support buttons on that header ar
 
 | Response | Retries | Reasoning |
 |---|---|---|
-| `401 Unauthorized` | For three days, then stop | The token is not accepted. Recoverable if it was a deployment mistake |
-| `403 Forbidden` | For three days, then stop | Same. A censoring middlebox produces this code most often, so it deserves the window |
-| `404 Not Found` | For three days, then stop | The path is missing here. A migration or a broken deploy looks like this |
+| `401 Unauthorized` | Once a day, never stops | The token is not accepted. Recoverable if it was a deployment mistake |
+| `403 Forbidden` | Once a day, never stops | Same. A censoring middlebox produces this code most often, and blocks outlast any window |
+| `404 Not Found` | Once a day, never stops | The path is missing here. A migration or a broken deploy looks like this |
 | `410 Gone` | Stops immediately | You have said the subscription is over. Retrying that answer is noise |
 
-Manual refresh keeps working after retries stop, so a fix on your side is picked up.
+A subscription whose own interval is longer than a day keeps it. Manual refresh always works, so after a
+`410` a fix on your side is picked up when the user refreshes.
 
-These windows apply to a subscription that has been fetched at least once. A subscription whose very
-first fetch fails, and which the user chose to keep, is retried every hour whatever the answer, until it
-is fetched once.
+A subscription that has been fetched at least once is retried as above. One whose very first fetch fails,
+and which the user chose to keep, is retried every hour whatever the answer, until it is fetched once.
 
 Use `403` for an account you intend to reinstate and `410` for one that is finished.
 
@@ -116,8 +126,8 @@ refreshed right now, and is not asked to do anything.
 
 ## Redirects
 
-`301`, `302`, `307` and `308` are followed, up to five hops, including to another host. The final URL
-applies to that fetch only; it does not replace the stored subscription URL.
+`301`, `302`, `303`, `307` and `308` are followed, up to five hops, including to another host; every hop
+is a `GET`. The final URL applies to that fetch only; it does not replace the stored subscription URL.
 
 A `Location` naming loopback or a private address is followed only when both the subscription's own
 address and the hop that sent it are themselves inside the user's network.
