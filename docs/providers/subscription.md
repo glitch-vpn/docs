@@ -1,7 +1,7 @@
 # Subscription format
 
-A subscription is a URL the user pastes into the client. The client reads servers from the body,
-everything else from the response headers, and re-fetches on an interval.
+A subscription is a URL the user adds to the client. The client reads the servers from the body and everything else from
+the response headers, and fetches the URL again on a schedule.
 
 ## Supported protocols
 
@@ -14,95 +14,92 @@ everything else from the response headers, and re-fetches on an interval.
 | Hysteria2 | `hysteria2://`, `hy2://` | mihomo |
 | TUIC | `tuic://` | mihomo |
 | AnyTLS | `anytls://` | mihomo |
-| AmneziaWG | `awg://`, `wireguard://` or `wg://` with AmneziaWG parameters, or a raw `.conf` in the body | awg, mihomo |
-| WireGuard | `wireguard://`, `wg://`, or a raw `.conf` in the body | awg, mihomo |
+| AmneziaWG | `awg://`, `wireguard://` or `wg://` with AmneziaWG parameters, or a raw `.conf` in the body | mihomo |
+| WireGuard | `wireguard://`, `wg://`, or a raw `.conf` in the body | mihomo |
 | SOCKS5 | `socks://`, `socks5://`, `socks5h://` | xray, mihomo |
 | HTTP proxy | `http://`, `https://` | xray |
 
-**Not supported:** `socks4://`, `ssr://` and `hysteria://` (version 1 — only Hysteria 2 is carried).
+`socks4://`, `ssr://` and `hysteria://` (version 1) are not supported.
+
+A link the client cannot read never costs the user the rest: the client skips it and loads the other servers.
 
 ### Links the client reads like the rest of the field
 
-- **WireGuard:** `wireguard://<private key>@host:port?publickey=…&address=…#name`, as v2rayNG, v2rayN
-  and Hiddify write it. Also read: `privatekey`, `pk`, `peerpublickey`, `pub`, `peerpub`,
-  `presharedkey`, `psk`, `ip`, `localaddress`, `allowedips` (default `0.0.0.0/0, ::/0`), `keepalive`,
-  `mtu`, `dns`, `reserved` (`a,b,c` or base64 of three bytes). Any of `jc`, `jmin`, `jmax`, `s1`–`s4`,
-  `h1`–`h4`, `i1`–`i5` makes it AmneziaWG. A link with non-zero `reserved` runs on mihomo, not the
-  awg engine. The port is required, and no address is assumed when none is given.
-- **SOCKS5:** `socks5://user:pass@host:port#name`; the login may also be base64 of `user:pass`.
-- **HTTP proxy:** `http://user:pass@host:port#name`, or `https://` for a proxy reached over TLS, with
-  `sni` and `pcs` (a pinned certificate) read for `https`. An `https` proxy with `insecure`,
-  `allowInsecure` or `allow_insecure` is refused. HTTP proxies carry no UDP, so they run on xray, which
-  drops UDP rather than sending it outside the tunnel.
-- **The login and the host are never ambiguous.** The login runs up to the last `@`. A login that holds
-  `/` or `@` as written is read only when it is base64 decoding to `user:pass` (SOCKS, HTTP) or to a
-  32-byte key (WireGuard); otherwise the link is refused. Percent-encode `/` and `@` in a plain password.
-- **An `http://` or `https://` line is a server only in a response you vouch for**, one that carries a
-  subscription header or a metadata line, and only in the strict shape: an explicit port, an empty path
-  or `/`, no query but `sni` and `pcs`. Any other such line is read as a page, not a server.
-- Plain `socks5://` and `http://` send the login and every destination in the clear; the client marks
-  such a server as unencrypted. Prefer `https://` or a protocol with its own encryption.
+**WireGuard:** `wireguard://<private key>@host:port?publickey=…&address=…#name`. The port is required, and a link without
+an address gets none.
 
-An unsupported line is reported to the user as a skipped entry, and the rest of the subscription
-loads normally.
+| Parameter | Other names |
+|---|---|
+| private key, in the login | `privatekey`, `pk` |
+| `publickey` | `peerpublickey`, `pub`, `peerpub` |
+| `presharedkey` | `psk` |
+| `address` | `ip`, `localaddress` |
+| `allowedips`, by default `0.0.0.0/0, ::/0` | |
+| `keepalive`, `mtu`, `dns` | |
+| `reserved`: `a,b,c` or base64 of three bytes | |
+
+Any of `jc`, `jmin`, `jmax`, `s1`–`s4`, `h1`–`h4` or `i1`–`i5` makes it AmneziaWG.
+
+**SOCKS5:** `socks5://user:pass@host:port#name`. The login may also be base64 of `user:pass`.
+
+**HTTP proxy:** `http://user:pass@host:port#name`, or `https://` for a proxy behind TLS, with `sni` and `pcs` (a pinned
+certificate). An `https://` link with `insecure=1`, `allowInsecure=1` or `allow_insecure=1` is refused. An HTTP proxy
+carries no UDP, so UDP is dropped.
+
+- An `http://` or `https://` line counts as a server only when the response carries one of your subscription headers or a
+  metadata line. It needs a port, an empty path or `/`, and no parameters but `sni` and `pcs`.
+- Percent-encode `/` and `@` in a password. The login ends at the last `@`, and a link with a bare `/` or `@` in the
+  login is refused, unless the login is base64 of `user:pass` or a WireGuard key.
+- `socks5://` and `http://` send the login and every destination in the clear. The client marks such a server as
+  unencrypted.
 
 ### What you mix decides which engine runs the whole subscription
 
-A subscription's servers connect as one group, and a group runs on one engine: the one that carries
-every protocol in it. VLESS, VMess, Trojan, Shadowsocks, SOCKS5 and HTTP proxies run on xray. Everything else
-runs on mihomo, which carries all of those but HTTP proxies.
+The servers of a subscription connect as one group, on one engine. VLESS, VMess, Trojan, Shadowsocks, SOCKS5 and HTTP
+proxies run on xray. One Hysteria2, TUIC, AnyTLS, WireGuard or AmneziaWG server moves the whole group to mihomo.
 
-So a single Hysteria2, TUIC, AnyTLS, WireGuard or AmneziaWG entry moves **all** the servers in that
-subscription from xray to mihomo, and an HTTP proxy alongside one of those leaves the group with no
-engine that carries it all. The two accept different options: `mux` and `xudp` are xray-only, and the available uTLS
-fingerprints and balancer strategies differ. If your VLESS servers are tuned for xray, serve the others
-as a separate subscription.
+- `mux` and `xudp` work only on xray. The uTLS fingerprints and balancer strategies differ too. If your VLESS servers are
+  tuned for xray, serve the others as a separate subscription.
+- mihomo does not carry HTTP proxies. A group that holds both has no engine for all of it.
 
-### The awg engine is chosen only if the user asks for it
+### At most 50 servers balance at once
 
-WireGuard and AmneziaWG are carried by two engines: mihomo and a dedicated awg engine. The client picks
-mihomo for them. The awg engine is a plain L3 tunnel that ignores routing rules and takes a single
-plain DNS resolver; mihomo carries the same links with both intact.
-
-The user can pin the awg engine in settings. With it pinned, your routing rules and `domainStrategy`
-have no effect for that connection. Android `app:` rules still apply. The awg engine uses the first
-plain resolver in your `dns.servers`. Nothing you send changes the choice; it is the user's switch.
+In a larger subscription, Auto uses the 50 servers with the best last ping. The user can still pick any server by hand.
 
 ## Body formats
 
 | Body | Read as |
 |---|---|
-| Base64 | The whole body, base64-encoded, decoding to one link per line. URL-safe base64 (`-` and `_`) and missing padding are both accepted |
-| Plain text | One link per line. Blank lines are ignored |
-| Clash / mihomo YAML | A `proxies:` document, read for its server list. Clash routing (`rules:`, `proxy-groups:`) is not translated — deliver routing through a [routing profile](routing.md) |
-| A raw WireGuard or AmneziaWG `.conf` | One server. AmneziaWG is recognised by its obfuscation parameters (`Jc`, `Jmin`, `Jmax`, `S1`–`S4`, `H1`–`H4`, `I1`–`I5`) |
+| Base64 | The whole body in base64, one link per line inside. URL-safe base64 and missing padding are fine |
+| Plain text | One link per line |
+| Clash / mihomo YAML | The servers in `proxies:`. The client does not read `rules:` and `proxy-groups:`, so send rules as a [routing profile](routing.md) |
+| A raw WireGuard or AmneziaWG `.conf` | One server. `Jc`, `Jmin`, `Jmax`, `S1`–`S4`, `H1`–`H4` or `I1`–`I5` make it AmneziaWG |
 
-A body containing `[Interface]` anywhere is read entirely as one `.conf`, so a config cannot be mixed
-with links. To serve several AmneziaWG locations, use one `awg://` line per server.
+A body with `[Interface]` anywhere is read as one `.conf`, so you cannot mix a config with links. For several AmneziaWG
+servers, send one `awg://` line each.
+
+A response over 8 MB counts as a failed update. A link may be up to 64 KiB.
 
 ## Server names
 
-Names come from the URL fragment, which is decoded, so `#🇩🇪 Germany` and
-`#%F0%9F%87%A9%F0%9F%87%AA%20Germany` both arrive correctly.
+The name is the URL fragment, percent-encoded or not: `#🇩🇪 Germany`.
 
-The first flag emoji anywhere in the name selects the server's country icon and is removed from the
-name shown next to it, so the flag is never drawn twice. A second flag and every other emoji stay as
-text. Only real regional-indicator pairs count, not two-letter prefixes: `US` inside `RUSSIA` would
-otherwise match.
+The first flag emoji becomes the server's country icon and leaves the name, together with a separator after it (`|`, `-`,
+`·`, `:`, `/`). Other emoji stay. The client does not guess a country from letters. A server without a flag gets the
+country of its exit once the user has connected through it.
 
-There is no provider icon and no icon URL: nothing is fetched to render a subscription. Use emoji in
-the title to stand out.
+If you change only the name, the server keeps its place in the user's favourites. Any other change in the link makes it a
+new server.
 
 ## Metadata
 
-Every parameter below arrives as an HTTP response header or as a body line prefixed with `#`. The
-header wins over the body, and in-body lines never appear in the server list.
+Send each parameter as a response header or as a body line that starts with `#`. The header wins over the body.
 
 === "Headers"
 
     ```http
     HTTP/1.1 200 OK
-    profile-title: My VPN
+    profile-title: Example VPN
     subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire=1790951622
     profile-update-interval: 12
     support-url: https://t.me/example_support
@@ -112,34 +109,34 @@ header wins over the body, and in-body lines never appear in the server list.
 === "In the body"
 
     ```
-    #profile-title: My VPN
+    #profile-title: Example VPN
     #subscription-userinfo: upload=0; download=2153701362; total=0; expire=1790951622
     vless://uuid@server1.example.com:443#🇩🇪 Germany
     ```
 
 | Parameter | Value | Effect |
 |---|---|---|
-| `profile-title` | text or `base64:…` | The name users see; subscriptions cannot be renamed. It shares a row with the traffic bar and is truncated to fit, so target 25 characters |
-| `subscription-userinfo` | `key=value; …` | Traffic and expiry, below |
-| `profile-update-interval` | whole hours | How often to re-fetch, when the user leaves the subscription's interval on Auto. Out-of-range values fall back to the client's own interval. Not a polling channel — a subscription is a server list |
-| `support-url` | URL | Adds a support button to the subscription header. An invalid URL hides the button |
-| `profile-web-page-url` | URL | Adds an account or website button. Same validation |
-| `routing` | the profile, base64 of it, a link, or `off` | A [routing profile](routing.md) |
-| `routing-enable` | `0`, `off` or `false` | Withdraws your rules, as `routing: off` does. Any other value has no effect |
-| `subscription-refill-date` | Unix seconds | When the traffic quota next resets, drawn as a date. It survives `subscription-userinfo: 0` |
-| `new-url` | URL | The subscription has moved. The user confirms before the stored URL changes |
-| `new-domain` | host | The same, replacing only the host |
-| `fallback-url` | URL | Kept from the last response that names it, and tried when the primary URL fails. It never replaces the subscription's address |
-| `announce` | text or `base64:…` | One line in the notification centre, as plain text marked as yours, at most 200 characters. See [For providers](index.md#what-this-client-does-not-do) |
+| `profile-title` | text or `base64:…` | The name of the subscription. The user cannot change it. Up to about 25 characters fit |
+| `subscription-userinfo` | `key=value; …` | [Traffic and expiry](#traffic-and-expiry) |
+| `subscription-refill-date` | Unix seconds | The date the traffic resets. Shown even with `subscription-userinfo: 0` |
+| `profile-update-interval` | whole hours, 1 or more | How often to update while the user leaves the interval on Auto. Without it, or with any other value, every 12 hours |
+| `support-url` | URL | The **Support** button. An invalid URL hides it |
+| `profile-web-page-url` | URL | The **Account** button. An invalid URL hides it |
+| `announce` | text or `base64:…` | Your announcement in the notification centre, up to 300 characters. A response without it withdraws the last one. See [what it can hold](index.md#what-this-client-does-not-do) |
+| `routing` | a profile, base64 of it, a link, or `off` | Your [routing profile](routing.md) |
+| `routing-enable` | `0`, `off` or `false` | Withdraws your rules, as `routing: off` does. Other values do nothing |
+| `per-app-proxy-mode`, `per-app-proxy-list` | see the page | [Android apps in and out of the VPN](routing.md#apps-in-and-out-of-the-tunnel) |
+| `new-url` | URL | The subscription has moved. The client asks the user before it changes the address. An `https` subscription cannot move to `http`, nor a public one to the user's own network |
+| `new-domain` | host | The same, for the host alone. `new-url` wins when you send both |
+| `fallback-url` | URL | A second address to try [when the first one fails](responses.md#the-fallback-is-always-tried). The client keeps it until a response comes without it |
 
-`base64:` values are decoded as UTF-8; a value that fails to decode is used verbatim.
-`announce-url`, `banner-*`, `sub-info-*`, `sub-expire*` and `premium-url` are ignored.
-`subscription-name`, `homepage` and `content-disposition` are accepted as fallbacks for
-`profile-title` and `profile-web-page-url`.
+A `base64:` value is UTF-8 text. Without `profile-title` the client takes `subscription-name`, then the file name in
+`content-disposition`. Without `profile-web-page-url` it takes `homepage`. It ignores `announce-url`, `banner-*`,
+`sub-info-*`, `sub-expire*` and `premium-url`.
 
-Set both `support-url` and `profile-web-page-url`. When a refresh is rejected or payment is required,
-the status line tells the user to contact you, and those buttons are the only way to. See
-[Responses and errors](responses.md).
+Set both `support-url` and `profile-web-page-url`. When an update is refused or a payment is due, they are how the user
+reaches you. **Renew** on the notice about an ending subscription opens `profile-web-page-url`, or `support-url` without
+it.
 
 ### Traffic and expiry
 
@@ -149,36 +146,32 @@ subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire
 
 | Field | Meaning |
 |---|---|
-| `upload`, `download` | Bytes. The client shows **upload + download** as used traffic |
-| `total` | Byte limit. `0` means unlimited, and the bar renders as unmetered rather than as full |
+| `upload`, `download` | Bytes. The client shows their sum as used traffic |
+| `total` | The limit in bytes. `0` is unlimited |
 | `expire` | Unix seconds. A value above `32000000000` is read as milliseconds |
 
-Used traffic at or over `total` turns the bar and its label red. An `expire` in the past marks the
-subscription expired. Neither stops anything: the servers stay usable until you stop serving them.
-`subscription-userinfo: 0` hides the traffic block entirely.
+At the limit the traffic bar turns red, and after `expire` the subscription is marked as expired. The servers keep working
+until you stop serving them.
+
+The client notifies the user 3 days and 1 day before `expire`, and when it passes. The user can turn these notices off.
+
+`subscription-userinfo: 0` hides the traffic and the expiry date.
 
 ## The request the client makes
 
 ```http
 GET /your/path HTTP/1.1
-User-Agent: GlitchVPN/<version> (<platform>)
+User-Agent: Glitch/<version> (<platform>)
 Accept: */*
-x-hwid: <random uuid, generated when the app was installed>
+x-hwid: <random uuid, made when the app was installed>
 ```
 
-Serve the subscription over `https`. A plain `http` URL, or one at an address on the user's own
-network, is accepted with a warning that the connection is insecure: over `http` the request, token
-and all, travels in the clear. An `https` URL that redirects to `http` is refused.
+`<platform>` is `android` or `windows`. If your panel picks a format by `User-Agent`, match `Glitch/`.
 
-No device model, no OS version, no locale, no hardware fingerprint. The user can switch `x-hwid` off;
-a subscription cannot switch it on. Reinstalling produces a new identifier, and two installs on one
-machine are two identifiers. See [Identifying devices](devices.md).
+The client adds `If-None-Match` and `If-Modified-Since` when your last answer had an `ETag` or `Last-Modified`. The user
+can switch `x-hwid` off, see [Identifying devices](devices.md).
 
-## Failure behaviour
+Serve the subscription over `https`. The client warns the user about an `http` address or one on their own network, and
+refuses a redirect from `https` to `http`.
 
-One bad entry never discards the batch: unparseable lines are reported individually with the reason,
-and every valid server still loads.
-
-A failed fetch keeps the previous server list, and the header shows the last successful update.
-[Responses and errors](responses.md) covers which status codes end a subscription, which are retried,
-and what the user is told in each case.
+[Responses and errors](responses.md) says what the client does with each status code.
