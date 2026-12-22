@@ -1,7 +1,7 @@
-# Glitch VPN documentation
+# Glitch documentation
 
 Source for <https://glitch-vpn.github.io/docs/> — the integration guide for providers serving the
-Glitch VPN client. Pages live in `docs/`, the site is built with mkdocs-material and published to
+Glitch client. Pages live in `docs/`, the site is built with mkdocs-material and published to
 GitHub Pages by `.github/workflows/pages.yml`.
 
 ## Running it locally

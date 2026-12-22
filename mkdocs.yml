@@ -1,7 +1,7 @@
-site_name: Glitch VPN
-site_description: Documentation for Glitch VPN, an open-source, local-first VPN client
+site_name: Glitch
+site_description: Documentation for Glitch, a VPN client
 site_url: https://glitch-vpn.github.io/docs/
-site_author: Glitch VPN
+site_author: Glitch
 
 repo_url: https://github.com/glitch-vpn/glitch
 repo_name: glitch-vpn/glitch
