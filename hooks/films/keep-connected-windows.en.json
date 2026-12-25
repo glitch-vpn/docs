@@ -1,0 +1,52 @@
+{
+  "length": 11.2,
+  "width": 1116,
+  "height": 1092,
+  "chapters": [
+    {
+      "at": 0,
+      "start": 0,
+      "cues": [
+        [
+          0.1,
+          1.65,
+          "Settings"
+        ],
+        [
+          1.65,
+          4.3,
+          "General"
+        ]
+      ],
+      "point": [
+        3.76,
+        22.53
+      ]
+    },
+    {
+      "at": 4.3,
+      "start": 2,
+      "cues": [
+        [
+          4.3,
+          5.85,
+          "Launch at sign-in"
+        ],
+        [
+          5.85,
+          8.0,
+          "Connect on launch"
+        ]
+      ],
+      "point": [
+        22.4,
+        64.01
+      ]
+    },
+    {
+      "at": 8.0,
+      "start": 4,
+      "cues": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "length": 13.48,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "at": 0,
+      "start": 0,
+      "cues": [
+        [
+          1.75,
+          4.0,
+          "Settings"
+        ],
+        [
+          4.0,
+          5.63,
+          "Connection"
+        ]
+      ]
+    },
+    {
+      "at": 5.63,
+      "start": 2,
+      "cues": [
+        [
+          5.63,
+          7.9,
+          "Connect on launch"
+        ],
+        [
+          7.9,
+          10.18,
+          "Start automatically"
+        ]
+      ]
+    },
+    {
+      "at": 10.18,
+      "start": 4,
+      "cues": []
+    }
+  ]
+}
