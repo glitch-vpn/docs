@@ -1,0 +1,63 @@
+{
+  "length": 22.95,
+  "width": 1000,
+  "height": 900,
+  "chapters": [
+    {
+      "at": 0,
+      "start": 0,
+      "cues": []
+    },
+    {
+      "at": 3.85,
+      "start": 1,
+      "cues": [
+        [
+          7.53,
+          9.75,
+          "Connect"
+        ]
+      ]
+    },
+    {
+      "at": 9.75,
+      "start": 3,
+      "cues": [
+        [
+          9.75,
+          11.3,
+          "Example VPN"
+        ],
+        [
+          11.3,
+          12.85,
+          "Send"
+        ]
+      ]
+    },
+    {
+      "at": 12.85,
+      "start": 5,
+      "cues": [
+        [
+          12.85,
+          16.35,
+          "Add"
+        ]
+      ]
+    },
+    {
+      "at": 16.35,
+      "start": 6,
+      "cues": [
+        [
+          16.35,
+          19.67,
+          "Done"
+        ]
+      ]
+    }
+  ],
+  "pair": true,
+  "preview": false
+}
