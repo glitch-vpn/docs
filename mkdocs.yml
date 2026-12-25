@@ -53,30 +53,148 @@ markdown_extensions:
 
 extra_css:
   - assets/glitch.css
+  - assets/films.css
 
 extra_javascript:
   - assets/navigation.js
   - assets/copy-page.js
+  - assets/films.js
 
 # Publishes each page's Markdown source beside its HTML for the Copy button.
 hooks:
   - hooks/site_links.py
   - hooks/copy_source.py
+  - hooks/guide_films.py
 
 plugins:
   - search
-
-# The header shows the theme's picker beside the languages, and only where there is one.
-extra:
-  alternate:
-    - name: English
-      link: ./
-      lang: en
+  # A page's Russian text stands beside it as <page>.ru.md and is served under /ru/. The providers' pages are English
+  # alone, so the Russian menu links to them where they are.
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: false
+      languages:
+        - locale: en
+          name: English
+          default: true
+        - locale: ru
+          name: Русский
+          site_description: Инструкции к VPN-клиенту Glitch
+          nav:
+            - Главная: index.md
+            - Инструкции:
+                - guides/index.md
+                - С чего начать:
+                    - Установить или обновить Glitch: guides/install.md
+                    - Добавить подписку и подключиться: guides/connect.md
+                    - Сменить сервер, Авто и пинг: guides/change-server.md
+                - Серверы и подписки:
+                    - Мои серверы: guides/own-servers.md
+                    - Подписка, трафик и HWID: guides/subscriptions.md
+                    - Загрузка обновлений через прокси или сервер: guides/downloads.md
+                    - Перенести серверы на Android TV: guides/tv.md
+                - Вид и уведомления:
+                    - Стиль главной, язык и тема: guides/layouts.md
+                    - Маскировка под приложение: guides/disguise.md
+                    - Уведомления и объявления: guides/notifications.md
+                - Подключение:
+                    - Автоподключение и трей: guides/keep-connected.md
+                    - Kill switch: guides/kill-switch.md
+                    - Прокси и системный прокси: guides/proxy.md
+                    - Раздать VPN по Wi-Fi: guides/hotspot.md
+                    - Движок, TLS-отпечаток, IPv6 и UDP: guides/compatibility.md
+                - Маршрутизация:
+                    - guides/routing.md
+                    - Приоритет правил и действие по умолчанию: guides/priority.md
+                    - Профили маршрутизации и geo-файлы: guides/profiles.md
+                    - DNS-сервер и FakeIp: guides/dns.md
+                    - Исключения и блокировка:
+                        - Сайт в обход VPN: guides/bypass.md
+                        - Исключить приложение из VPN: guides/bypass-app.md
+                        - VPN только для выбранных приложений: guides/only-selected.md
+                        - Направить через VPN один сайт: guides/only-site.md
+                        - Заблокировать сайт: guides/block-site.md
+                        - Заблокировать рекламу и трекеры: guides/block-ads.md
+                        - Сайты страны: guides/route-country.md
+                        - IP-адрес или сеть: guides/route-address.md
+                    - Другой сервер:
+                        - Выбрать сервер для одного сайта: guides/route-to-server.md
+                        - Цепочка серверов: guides/route-chain.md
+                    - Расширенные правила:
+                        - Домен и поддомены · domain: guides/rule-domain.md
+                        - Точное имя · full: guides/rule-full.md
+                        - Фрагмент имени · keyword: guides/rules.md
+                        - Шаблон имени · regexp: guides/rule-regexp.md
+                        - Список доменов · geosite: guides/rule-geosite.md
+                        - Диапазон адресов · ip/cidr: guides/rule-ip.md
+                        - Адреса страны · geoip: guides/rule-geoip.md
+                        - Приложение Android · app: guides/rule-app.md
+                        - Программа Windows · process: guides/rule-process.md
+                - Если не работает:
+                    - Проблемы с подключением и диагностика: guides/not-working.md
+                    - Сведения о подключении и внешний IP: guides/connection-info.md
+                    - Инспектор маршрутов: guides/inspector.md
+                    - Логи для поддержки: guides/logs.md
+            # The reference is outside this locale's files. site_links.py adds its relative link.
 
 # Every page is listed here on purpose: `mkdocs build --strict` fails on a page
 # that is not, which is what keeps a half-finished draft from being published.
+# The Russian menu is the plugin's, above: a page added here is added there.
 nav:
   - Home: index.md
+  - Guides:
+      - guides/index.md
+      - Start here:
+          - Install or update Glitch: guides/install.md
+          - Add a subscription and connect: guides/connect.md
+          - Change server, Auto and ping: guides/change-server.md
+      - Servers and subscriptions:
+          - My own servers: guides/own-servers.md
+          - Subscription, traffic and HWID: guides/subscriptions.md
+          - Download updates via proxy or server: guides/downloads.md
+          - Move servers to Android TV: guides/tv.md
+      - Appearance and notifications:
+          - Home style, language and theme: guides/layouts.md
+          - Disguise as app: guides/disguise.md
+          - Notifications and announcements: guides/notifications.md
+      - Connection:
+          - Automatic connection and tray: guides/keep-connected.md
+          - Kill switch: guides/kill-switch.md
+          - Proxy and system proxy: guides/proxy.md
+          - Share the VPN over Wi-Fi: guides/hotspot.md
+          - Engine, TLS fingerprint, IPv6 and UDP: guides/compatibility.md
+      - Routing:
+          - guides/routing.md
+          - Rule priority and Catch All: guides/priority.md
+          - Routing profiles and geo files: guides/profiles.md
+          - DNS server and FakeIp: guides/dns.md
+          - Exceptions and blocks:
+              - Bypass the VPN for a site: guides/bypass.md
+              - Exclude an app from the VPN: guides/bypass-app.md
+              - Use the VPN only for the apps you choose: guides/only-selected.md
+              - Use the VPN for one site: guides/only-site.md
+              - Block a site: guides/block-site.md
+              - Block ads and trackers: guides/block-ads.md
+              - Local sites by country: guides/route-country.md
+              - IP address or range: guides/route-address.md
+          - A different server:
+              - Choose a server for one site: guides/route-to-server.md
+              - Server chain: guides/route-chain.md
+          - Advanced rules:
+              - Domain and subdomains · domain: guides/rule-domain.md
+              - Exact name · full: guides/rule-full.md
+              - Part of a name · keyword: guides/rules.md
+              - Name pattern · regexp: guides/rule-regexp.md
+              - Domain list · geosite: guides/rule-geosite.md
+              - Address range · ip/cidr: guides/rule-ip.md
+              - Country addresses · geoip: guides/rule-geoip.md
+              - Android app · app: guides/rule-app.md
+              - Windows program · process: guides/rule-process.md
+      - Troubleshooting:
+          - Connection problems and diagnostics: guides/not-working.md
+          - Connection info and exit IP: guides/connection-info.md
+          - Routing Inspector: guides/inspector.md
+          - Logs for support: guides/logs.md
   - For providers:
       - providers/index.md
       - Subscription format: providers/subscription.md
@@ -85,3 +203,4 @@ nav:
       - Geo databases: providers/geo.md
       - Deep links: providers/deep-links.md
       - Identifying devices: providers/devices.md
+      - A button for your users: providers/your-users.md

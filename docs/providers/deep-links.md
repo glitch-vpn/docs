@@ -6,6 +6,8 @@ To open Glitch with a subscription ready to add, put the complete URL after `gli
 glitch://add/https://sub.example.com/abc123token
 ```
 
+For a website or bot, see [A button for your users](your-users.md).
+
 ## Import formats
 
 | Link | Payload |

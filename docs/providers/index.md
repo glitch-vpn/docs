@@ -31,6 +31,7 @@ Glitch continues to use saved servers after a failed update.
 | Set DNS, bypass apps or route a site through a named server | [Routing profiles](routing.md) |
 | Publish and check `geoip` and `geosite` lists | [Geo databases](geo.md) |
 | Encode a subscription, server or rule group for import | [Deep links](deep-links.md) |
+| Add an Open in Glitch button or send setup instructions | [A button for your users](your-users.md) |
 
 The user controls which rule groups are enabled, their order, IPv6 and UDP blocking,
 and where unmatched traffic goes. A subscription cannot override these settings.

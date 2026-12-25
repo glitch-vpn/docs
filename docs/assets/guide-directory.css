@@ -1,0 +1,132 @@
+/* tools/guide_fonts.py subsets the app fonts and copies their OFL licences. */
+@font-face {
+  font-family: Tektur;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/tektur/Tektur-Medium-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E,U+00A0,U+2010-2014,U+2018-201D,U+2026;
+}
+@font-face {
+  font-family: Tektur;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/tektur/Tektur-Medium-cyrillic.woff2) format("woff2");
+  unicode-range: U+0401,U+0410-044F,U+0451;
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/fira_sans/FiraSans-Regular-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E,U+00A0,U+2010-2014,U+2018-201D,U+2026;
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/fira_sans/FiraSans-Regular-cyrillic.woff2) format("woff2");
+  unicode-range: U+0401,U+0410-044F,U+0451;
+}
+
+article.md-typeset:has(.guide-directory) h1,
+.guide-directory section h2 {
+  color: var(--md-default-fg-color);
+  font-family: Tektur, sans-serif;
+  font-weight: 500;
+}
+.guide-directory {
+  --group-radius: 12px;
+  display: grid;
+  clear: both;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3rem 1rem;
+}
+.guide-directory section h2 {
+  margin: 0 0 .5rem;
+  font-size: .9rem;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+article.md-typeset .guide-directory :is(ol, ul) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--md-code-bg-color);
+  border-radius: var(--group-radius);
+}
+article.md-typeset .guide-directory :is(ol, ul) > li { margin: 0; padding: 0 }
+.guide-directory li a {
+  display: flex;
+  gap: min(.6rem, 3.2vw);
+  align-items: center;
+  height: 100%;
+  min-height: 2.55rem;
+  padding: .6rem min(.75rem, 4vw);
+  line-height: 1.35;
+  font-family: "Fira Sans", sans-serif;
+  color: var(--md-default-fg-color);
+  border-radius: var(--group-radius);
+}
+.guide-directory li + li { position: relative }
+.guide-directory li + li::before {
+  content: "";
+  position: absolute;
+  inset: 0 min(.75rem, 4vw) auto;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.guide-directory ol a::before {
+  content: counter(list-item);
+  content: counter(list-item) / "";
+  background: light-dark(#d1f3ff, #2c3035);
+  color: var(--md-typeset-a-color);
+  width: 1.35rem;
+  flex: none;
+  text-align: center;
+  border-radius: 50%;
+  font: 700 .7rem/1.35rem var(--md-text-font-family);
+}
+.guide-directory li a::after {
+  content: "";
+  margin-left: auto;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  flex: none;
+  color: var(--md-default-fg-color--lighter);
+}
+.guide-directory li a:is(:hover, :focus-visible) {
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-typeset-a-color);
+}
+.guide-directory li a:active {
+  background: light-dark(#d1f3ff, #2c3035);
+  color: var(--md-default-fg-color);
+}
+
+@media (max-width: 46.25em) {
+  .md-content article.md-typeset:has(.guide-directory) { margin-inline: min(.8rem, 4.2vw) }
+}
+
+@media (min-width: 53.125em) {
+  article.md-typeset:has(.guide-directory) h1 { margin-bottom: 1.3rem }
+  .guide-directory {
+    --group-radius: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-directory section:first-child { grid-column: 1 / -1 }
+  article.md-typeset .guide-directory ol:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .6rem;
+    background: none;
+  }
+  .guide-directory ol li {
+    background: var(--md-code-bg-color);
+    border-radius: var(--group-radius);
+  }
+  .guide-directory li a { font-size: .76rem }
+  .guide-directory ol li a { min-height: 4rem }
+  .guide-directory ol li + li::before, .guide-directory ol a::after { display: none }
+}

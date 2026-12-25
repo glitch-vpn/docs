@@ -1,5 +1,14 @@
 {% extends "base.html" %}
 {% set geo_checker = page and page.file.src_uri == 'providers/geo.md' %}
+{% set guide_directory = page and page.file.src_uri in ['guides/index.md', 'guides/index.ru.md'] %}
+{% set provider_page = page and page.url.startswith('providers/') %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if guide_directory %}
+    <link rel="stylesheet" href="{{ 'assets/guide-directory.css' | url }}">
+  {% endif %}
+{% endblock %}
 
 {% block site_meta %}
   {% if error_root %}
@@ -25,6 +34,22 @@
       try { return readPreference(...args) } catch { return null }
     }
 
+    function readerLanguage() {
+      const choice = __md_get('language')
+      if (choice === 'en' || choice === 'ru') return choice
+      return (navigator.languages || [navigator.language])
+        .map(tag => tag.toLowerCase().split('-')[0])
+        .find(code => code === 'en' || code === 'ru') || 'en'
+    }
+    {% if page and page.url in ('', '.', './') %}
+    // A query or anchor can be part of a shared English link.
+    if (location.pathname === __md_scope.pathname && !location.search && !location.hash) {
+      if (readerLanguage() === 'ru') {
+        location.replace(new URL('ru/', __md_scope))
+      }
+    }
+    {% endif %}
+
     const systemDark = matchMedia('(prefers-color-scheme: dark)')
     function applyTheme(theme) {
       const dark = theme === 'dark' || (theme === 'system' && systemDark.matches)
@@ -43,12 +68,50 @@
         try { __md_set('theme', picker.value) } catch {}
       })
       systemDark.addEventListener('change', () => applyTheme(picker.value))
+      const languages = document.querySelector('.languages')
+      languages.addEventListener('click', event => {
+        const link = event.target.closest('a[hreflang]')
+        if (link) {
+          try { __md_set('language', link.hreflang) } catch {}
+        }
+      })
+      document.addEventListener('click', event => {
+        if (!languages.contains(event.target)) languages.open = false
+      })
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && languages.open) {
+          languages.open = false
+          languages.querySelector('summary').focus()
+        }
+      })
     })
   </script>
   {{ super() }}
 {% endblock %}
 
+{% block content %}
+  {% include "partials/sections.html" %}
+  {{ super() }}
+{% endblock %}
+
 {% block scripts %}
+  {% if guide_directory %}
+    {# Group the original lists without changing their links, anchors or Markdown. #}
+    <script>
+      const directory = document.createElement('div')
+      directory.className = 'guide-directory'
+      for (const heading of document.querySelectorAll('article > h2')) {
+        const list = heading.nextElementSibling
+        if (!list?.matches('ol, ul')) continue
+        if (!directory.isConnected) heading.before(directory)
+        const section = document.createElement('section')
+        section.setAttribute('aria-labelledby', heading.id)
+        list.setAttribute('role', 'list')
+        section.append(heading, list)
+        directory.append(section)
+      }
+    </script>
+  {% endif %}
   {# Material treats alternate *pages* as site roots and fetches a sitemap
      under each one. The language links already point at the translations. #}
   <script>

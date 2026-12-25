@@ -1,0 +1,31 @@
+{% set ru = lang.t('language') == 'ru' %}
+<nav class="sections" aria-label="{{ 'Разделы' if ru else 'Sections' }}">
+  {% if provider_page or not ru %}
+    <a href="{{ 'guides/' | url }}" lang="en" hreflang="en"{% if page and not provider_page %} aria-current="location"{% endif %}>Guides</a>
+  {% endif %}
+  {% if provider_page or ru %}
+    <a href="{{ 'ru/guides/' | url }}" lang="ru" hreflang="ru"{% if page and not provider_page %} aria-current="location"{% endif %}>Инструкции</a>
+  {% endif %}
+  <a href="{{ 'providers/' | url }}" hreflang="en"{% if provider_page %} aria-current="location"{% endif %}>{{ 'Провайдерам' if ru else 'For providers' }}</a>
+</nav>
+<script>
+  // Carry the guide language through English-only reference pages in this tab.
+  // This never changes the language preference used on the next visit.
+  {
+    const key = __md_scope.pathname + 'guide-language'
+    {% if provider_page %}
+      const sections = document.querySelector('.sections')
+      let language = readerLanguage()
+      try { language = sessionStorage.getItem(key) || language } catch {}
+      const russian = language === 'ru'
+      sections.querySelector(russian ? '[lang=en]' : '[lang=ru]').remove()
+      if (russian) {
+        sections.lang = 'ru'
+        sections.setAttribute('aria-label', 'Разделы')
+        sections.lastElementChild.textContent = 'Провайдерам'
+      }
+    {% else %}
+      try { sessionStorage.setItem(key, document.documentElement.lang) } catch {}
+    {% endif %}
+  }
+</script>
