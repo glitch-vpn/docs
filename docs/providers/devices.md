@@ -3,10 +3,11 @@
 ## The request header
 
 ```http
-x-hwid: 8f14e45f-ea2c-4f9c-b1ab-6c5f4d2e7a13
+x-hwid: e76b4f291d803a5c67f2b9190dc43ea8
 ```
 
-Glitch generates a random UUID v4 when it first needs one. It stores the value with the app’s data
+When Glitch first needs an identifier, it generates a random string of 32 lowercase hex digits.
+It stores the value with the app’s data
 and uses it across subscriptions, including redirects and [fallback requests](responses.md#fallback-url).
 Requests for separate routing profiles and geo files omit it.
 

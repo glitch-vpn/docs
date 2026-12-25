@@ -7,7 +7,7 @@ GET /abc123token HTTP/1.1
 Host: sub.example.com
 User-Agent: Glitch/1.0.0-rc.1 (android)
 Accept: */*
-x-hwid: 8f14e45f-ea2c-4f9c-b1ab-6c5f4d2e7a13
+x-hwid: e76b4f291d803a5c67f2b9190dc43ea8
 ```
 
 Match `Glitch/` followed by the app version and the platform in parentheses, `android` or `windows`.
