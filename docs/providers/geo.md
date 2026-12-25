@@ -1,66 +1,97 @@
 # Geo databases
 
-`geoip:ru` and `geosite:category-ads-all` are names of lists inside two files, `geoip.dat` and `geosite.dat`, in
-the v2ray format. Name the files you wrote your [routing profile](routing.md) for:
+`geoip:de` matches an address list. `geosite:category-ads-all` matches a domain list.
+Both look up a tag in a v2ray `.dat` file. If you build your own lists, publish the files
+and name them in the [routing profile](routing.md).
 
 ```json
 {
   "geoip": "https://example.com/geo/geoip.dat",
-  "geosite": "https://example.com/geo/geosite.dat"
+  "geosite": "https://example.com/geo/geosite.dat",
+  "direct": ["geoip:de"],
+  "reject": ["geosite:category-ads-all"]
 }
 ```
 
-If you name none, your rules read the user's default files: v2fly's, unless the user changed them. The same
-happens when an address breaks the rules in [Addresses you name](routing.md#addresses-you-name).
+## Which file a rule uses
 
-## A tag only means something inside the file you name
+Glitch chooses the source separately for `geoip` and `geosite`.
 
-Each builder names its lists as it likes. A tag from one build can be missing from another, or hold other
-entries there.
+| Profile | Source |
+|---|---|
+| Your profile supplies an accepted URL | The file at that URL or a usable saved copy. For v2fly’s latest release URL, Glitch uses the included copy |
+| URL omitted or [refused](routing.md#addresses-you-name) | The corresponding URL from the user’s enabled default group, if set |
+| Neither supplies a URL | The v2fly files included with Glitch |
 
-| You write | `v2fly` | `Loyalsoldier/v2ray-rules-dat` | `DigneZzZ/routing` |
-|---|---|---|---|
-| `geoip:ru` | works | works | works |
-| `geosite:category-ru` | works | works | works |
-| `geosite:category-ads-all` | works | works | **absent**, the list is named `category-ads` |
-| `geosite:category-tr` | absent | absent | absent |
+**A missing file or tag does not prevent a connection.** Glitch skips the affected rules.
+Traffic follows the remaining rules and then **Catch All**. If you supply a valid URL and the download
+fails, Glitch waits for your file. It never substitutes a different database for it.
 
-The client marks a rule whose tag is missing and leaves it out when the user connects. That traffic then
-follows your other rules or the user's Catch All.
+Glitch reconnects automatically when all the files the session is waiting for arrive.
 
-Check your tags [against the file you name](#check-your-own-file). If you build your own, publish the names of
-its lists.
+## Publishing the files
 
-## Publish a validator so clients skip unchanged downloads
+Use a separate URL for each file. Tag names and contents vary between builds. Check each tag against
+the exact file you serve. Use up to 93 ASCII letters, digits, underscores or hyphens for a tag.
+A `geosite` tag can also contain `!` after the first character. In a rule, `@` selects an attribute
+and a leading `!` inverts a `geoip` match. See [rule entries](routing.md#rule-entries).
 
-The client fetches your files when your profile arrives and checks them on every update of the subscription, also
-while the user has your group switched off. Without a validator it downloads the whole file each time.
+| Limit | Per file |
+|---|---|
+| Size | 150 MiB (157,286,400 bytes) |
+| Redirects | Up to five, subject to the [address restrictions](routing.md#addresses-you-name) |
+| Waiting for data | 15 seconds |
+| Body download | 30 minutes |
 
-Any one of these is enough:
+Glitch checks `Content-Length` and also counts the bytes received. For a file over the limit,
+the user can see **The geo database is too large to download**.
 
-- an `ETag` or `Last-Modified` header on the file. GitHub releases send one, `/latest/` links included;
-- a `<file>.sha256` next to the `.dat`: the 64-character hex digest, alone or first on the line, as `sha256sum`
-  prints it.
+Glitch downloads the whole file and keeps the lists needed by enabled rules. A new rule that needs
+a list missing from the saved copy can trigger another full download. To reduce mobile data use,
+publish just the lists your profile needs.
 
+## Updates and cache validators
+
+Glitch checks your files when an enabled group needs them. While the app is running, it also
+checks them on subscription refreshes, including `304` responses. Android background refreshes
+update servers and rules but skip geo files. A disabled group alone triggers no geo downloads.
+Network settings and recent failed attempts can delay a check.
+
+When rules use the included files, Glitch checks for updates about every 30 days for `geoip`
+and every 7 days for `geosite`. After a failed background update of an included file, Glitch
+waits at least a day before another automatic attempt.
+
+Give each file an `ETag` or `Last-Modified` and return `304 Not Modified` when it is unchanged.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/octet-stream
+ETag: "geoip-42"
 ```
-38c25fea171323e0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4
+
+You can also publish a SHA-256 digest alongside your file. For `https://example.com/geo/geoip.dat`,
+serve `https://example.com/geo/geoip.dat.sha256`. Keep the response within 4 KiB. Start it with
+the 64 hexadecimal digits of the digest, optionally followed by whitespace and the filename.
+To generate the file, run this in the directory you publish.
+
+```sh
+sha256sum geoip.dat > geoip.dat.sha256
 ```
 
-## Keep the file small
-
-The client stores only the lists your rules name, but it has to download the whole file to get them, each time
-the file changes and often over mobile data. A rule that names a new list downloads the file again.
-
-- Publish only the lists your rules use. That is a few hundred kilobytes instead of twenty megabytes.
-- Look at the size of your ad-block list. Two builds of the same list can differ a hundredfold.
+When Glitch has the lists it needs, it checks the digest first. A match saves the request for the
+database. Otherwise Glitch requests the file with any stored HTTP validators. Without a usable
+digest or validators, expect another full download.
 
 ## Check your own file
 
-Give a `.dat`, by URL or from disk, and paste your routing profile or one rule per line. The page shows which
-tags are missing and how much of the file the client keeps.
+Choose a file or enter its URL. Paste one rule per line or a JSON profile and select **Measure**.
+The checker reports missing tags and estimates how much of the file Glitch keeps.
 
-The files stay in your browser. A URL works when its host allows cross-origin reads: GitHub's raw files
-do, its release files do not. If it fails, download the file and pick it from disk.
+For JSON profiles, the checker reads the top-level rule lists and the `match` lists of
+[named routes](routing.md#route-by-server-name). It checks base tags only, without `@` attributes.
+
+Files selected from disk stay in the browser. A URL works only if the host allows cross-origin
+requests. If the browser cannot fetch the file, download it and select it from disk.
 
 <div data-geo-slice markdown="0">
   <p><label for="geo-site-url"><strong>geosite.dat</strong></label><br>
@@ -74,11 +105,8 @@ do, its release files do not. If it fails, download the file and pick it from di
     <small>or from disk:</small> <input type="file" data-geo-file="geoip"></p>
 
   <p><label for="geo-rules"><strong>Rules</strong></label><br>
-    <textarea id="geo-rules" data-geo-rules rows="6" style="width:100%" placeholder="geosite:category-ru
-geosite:category-ads-all
-geoip:ru
-
-— or paste the whole profile JSON"></textarea></p>
+    <textarea id="geo-rules" data-geo-rules rows="6" style="width:100%" placeholder="geosite:category-ads-all
+geoip:de"></textarea></p>
 
   <p><button type="button" class="md-button md-button--primary" data-geo-run>Measure</button></p>
 
@@ -87,19 +115,3 @@ geoip:ru
     <div data-geo-out><p>Nothing measured yet.</p></div>
   </div>
 </div>
-
-## Files over 150 MiB are refused
-
-The limit is per file. In the settings the user sees "The geo database is too large to download" next to the
-file, with its size. Rules that need the file are left out until the client gets one it accepts.
-
-The client reads `Content-Length` first and does not start a download over the limit. Without that header it
-stops when the limit is passed.
-
-### If your list is that big, apply it on your servers
-
-Your servers see all traffic that goes through the VPN, so they can block or redirect it from one copy of the
-list. A change there works at once. A list on the client is as old as its last update.
-
-Leave the client the one decision your servers cannot make: which traffic enters the VPN at all. A country and a
-few categories cover that.

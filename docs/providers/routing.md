@@ -1,36 +1,32 @@
 # Routing profiles
 
-A routing profile is a set of rules you ship with a subscription. The user sees it in the settings as a group with
-a name, and can edit it, move it or switch it off. Your next profile replaces their edits.
-
-Your rules work only while the user is connected to your servers. When Auto mixes servers of several providers, no
-provider's rules apply.
-
 ## How a profile reaches the client
 
-Send it in the `routing` header, or in a `#routing:` line of the subscription body. The value is the profile's
-JSON, base64 of it, a link, or `off`.
+Send a JSON object in the `routing` response header or on a `#routing:` line in a list of server links.
+This example sends one exact host through the VPN and the rest of `example.com` direct.
 
 ```http
-routing: ewogICJuYW1lIjogImV4YW1wbGUtcnVsZXMiLAogICJkaXJlY3QiOiBbImdlb3NpdGU6Y2F0ZWdvcnktcnUiLCAiZ2VvaXA6cnUiXQp9
+routing: {"direct":["domain:example.com"],"proxy":["full:mail.example.com"]}
 ```
 
-A new profile replaces the last one, whatever its `name`. It applies on the next connection, and so does a
-withdrawal.
-
-## Withdrawing your rules
-
-Send either of these:
+For non-ASCII text, send the UTF-8 JSON in base64. Both forms below
+send `{"direct":["domain:example.com"]}`.
 
 ```http
-routing: off
-routing-enable: 0
+routing: eyJkaXJlY3QiOlsiZG9tYWluOmV4YW1wbGUuY29tIl19
 ```
 
-Your rules go, together with the geo addresses, the resolvers and the domain strategy. The group stays, switched
-on or off as the user left it.
+```text
+#routing: glitch://routing/add/eyJkaXJlY3QiOlsiZG9tYWluOmV4YW1wbGUuY29tIl19
+```
 
-A response without `routing` withdraws nothing: the last profile stays.
+Glitch stores one rule group per subscription. Each accepted profile replaces the previous profile,
+including user edits, even if its name changes. The user controls the group’s position and whether
+it is enabled. A new group starts enabled. Your next update preserves the user’s choices.
+
+The rules apply when the group is enabled and the connection uses only servers from that
+subscription. If you supply a new profile or withdraw the rules during such a connection,
+Glitch reconnects automatically. If Auto combines subscriptions, no provider group applies.
 
 ## Serving the profile from its own address
 
@@ -38,205 +34,249 @@ A response without `routing` withdraws nothing: the last profile stays.
 routing: glitch://autorouting/add/https://example.com/rules.json
 ```
 
-The client fetches that address on every update of the subscription, after a `304` too, and while the user has
-your group switched off.
+Return `200` with the JSON, its base64 encoding or a `glitch://routing/add/` link.
+The same [size and time limits](responses.md#redirects-and-timeouts) apply as for the subscription.
+Glitch fetches the profile when it receives the address and again when the subscription returns
+`304`, even with the group switched off. The profile request has no `x-hwid`.
 
-- The address follows the rules in [Addresses you name](#addresses-you-name).
-- The answer has to be a profile. A second `autorouting` link in it is not followed.
-- A new response without this header makes the client forget the address. The rules stay.
-- `off` at this address does nothing. Withdraw in the response of the subscription.
+A failed request, a nested `autorouting` link or `off` at the profile URL leaves the previous profile
+in place. If the next full response omits `routing`, Glitch forgets the URL and keeps the rules.
+Both `routing` and `autorouting` also accept `onadd/` in place of `add/`.
+
+## Withdrawing your rules
+
+Send `routing: off` or `routing: glitch://routing/off` in the subscription response.
+You can also set `routing-enable` to `0`, `false` or `off`. These values take precedence over `routing`.
+
+Glitch keeps the group’s position and on/off setting. It clears the rules, geo URLs, DNS settings
+and domain strategy. Omit the [per-app list](#apps-in-and-out-of-the-tunnel) too, since Glitch
+reads it separately.
 
 ## Format
 
 ```json
 {
-  "name": "example-rules",
+  "name": "Example VPN",
+  "reject": ["geosite:category-ads-all"],
+  "direct": ["domain:example.com", "geoip:de"],
+  "proxy": ["full:mail.example.com"],
   "geoip": "https://example.com/geo/geoip.dat",
   "geosite": "https://example.com/geo/geosite.dat",
-  "domainStrategy": "ipifnonmatch",
   "dns": {
-    "servers": ["https://cloudflare-dns.com/dns-query"],
-    "directServers": ["77.88.8.8"]
+    "servers": ["https://dns.example.com/dns-query"],
+    "directServers": ["192.0.2.53"]
   },
-  "reject": ["geosite:category-ads-all"],
-  "direct": ["geosite:category-ru", "geoip:ru", "app:com.my.bank"],
-  "proxy": ["example.com", "process:Discord.exe"]
+  "domainStrategy": "ipifnonmatch"
 }
 ```
 
-| Field | |
+| Field | Value |
 |---|---|
-| `name` | The label of your group. Without it, the group carries your provider name |
-| `reject`, `direct`, `proxy` | The rules, one list per outcome |
-| `geoip`, `geosite` | URLs of the files that `geoip:` and `geosite:` entries read, see [Geo databases](geo.md) |
-| `domainStrategy` | `asis` (default), `ipifnonmatch` or `ipondemand`, see [below](#domainstrategy) |
-| `dns.servers` | Resolvers for names that go through the VPN |
-| `dns.directServers` | Resolvers for names that go direct |
+| `name` | Group label. Defaults to the subscription name |
+| `reject` | List of destinations to block |
+| `direct` | List of destinations to reach outside the VPN |
+| `proxy` | List of destinations to send through the selected VPN connection |
+| `routes` | [Destinations for specific servers or chains](#route-by-server-name) |
+| `geoip`, `geosite` | URLs of [geo databases](geo.md) used by this group |
+| `dns.servers`, `dns.directServers` | [DNS resolvers](#dns) for VPN and direct traffic, respectively |
+| `domainStrategy` | [When to look up destination addresses](#domainstrategy) |
 
-Every field is optional, but there have to be rules, a `domainStrategy` or resolvers. The client ignores fields it
-does not know, and `dns.hosts`: name your resolver by IP.
+Supply at least one usable rule, DNS list or domain strategy. A name and file URLs alone are insufficient.
+Glitch ignores unknown fields and `dns.hosts`.
 
-### What the client leaves out
+## Route by server name
 
-The client leaves out an entry it cannot apply, takes the rest, and shows the user how many entries it left out:
+Use `routes` to send selected destinations through another server in the same subscription.
+For example, publish two servers with distinct names.
 
-- an entry with an unknown prefix or no value;
-- an `app:` entry in `reject`;
-- `0.0.0.0/0`, `::/0`, or ranges that together cover the whole internet, in `direct`;
-- `geoip:!…` in `direct`;
-- an IPv4 address written as IPv6, such as `::ffff:1.2.3.4`;
-- a geo address or a resolver that breaks the rules in [Addresses you name](#addresses-you-name);
-- an unknown `domainStrategy`.
-
-It refuses the whole profile when nothing is left, when the text is not a JSON object, or when `reject`, `direct`
-or `proxy` is not a list. Your last profile then stays.
-
-## Rule entries
-
-| Prefix | Matches | Platforms |
-|---|---|---|
-| `domain:` | a host and all its subdomains | all |
-| `full:` | one host exactly | all |
-| `keyword:` | a substring of the host | all |
-| `regexp:` | a regular expression over the host | all |
-| `geosite:` | a category in your `geosite` file | all |
-| `geoip:` | a country or category in your `geoip` file | all |
-| `app:` | an Android package name, `com.example.app` | Android |
-| `process:` | an executable name, `Discord.exe` | desktop |
-| no prefix | an IP or a range if it reads as one, otherwise a host and its subdomains | all |
-
-For an application on both platforms, send both `app:com.example.app` and `process:Example.exe`. Each platform
-ignores the other's entry.
-
-Dots around a name do not matter in `domain:` and `full:`: `domain:.ru` and `domain:ru` both cover every `*.ru`. In
-`keyword:` they count.
-
-`geosite:` takes an attribute, `geosite:cn@ads`, and names with `!` inside, `geosite:geolocation-!cn`. `geoip:`
-takes the inverse form, `geoip:!ru`, in `reject` and `proxy`.
-
-## Outcomes and precedence
-
-Within your group the more specific entry wins, in this order:
-
-1. `full:`
-2. `domain:`, the one with more labels first
-3. an address or a range, the narrower first
-4. `keyword:` and `regexp:`
-5. `geosite:` and `geoip:`
-
-With `geoip:ru` in `direct` and one Russian address in `proxy`, that address goes through the VPN.
-
-Between equally specific entries, reject beats direct and direct beats proxy. A reject by name also beats a direct or
-proxy entry by address, and the other way round.
-
-`process:` rules do not follow this order or the order of groups. Among them too, reject beats direct and direct beats
-proxy. An application's direct or proxy rule beats the ones for sites, but a rejected site stays rejected for it.
-
-Between groups, the one the user placed higher wins.
-
-Traffic that no rule matches follows the user's **Catch All** setting, which you cannot set. By default it goes through
-the VPN. If your rules assume that the rest goes direct, all of it will come to your servers.
-
-## Addresses you name
-
-The geo files, the resolvers, an `autorouting` address and a `fallback-url` follow the same rules:
-
-- An `https` subscription may not name an `http` address, and an `https` address may not redirect to `http`.
-- An address may not be on the user's own network, unless the subscription is served from there. That covers loopback,
-  private, link-local and shared ranges, IPv6 included, `localhost`, names without a dot, and names ending in
-  `.localhost`, `.local`, `.localdomain`, `.lan`, `.home`, `.home.arpa`, `.internal`, `.intranet`, `.corp` or
-  `.private`.
-
-The client checks the address as you wrote it, not what it resolves to.
-
-| An address that breaks a rule | What happens |
-|---|---|
-| `geoip`, `geosite` | Your rules read the user's [default files](geo.md) |
-| `dns.servers`, `dns.directServers` | The other resolvers in the list apply |
-| `autorouting` | The client does not fetch the profile. The subscription loads |
-| `fallback-url` | There is no fallback |
-
-The client also drops `system` and `dhcp://` as resolvers: they stand for whatever the user's network hands out.
-
-## Android apps are not rejected
-
-An `app:` rule keeps an application in the VPN or out of it. Android cannot block one, so the client leaves out an
-`app:` entry in `reject`. On the desktop, `process:` works in all three lists.
-
-## Apps in and out of the tunnel
-
-Two headers, or the same two as `#` lines in the body, name Android apps to keep out of the VPN or the only ones to
-let in. Send both:
-
-```
-per-app-proxy-mode: bypass
-per-app-proxy-list: com.google.chrome,com.meta.instagram
+```text
+trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfurt
+trojan://example-two@nl.example.com:443?security=tls&sni=nl.example.com#Amsterdam
 ```
 
-| Mode | |
-|---|---|
-| `bypass` | The listed apps go direct |
-| `on` | Only the listed apps go through the VPN |
-| `off`, any other value, or no mode | Nothing |
-
-The apps become `app:` rules in your group. Each response replaces the last list, and a response without the list
-or without `bypass` or `on` removes it. The `app:` rules of your profile stay.
-
-The list holds Android package names of up to 255 characters, separated by commas. The client takes the first 500 and
-drops an entry that is not a package name.
-
-If the user has a rule of their own for the same app, the group placed higher wins. `on` works only while all servers
-of the connection are yours. If the user's rules leave none of your apps in the VPN, the client ignores your `on`.
-
-On Windows the list has no effect.
-
-## DNS
-
-A resolver is an IP or a name, with a port if you need one, or a URL: `https://` for DoH, `tls://` for DoT, `quic://`
-or `tcp://`. `tls://` works only on mihomo. The client cuts off anything after `#`.
-
-The user decides whether your resolvers and `domainStrategy` apply:
-
-- In the standard settings, which the client starts with, they apply when the user sets **DNS server** to
-  **Provider**.
-- With **Advanced settings** on, the servers, the direct servers and the strategy each come from the highest group that
-  sets them.
-
-## `domainStrategy`
-
-It decides whether the router looks up the address of a site opened by name, so that rules by address can match it. Only
-xray has it. mihomo ignores it, and mihomo carries every subscription with a Hysteria2, TUIC, AnyTLS, WireGuard or
-AmneziaWG server.
-
-Under `asis`, the default, `geoip:ru` does not match a site opened by name. Add the names: `geosite:category-ru` and
-`domain:ru`. Do not count on `ipifnonmatch` instead, since [the user decides](#dns) whether it applies.
-
-With `ipifnonmatch` or `ipondemand`, xray sends its lookups to `dns.servers` through the VPN and does not use
-`dns.directServers`. That is with FakeIp on and Catch All through the VPN, as the client starts.
-
-## Other formats accepted
-
-A profile in this shape works as it is:
+Send this profile with those links. Traffic to `video.example.com` and its subdomains goes through
+Amsterdam. Traffic to `mail.example.com` goes through Frankfurt first and exits in Amsterdam.
 
 ```json
 {
-  "Name": "example-rules",
+  "routes": [
+    {"server": "Amsterdam", "match": ["domain:video.example.com"]},
+    {"chain": ["Frankfurt", "Amsterdam"], "match": ["full:mail.example.com"]}
+  ]
+}
+```
+
+- Use exactly one of `server` or `chain` per route. A chain takes two or three distinct names, entry first.
+  Give each hop a different server configuration. Changing only the label does not create another hop.
+- `match` is a list of [rule entries](#rule-entries). Glitch skips `app:` and `process:` here.
+  If two routes repeat a matcher, the first keeps it.
+- Copy the decoded name, including case. Glitch trims and collapses whitespace. `Amsterdam` matches
+  `🇳🇱 Amsterdam` too. A flag in the rule must match the flag in the server link. A country learned
+  from the exit address does not count.
+- Glitch looks up names again on each connection. Keep names stable when you rotate credentials.
+  If several servers share a name, `server` uses them as a group. A chain takes the first match for each hop.
+- **A missing or unsupported target blocks matching traffic.** Glitch never shortens a broken chain.
+  If the matcher itself needs a missing [geo file](geo.md), the rule is skipped until the file is ready.
+
+| Limit | Scope |
+|---|---|
+| 256 route objects | One `routes` array |
+| 10,000 distinct valid matchers | All `match` lists together. Malformed values can also use space |
+| 256 UTF-16 code units | Name after removing the flag and cleaning whitespace. Longer names cannot match |
+| 64 target servers, 16 target groups and 16 chains | All active rules in one connection, including the user’s rules |
+
+Use `routes` only in a subscription profile. A standalone [routing link](deep-links.md#routing-links)
+has no subscription to look up names in and refuses the field.
+
+## Rule entries
+
+| Entry | Matches |
+|---|---|
+| `full:mail.example.com` | Exactly that host |
+| `domain:example.com` or `example.com` | That host and all its subdomains |
+| `192.0.2.5` or `192.0.2.0/24` | An IP address or CIDR range. IPv6 works too |
+| `keyword:video` | A substring of the host |
+| `regexp:^video[0-9]+[.]example[.]com$` | A regular expression over the host |
+| `geosite:category-ads-all` | A domain list in `geosite` |
+| `geoip:de` | An address list in `geoip` |
+| `app:com.example.app` | An Android package in VPN mode, in `direct` or `proxy` |
+| `process:Example.exe` | A Windows executable, in `reject`, `direct` or `proxy` |
+
+Use lowercase prefixes. `domain:` and `full:` ignore surrounding dots. `keyword:` keeps them.
+Glitch accepts `*.example.com` without warning, but it matches nothing. Use `example.com`
+for the host and its subdomains.
+
+For an app on both platforms, include both entries. Each platform ignores the other’s entry.
+
+`geosite:` accepts attributes such as `geosite:cn@ads` and names such as `geosite:geolocation-!cn`.
+`geoip:!de` matches addresses outside the list and is allowed in `reject`, `proxy` and `routes`.
+
+## Outcomes and precedence
+
+For sites and addresses, Glitch checks enabled groups in the order the user set. The first matching
+group wins. Within a group, Glitch checks the following entries in order.
+
+1. `full:`
+2. `domain:`, more labels first
+3. IP addresses and ranges, narrower first
+4. `keyword:` and `regexp:`
+5. `geosite:` and `geoip:`
+
+Ties go to `reject`, then `direct`, then `routes` in order, then `proxy`.
+A winning block by name also overrides a non-blocking result by address and vice versa.
+
+Windows process rules ignore group order. For the same process, `reject` wins over `direct`,
+then `proxy`. A process rule can override a site’s path but cannot override a site block.
+
+Unmatched internet traffic follows the user’s **Catch All** setting, through the VPN by default.
+The user also controls IPv6 and UDP blocking. No profile can override those blocks.
+
+## What the client leaves out
+
+Glitch skips invalid entries and shows the number skipped. These include unknown prefixes,
+empty values, invalid regular expressions, `app:` in `reject` and IPv4-mapped IPv6 addresses.
+In `direct` it also drops inverted `geoip:` entries and ranges that individually or together cover
+the public address space of an IP family. Check exceptions carefully. A skipped exception can
+leave a broader rule in effect.
+
+Glitch keeps the previous profile if the new one has no usable content, is not a JSON object,
+or supplies a non-null rule list of the wrong type. A malformed `routes` field rejects the entire
+profile, including a null or oversized list, an invalid target, a repeated hop name or a missing
+`match` list. A blank target name or one longer than 288 UTF-16 code units after cleaning is invalid.
+
+## Addresses you name
+
+Use public HTTPS URLs with ASCII hostnames for `geoip`, `geosite`, `autorouting` and `fallback-url`.
+If the subscription or a redirect used HTTPS, Glitch refuses HTTP URLs. An HTTPS request cannot
+redirect to HTTP. A separately fetched profile also inherits restrictions from its own redirects.
+
+A local address is allowed only when the subscription and the route that delivered the setting
+stayed on the user’s network. Glitch checks the written host, including loopback, private,
+link-local and shared ranges, single-label names and the following suffixes.
+
+```text
+.localhost .local .localdomain .lan .home .home.arpa .internal .intranet .corp .private
+```
+
+| Refused address | Result |
+|---|---|
+| `geoip` or `geosite` | The URL is dropped. The rules inherit the [default file](geo.md#which-file-a-rule-uses) |
+| DNS resolver | Glitch skips that resolver |
+| `autorouting` | The subscription still loads. The previous rules stay |
+| `fallback-url` | Glitch stores no fallback |
+
+## Apps in and out of the tunnel
+
+To keep a banking app outside the VPN, use `bypass`. Send both headers or the corresponding
+`#` lines. They apply in Android VPN mode.
+
+```http
+per-app-proxy-mode: bypass
+per-app-proxy-list: com.example.browser,com.example.bank
+```
+
+Glitch adds one rule per listed app to your subscription’s group. The first app rule in group
+order wins. Only the user chooses between **All through VPN** and **Selected only**.
+
+| `per-app-proxy-mode` | **All through VPN** | **Selected only** |
+|---|---|---|
+| `bypass` (`direct` rule) | Listed apps go direct | No change |
+| `on` (`proxy` rule) | No change | Listed and user-selected apps use the VPN |
+
+If the user chooses no apps under **Selected only** and has their own rules to send sites or
+addresses through the VPN or block them, Glitch skips your `on` list so those rules apply in every app.
+
+Separate package names with commas. Use at least two dot-separated parts, each starting with a
+letter and containing only ASCII letters, digits or underscores. Glitch skips invalid names and
+keeps up to 500 distinct names of at most 255 characters each. A list longer than 128,000 characters
+is discarded in full. Glitch excludes its own app from the list.
+
+A replacement response without the list removes the list’s rules. The same applies if
+`per-app-proxy-mode` is `off`, missing or unknown. A `304` keeps the list.
+The profile’s own `app:` rules are separate.
+
+## DNS
+
+Use an IP address or hostname with an optional port, or a resolver URL. Both engines accept
+`https://` and `tcp://`. Use `tls://` for DNS over TLS on mihomo. On xray, `quic://` works only
+for direct lookups. Glitch strips `#` and everything after it. For a public subscription, avoid
+local addresses, `system` and `dhcp://`. HTTPS delivery also rules out cleartext HTTP resolvers.
+
+- In standard settings, the default is **Automatic**. To use your DNS settings, the user selects
+  **Provider** under **DNS server** and connects through your subscription.
+- With **Advanced settings** on, Glitch takes each resolver list and the domain strategy separately
+  from the highest active group with a usable value for that field.
+
+## domainStrategy
+
+In standard settings, your strategy applies only if the user selects **Provider** under
+**DNS server**. The default is **Automatic**. With **Advanced settings** on, see [DNS](#dns).
+
+| Value | When xray looks up the IP address for routing |
+|---|---|
+| `asis` (default) | No extra lookup for a destination given by name |
+| `ipifnonmatch` | If the name did not match |
+| `ipondemand` | When an address rule needs it |
+
+Values are case-insensitive. Glitch drops unknown values. With FakeIp enabled and **Catch All**
+through the VPN, the last two strategies use `dns.servers` for routing lookups and ignore
+`dns.directServers`. mihomo ignores `domainStrategy`. Include domain rules when you need to match
+sites opened by name.
+
+## Other formats accepted
+
+Glitch also reads this JSON format. Keep its field names separate from the format above.
+If you mix them, Glitch reads the lowercase format. Both accept `routes`.
+
+```json
+{
+  "Name": "Example VPN",
   "Geoipurl": "https://example.com/geo/geoip.dat",
-  "Geositeurl": "https://example.com/geo/geosite.dat",
   "DomainStrategy": "IPIfNonMatch",
-  "RemoteDNSDomain": "https://cloudflare-dns.com/dns-query",
-  "RemoteDNSIP": "1.1.1.1",
-  "DomesticDNSIP": "77.88.8.8",
-  "DnsHosts": { "cloudflare-dns.com": "1.1.1.1" },
-  "BlockSites": ["geosite:category-ads-all"],
-  "BlockIp": [],
-  "DirectSites": ["geosite:category-ru"],
-  "DirectIp": ["geoip:ru"],
-  "ProxySites": ["example.com"],
-  "ProxyIp": [],
-  "GlobalProxy": "true",
-  "FakeDNS": "false",
-  "LastUpdated": "1790951622"
+  "RemoteDNSDomain": "https://dns.example.com/dns-query",
+  "BlockSites": ["full:ads.example.com"],
+  "DirectIp": ["geoip:de"],
+  "ProxySites": ["domain:example.com"]
 }
 ```
 
@@ -247,16 +287,10 @@ A profile in this shape works as it is:
 | `DirectSites`, `DirectIp` | `direct` |
 | `ProxySites`, `ProxyIp` | `proxy` |
 | `Geoipurl`, `Geositeurl` | `geoip`, `geosite` |
-| `DomainStrategy` | `domainStrategy`, in any case |
-| `RemoteDNSDomain`, `RemoteDNSIP`, `RemoteDns` | `dns.servers` |
-| `DomesticDNSDomain`, `DomesticDNSIP`, `DomesticDns` | `dns.directServers` |
+| `DomainStrategy` | `domainStrategy` |
+| `RemoteDNSDomain`, `RemoteDNSIP`, `RemoteDns` | `dns.servers` in this order |
+| `DomesticDNSDomain`, `DomesticDNSIP`, `DomesticDns` | `dns.directServers` in this order |
 
-The client ignores the rest:
-
-| Field | Why |
-|---|---|
-| `GlobalProxy` | Catch All is the user's setting. Rules written for `GlobalProxy: false` behave differently here |
-| `RemoteDNSType`, `DomesticDNSType` | The scheme of the URL says whether a resolver is DoH |
-| `DnsHosts` | Name your resolver by IP |
-| `FakeDNS` | FakeIp is the user's setting, on by default |
-| `LastUpdated` | The last profile delivered is the one in use |
+Glitch ignores `GlobalProxy`. Only the user can change the routing mode.
+Glitch also ignores `FakeDNS`, `DnsHosts`, `RemoteDNSType`, `DomesticDNSType` and `LastUpdated`.
+The resolver URL supplies the protocol. The last accepted profile wins.

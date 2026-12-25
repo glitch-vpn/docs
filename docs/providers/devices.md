@@ -1,34 +1,54 @@
 # Identifying devices
 
-The client sends one identifier with every subscription request, in the header panels already read:
+## The request header
 
 ```http
 x-hwid: 8f14e45f-ea2c-4f9c-b1ab-6c5f4d2e7a13
 ```
 
-It is a random UUID made when the app is installed. Nothing in it comes from the hardware, and no other
-client computes the same value. Reinstalling the app or clearing its data makes a new one. Two installs on
-one computer are two identifiers.
+Glitch generates a random UUID v4 when it first needs one. It stores the value with the app’s data
+and uses it across subscriptions, including redirects and [fallback requests](responses.md#fallback-url).
+Requests for separate routing profiles and geo files omit it.
 
-The `User-Agent` names the client's version and the system, `android` or `windows`. The client sends no
-model, OS version or locale.
-
-## The user can switch it off
-
-The identifier is on by default. With **Share HWID with providers** off in the settings, the client sends no
-`x-hwid` at all.
-
-A subscription cannot switch it back on. The client ignores `subscription-always-hwid-enable` and
+**Share HWID with providers** is on by default. When the user turns it off, the header is absent.
+Turning it back on reuses the stored value. Glitch ignores `subscription-always-hwid-enable` and
 `subscription-alternative-hwid-enabled`.
+
+The [User-Agent](subscription.md#the-request-the-client-makes) gives the app version and platform.
+Glitch sends no hardware identifier, device model, OS version or locale.
 
 ## Device limits
 
-"At most N devices per subscription" works, with two things to plan for:
+To tell a user who is adding a subscription that all slots are taken, return no servers and set
+`x-hwid-max-devices-reached: true`. Include a link where they can free a slot.
 
-- **A reinstall takes a slot.** With a limit of 1, a user who resets their phone is locked out. Leave
-  headroom, drop the oldest identifier when a new one arrives, or let the user free a slot.
-- **A user who switched `x-hwid` off sends nothing.** Count all such requests as one device. If you refuse
-  them, the user sees a broken subscription.
+```http
+HTTP/1.1 403 Forbidden
+x-hwid-max-devices-reached: true
+profile-web-page-url: https://example.com/devices
+support-url: https://example.com/support
+Content-Type: text/plain; charset=utf-8
 
-A limit that must hold against reinstalls cannot rest on `x-hwid`. Give each user their own subscription URL
-and limit concurrent sessions on your servers.
+Remove a device from your account and try again.
+```
+
+On a phone or computer, Add and Home show **Device limit reached** when there are no servers.
+They offer **Account** or, if there is no account link, **Support**. A `403` keeps any saved servers. To [clear the list](responses.md#serving-no-servers),
+send `204` with `profile-title` as well as the device-limit header.
+
+| Response headers | Device limit detected |
+|---|---|
+| `x-hwid-max-devices-reached: true` | Yes |
+| `x-hwid-limit: true` alone | Yes |
+| `x-hwid-limit: true` and `x-hwid-not-supported: true` without `x-hwid-max-devices-reached` | No |
+| `x-hwid-not-supported: true` alone, or a message in the body alone | No |
+
+Use the literal value `true`. Case and surrounding whitespace do not matter. These are HTTP headers
+only. A usable server list takes precedence, as do `408`, `429` and server errors.
+See [how Glitch chooses the message](responses.md#when-add-finds-no-servers).
+
+## Counting devices
+
+Count the identifier within each subscription. Clearing app data or reinstalling with fresh data
+creates a new identifier. Let users release old slots. Decide how to handle requests without
+`x-hwid` separately. If you need a limit on simultaneous connections, enforce it on your servers.

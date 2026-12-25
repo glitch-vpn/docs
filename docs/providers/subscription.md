@@ -1,177 +1,234 @@
 # Subscription format
 
-A subscription is a URL the user adds to the client. The client reads the servers from the body and everything else from
-the response headers, and fetches the URL again on a schedule.
+## The request the client makes
+
+```http
+GET /abc123token HTTP/1.1
+Host: sub.example.com
+User-Agent: Glitch/1.0.0-rc.1 (android)
+Accept: */*
+x-hwid: 8f14e45f-ea2c-4f9c-b1ab-6c5f4d2e7a13
+```
+
+Match `Glitch/` followed by the app version and the platform in parentheses, `android` or `windows`.
+The user can turn off [`x-hwid`](devices.md). Serve the subscription over HTTPS.
+Glitch warns about HTTP and addresses on the user’s network.
+
+In standard settings, Glitch retries a failed direct request through up to three of your servers.
+Accept requests for the subscription, routing profile and geo files from those servers’ addresses.
+Do not limit these requests by IP.
+
+With a saved list, Glitch sends `If-None-Match` for a stored `ETag` and `If-Modified-Since` for
+`Last-Modified`. These headers go only to the initial URL, never to redirect targets or the fallback.
+Return `304` only when the subscription, including its metadata, is unchanged.
+
+Glitch stores the validators from whichever address answers, including the [fallback](responses.md#fallback-url),
+and sends them to the main address on the next request. Derive `ETag` from the content in the
+same way on both hosts. If the hosts number versions independently, one can return `304` for
+a list the user does not have.
+
+## Body formats
+
+| Body | What to send |
+|---|---|
+| Plain text | One server link per line, UTF-8 |
+| Base64 | Encode the entire list. Standard and URL-safe alphabets work, with or without padding |
+| Clash or mihomo YAML | A top-level `proxies:` list. Send routing separately as a [routing profile](routing.md) |
+| Xray JSON | One configuration or a list of configurations with `outbounds` |
+| WireGuard or AmneziaWG `.conf` | One configuration with `[Interface]` and at least one `[Peer]` |
+
+The response body limit is **8 MiB**. The limit for a server link or raw configuration is
+**65,536 UTF-16 code units**. Glitch skips unreadable entries when others work.
+See [responses without usable servers](responses.md#serving-no-servers).
+
+YAML, Xray JSON and a `.conf` can also be sent in base64.
+In a list of links, a `.conf` adds one server and ends at the next link. A `.conf` on its own
+counts as one configuration even with several `[Interface]` sections.
+
+For YAML and Xray JSON, put [metadata](#metadata) in the HTTP headers.
+For YAML, the recognized proxy types are `vless`, `trojan`, `vmess`, `tuic`, `anytls`, `ss`,
+`hysteria2`, `hy2`, `wireguard`, `socks5`, `http`, `mieru` and `ssr`. The last two run on mihomo.
+Glitch ignores `rules` and `proxy-groups`.
+
+Glitch imports each server in `outbounds` under the name in the Xray configuration’s `remarks`.
+These servers run only on xray. Glitch ignores `routing`, `dns` and `inbounds`.
+Glitch does not read sing-box JSON.
 
 ## Supported protocols
 
-| Protocol | Scheme | Carried by |
+| Protocol | Server link | Engines |
 |---|---|---|
 | VLESS | `vless://` | xray, mihomo |
 | Trojan | `trojan://` | xray, mihomo |
 | Shadowsocks | `ss://` | xray, mihomo |
-| VMess | `vmess://`, as base64 JSON or as a URI | xray, mihomo |
-| Hysteria2 | `hysteria2://`, `hy2://` | mihomo |
+| VMess | `vmess://` with base64 JSON or a URI | xray, mihomo |
+| Hysteria2 | `hysteria2://`, `hy2://`. The default port is 443 | xray, mihomo. Port ranges and `mport` require mihomo |
 | TUIC | `tuic://` | mihomo |
 | AnyTLS | `anytls://` | mihomo |
-| AmneziaWG | `awg://`, `wireguard://` or `wg://` with AmneziaWG parameters, or a raw `.conf` in the body | mihomo |
-| WireGuard | `wireguard://`, `wg://`, or a raw `.conf` in the body | mihomo |
+| WireGuard | `wireguard://` or `wg://` with address and parameters, or `awg://` followed by a base64-encoded `.conf` | mihomo |
+| AmneziaWG | Same link formats as WireGuard, with [AmneziaWG settings](#wireguard-and-amneziawg) | mihomo |
 | SOCKS5 | `socks://`, `socks5://`, `socks5h://` | xray, mihomo |
 | HTTP proxy | `http://`, `https://` | xray |
 
-`socks4://`, `ssr://` and `hysteria://` (version 1) are not supported.
+`socks4://`, `socks4a://`, `ssr://` and Hysteria 1 (`hysteria://`) are unsupported.
 
-A link the client cannot read never costs the user the rest: the client skips it and loads the other servers.
+### Mixing protocols
 
-### Links the client reads like the rest of the field
+Selecting one server by hand leaves the others out of the pool. **Auto** balances up to 50 servers
+on one engine. For longer lists it takes the 50 with the best recent ping measurements.
 
-**WireGuard:** `wireguard://<private key>@host:port?publickey=…&address=…#name`. The port is required, and a link without
-an address gets none.
+In automatic engine mode, Glitch chooses the engine that carries the most servers and prefers xray
+when both carry the whole pool. **Auto** leaves out servers the chosen engine cannot carry.
+The user can still select them by hand. Specific transport settings,
+[named routes](routing.md#route-by-server-name) and the user’s engine choice can affect the result.
 
-| Parameter | Other names |
+Keep HTTP proxies separate from protocols that require mihomo. An HTTP proxy and a WireGuard
+server can each work alone but cannot share one engine. Test the exact links you publish.
+
+### WireGuard and AmneziaWG
+
+```text
+wg://0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef@wg.example.com:51820?publickey=abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789&address=10.0.0.2%2F32#Amsterdam
+```
+
+Use an explicit port and 32-byte keys in base64 or hexadecimal. Supply the client address as
+`address` in a link or `Address` in a `.conf`. Without it, Glitch lists the server but cannot connect.
+
+| Parameter | Accepted alternatives or default |
 |---|---|
-| private key, in the login | `privatekey`, `pk` |
+| Private key before `@` | `privatekey` or `pk` if the login is empty |
 | `publickey` | `peerpublickey`, `pub`, `peerpub` |
 | `presharedkey` | `psk` |
 | `address` | `ip`, `localaddress` |
-| `allowedips`, by default `0.0.0.0/0, ::/0` | |
-| `keepalive`, `mtu`, `dns` | |
-| `reserved`: `a,b,c` or base64 of three bytes | |
+| `allowedips` | Defaults to `0.0.0.0/0,::/0` |
+| `keepalive`, `mtu` | Optional |
+| `dns` | Accepted and ignored. Set resolvers in the [routing profile](routing.md#dns) |
+| `reserved` | Three comma-separated bytes or their base64 encoding |
 
-Any of `jc`, `jmin`, `jmax`, `s1`–`s4`, `h1`–`h4` or `i1`–`i5` makes it AmneziaWG.
+A nonempty `jc`, `jmin`, `jmax`, `s1`–`s4`, `h1`–`h4` or `i1`–`i5` identifies an AmneziaWG link.
+In a configuration file, Glitch also recognizes `ITime` in `[Interface]`.
 
-**SOCKS5:** `socks5://user:pass@host:port#name`. The login may also be base64 of `user:pass`.
+To send several configurations, encode each UTF-8 `.conf` separately in URL-safe base64 without
+padding, prepend `awg://` and append an optional `#name`. Put each result on its own line.
 
-**HTTP proxy:** `http://user:pass@host:port#name`, or `https://` for a proxy behind TLS, with `sni` and `pcs` (a pinned
-certificate). An `https://` link with `insecure=1`, `allowInsecure=1` or `allow_insecure=1` is refused. An HTTP proxy
-carries no UDP, so UDP is dropped.
+### SOCKS5 and HTTP proxies
 
-- An `http://` or `https://` line counts as a server only when the response carries one of your subscription headers or a
-  metadata line. It needs a port, an empty path or `/`, and no parameters but `sni` and `pcs`.
-- Percent-encode `/` and `@` in a password. The login ends at the last `@`, and a link with a bare `/` or `@` in the
-  login is refused, unless the login is base64 of `user:pass` or a WireGuard key.
-- `socks5://` and `http://` send the login and every destination in the clear. The client marks such a server as
-  unencrypted.
+```text
+socks5://example:sample@proxy.example.com:1080#SOCKS
+https://example:sample@proxy.example.com:8443?sni=proxy.example.com#HTTPS
+```
 
-### What you mix decides which engine runs the whole subscription
+Use an explicit port. The login can be `user:password` or its base64 encoding.
+Percent-encode `/` and `@` in a password. Plain SOCKS5 and HTTP expose the login and destination
+to the network. An HTTP proxy carries no UDP.
 
-The servers of a subscription connect as one group, on one engine. VLESS, VMess, Trojan, Shadowsocks, SOCKS5 and HTTP
-proxies run on xray. One Hysteria2, TUIC, AnyTLS, WireGuard or AmneziaWG server moves the whole group to mihomo.
+For an HTTP or HTTPS proxy, supply a recognized [metadata](#metadata) field in the subscription.
+This also applies to YAML `http` entries. Use an empty path or `/`. The only accepted query keys
+are `sni` and `pcs` (the certificate’s SHA-256 digest in hexadecimal).
+Glitch refuses HTTPS links with `insecure=1`, `allowInsecure=1` or `allow_insecure=1`.
 
-- `mux` and `xudp` work only on xray. The uTLS fingerprints and balancer strategies differ too. If your VLESS servers are
-  tuned for xray, serve the others as a separate subscription.
-- mihomo does not carry HTTP proxies. A group that holds both has no engine for all of it.
-
-### At most 50 servers balance at once
-
-In a larger subscription, Auto uses the 50 servers with the best last ping. The user can still pick any server by hand.
-
-## Body formats
-
-| Body | Read as |
-|---|---|
-| Base64 | The whole body in base64, one link per line inside. URL-safe base64 and missing padding are fine |
-| Plain text | One link per line |
-| Clash / mihomo YAML | The servers in `proxies:`. The client does not read `rules:` and `proxy-groups:`, so send rules as a [routing profile](routing.md) |
-| A raw WireGuard or AmneziaWG `.conf` | One server. `Jc`, `Jmin`, `Jmax`, `S1`–`S4`, `H1`–`H4` or `I1`–`I5` make it AmneziaWG |
-
-A body with `[Interface]` anywhere is read as one `.conf`, so you cannot mix a config with links. For several AmneziaWG
-servers, send one `awg://` line each.
-
-A response over 8 MB counts as a failed update. A link may be up to 64 KiB.
+For a [pasted or imported link](deep-links.md), include a login or a `#name` to distinguish a proxy
+from a subscription URL.
 
 ## Server names
 
-The name is the URL fragment, percent-encoded or not: `#🇩🇪 Germany`.
+Put the name after `#`, for example `#Frankfurt` or `#New%20York`. In VMess JSON use `ps`.
+The first flag emoji supplies the country icon and disappears from the name. After a leading flag,
+Glitch also trims spaces and separators such as `|`, `-`, `–`, `—`, `·`, `:` and `/`.
+Without a flag, Glitch can learn the country from the server’s exit address.
 
-The first flag emoji becomes the server's country icon and leaves the name, together with a separator after it (`|`, `-`,
-`·`, `:`, `/`). Other emoji stay. The client does not guess a country from letters. A server without a flag gets the
-country of its exit once the user has connected through it.
-
-If you change only the name, the server keeps its place in the user's favourites. Any other change in the link makes it a
-new server.
+Glitch keeps favourites and ping history for an unchanged link or an unambiguous name-only change.
+If several old or new links are identical apart from the name, Glitch cannot pair the renames.
+Other changes, even reordering query parameters, can create a new server. Update any
+[named routes](routing.md#route-by-server-name) when you rename a server.
 
 ## Metadata
 
-Send each parameter as a response header or as a body line that starts with `#`. The header wins over the body.
+Use HTTP response headers for every body format. In a plain or base64 list of links you can also
+put `#field: value` lines inside the list. Names are case-insensitive. Glitch takes the parsed
+header value first, then the body value for each missing field.
 
-=== "Headers"
-
-    ```http
-    HTTP/1.1 200 OK
-    profile-title: Example VPN
-    subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire=1790951622
-    profile-update-interval: 12
-    support-url: https://t.me/example_support
-    profile-web-page-url: https://example.com/account
-    ```
-
-=== "In the body"
-
-    ```
-    #profile-title: Example VPN
-    #subscription-userinfo: upload=0; download=2153701362; total=0; expire=1790951622
-    vless://uuid@server1.example.com:443#🇩🇪 Germany
-    ```
-
-| Parameter | Value | Effect |
-|---|---|---|
-| `profile-title` | text or `base64:…` | The name of the subscription. The user cannot change it. Up to about 25 characters fit |
-| `subscription-userinfo` | `key=value; …` | [Traffic and expiry](#traffic-and-expiry) |
-| `subscription-refill-date` | Unix seconds | The date the traffic resets. Shown even with `subscription-userinfo: 0` |
-| `profile-update-interval` | whole hours, 1 or more | How often to update while the user leaves the interval on Auto. Without it, or with any other value, every 12 hours |
-| `support-url` | URL | The **Support** button. An invalid URL hides it |
-| `profile-web-page-url` | URL | The **Account** button. An invalid URL hides it |
-| `announce` | text or `base64:…` | Your announcement in the notification centre, up to 300 characters. A response without it withdraws the last one. See [what it can hold](index.md#what-this-client-does-not-do) |
-| `routing` | a profile, base64 of it, a link, or `off` | Your [routing profile](routing.md) |
-| `routing-enable` | `0`, `off` or `false` | Withdraws your rules, as `routing: off` does. Other values do nothing |
-| `per-app-proxy-mode`, `per-app-proxy-list` | see the page | [Android apps in and out of the VPN](routing.md#apps-in-and-out-of-the-tunnel) |
-| `new-url` | URL | The subscription has moved. The client asks the user before it changes the address. An `https` subscription cannot move to `http`, nor a public one to the user's own network |
-| `new-domain` | host | The same, for the host alone. `new-url` wins when you send both |
-| `fallback-url` | URL | A second address to try [when the first one fails](responses.md#the-fallback-is-always-tried). The client keeps it until a response comes without it |
-
-A `base64:` value is UTF-8 text. Without `profile-title` the client takes `subscription-name`, then the file name in
-`content-disposition`. Without `profile-web-page-url` it takes `homepage`. It ignores `announce-url`, `banner-*`,
-`sub-info-*`, `sub-expire*` and `premium-url`.
-
-Set both `support-url` and `profile-web-page-url`. When an update is refused or a payment is due, they are how the user
-reaches you. **Renew** on the notice about an ending subscription opens `profile-web-page-url`, or `support-url` without
-it.
-
-### Traffic and expiry
-
+```text
+#profile-title: Example VPN
+#subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire=1893456000
+#profile-update-interval: 12
+#support-url: https://example.com/support
+#profile-web-page-url: https://example.com/account
+trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfurt
 ```
-subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire=1790951622
+
+| Header | Value and effect |
+|---|---|
+| `profile-title` | Subscription name, up to 128 UTF-16 code units. Plain text or `base64:` followed by UTF-8 text encoded in base64 |
+| `subscription-userinfo` | [Traffic and expiry](#traffic-and-expiry) |
+| `subscription-refill-date` | Unix timestamp of the next traffic reset |
+| `profile-update-interval` | Positive whole hours. Auto defaults to 12 hours if absent or invalid. See [retry schedule](responses.md#retry-schedule) |
+| `support-url` | HTTP or HTTPS URL for **Support** |
+| `profile-web-page-url` | HTTP or HTTPS URL for **Account** and the first choice for **Renew** |
+| `announce` | [Announcement](#announcements) in plain text or `base64:` form |
+| `routing` | [Routing profile](routing.md), base64 JSON, routing link or `off` |
+| `routing-enable` | `0`, `false` or `off` withdraws the profile |
+| `per-app-proxy-mode`, `per-app-proxy-list` | [Android app rules](routing.md#apps-in-and-out-of-the-tunnel) |
+| `new-url` | Complete replacement subscription URL. The user confirms the move |
+| `new-domain` | Replace just the host, keeping the scheme, port, path and query. Send a bare host. `new-url` takes priority |
+| `fallback-url` | [Backup subscription URL](responses.md#fallback-url) for failed requests |
+
+For the name, Glitch tries `profile-title`, then `subscription-name`, then the filename in
+`Content-Disposition` (`filename*` before `filename`). For the account page, `homepage` is an alias.
+Use `base64:RXhhbXBsZSBWUE4=` for a title that decodes to “Example VPN”.
+
+Repeat the fields you want to keep on each accepted `200`, `204` or `402` response. Missing traffic, dates,
+support and account URLs, update interval and fallback are cleared.
+Omitting `announce` leaves the message in the user’s notification centre.
+An omitted name keeps the existing name. [Routing has separate withdrawal rules](routing.md#withdrawing-your-rules).
+A `304` keeps the metadata. On a failed update, valid support and account URLs can still update
+those two buttons.
+
+To move a subscription, return `200` with `new-url` and the current server list at the old address.
+Keep sending this response until requests to that address stop. Glitch asks each user to confirm.
+If they decline, Glitch asks again only after the app restarts.
+Accepting the move preserves the list and settings. A redirect leaves the subscription URL unchanged.
+Glitch refuses HTTPS to HTTP and public to local moves. See [address restrictions](routing.md#addresses-you-name).
+
+## Traffic and expiry
+
+```http
+subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire=1893456000
+subscription-refill-date: 1890864000
 ```
 
 | Field | Meaning |
 |---|---|
-| `upload`, `download` | Bytes. The client shows their sum as used traffic |
-| `total` | The limit in bytes. `0` is unlimited |
-| `expire` | Unix seconds. A value above `32000000000` is read as milliseconds |
+| `upload`, `download` | Bytes used. Glitch adds them and treats missing or invalid counters as zero |
+| `total` | Limit in bytes. Zero, a missing value or an invalid value means unlimited |
+| `expire` | Unix timestamp for the end of access. A missing or invalid value means no expiry date |
 
-At the limit the traffic bar turns red, and after `expire` the subscription is marked as expired. The servers keep working
-until you stop serving them.
+Use whole numbers in plain decimal digits for `subscription-userinfo`. Glitch ignores values
+such as `1.5e9` and `1893456000.0`.
 
-The client notifies the user 3 days and 1 day before `expire`, and when it passes. The user can turn these notices off.
+For both dates, send Unix seconds. Glitch treats values above `32000000000` as milliseconds,
+discarding fractional seconds. It ignores nonpositive dates and dates after `2100-01-01 00:00:00 UTC`.
 
-`subscription-userinfo: 0` hides the traffic and the expiry date.
+`subscription-userinfo: 0` hides usage and expiry. Add can still show `subscription-refill-date`.
+Glitch shows traffic and dates on Home and sends no expiry notifications. Reaching the limit
+or passing the expiry does not cut off access. Set `profile-web-page-url` to a page where the
+user can renew. **Account** opens that page. For an expired subscription [without servers](responses.md#when-add-finds-no-servers),
+**Renew** on Home and in Add opens the same page or uses `support-url` if there is no account link.
 
-## The request the client makes
+## Announcements
 
 ```http
-GET /your/path HTTP/1.1
-User-Agent: Glitch/<version> (<platform>)
-Accept: */*
-x-hwid: <random uuid, made when the app was installed>
+announce: **Maintenance** on Sunday. [Details](https://example.com/status)
 ```
 
-`<platform>` is `android` or `windows`. If your panel picks a format by `User-Agent`, match `Glitch/`.
+Glitch shows up to 300 UTF-16 code units in the notification centre, including markup.
+Use `**bold**`, `*italic*` and `[label](https://example.com)`. A link opens after a warning
+showing its address. Bare URLs remain text.
 
-The client adds `If-None-Match` and `If-Modified-Since` when your last answer had an `ETag` or `Last-Modified`. The user
-can switch `x-hwid` off, see [Identifying devices](devices.md).
+Identical text produces no new announcement. Changing the text adds a new message.
+Earlier messages stay in the notification centre. You cannot take back an announcement.
 
-Serve the subscription over `https`. The client warns the user about an `http` address or one on their own network, and
-refuses a redirect from `https` to `http`.
+Users can disable announcements globally or per subscription. While Glitch is open it can show
+the message in the app. In the background Android can display a system notification.
 
-[Responses and errors](responses.md) says what the client does with each status code.
+Glitch ignores `announce-url`, `banner-*`, `sub-info-*`, `sub-expire*`, `premium-url` and `hide-*`.

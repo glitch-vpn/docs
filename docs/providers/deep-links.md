@@ -1,72 +1,93 @@
 # Deep links
 
-A `glitch://` link opens the client with something to import. Put it in a bot, on a page or in a QR code.
+To open Glitch with a subscription ready to add, put the complete URL after `glitch://add/`.
 
-| Link | Effect |
-|---|---|
-| `glitch://add/<url>` | Adds a subscription |
-| `glitch://import/<data>` | Adds whatever `data` is: a subscription URL, one or several server links, or a raw `.conf` |
-| `glitch://routing/add/<base64>` | Adds a [routing profile](routing.md) as a group of the user's own rules, see [Routing links](#routing-links) |
-
-```
+```text
 glitch://add/https://sub.example.com/abc123token
-glitch://import/vless://uuid@server.example.com:443?security=reality&sni=example.com#🇩🇪 Germany
-glitch://routing/add/eyJkaXJlY3QiOlsiZG9tYWluOmV4YW1wbGUuY29tIl19
 ```
 
-`<data>` may be percent-encoded or base64. A link is one line of at most 64 KiB, so encode a raw `.conf` in
-base64.
+## Import formats
 
-The system opens only `glitch://` in the client. The user can also paste or scan a bare link, such as
-`vless://…`.
+| Link | Payload |
+|---|---|
+| `glitch://add/<data>` | Subscription URL or server configuration |
+| `glitch://import/<data>` | Same inputs as `add/` |
+| `glitch://routing/add/<data>` | [Routing profile](#routing-links) for a group of the user’s own |
+
+A link must fit on one line, up to 65,536 UTF-16 code units including the prefix.
+For `add/` and `import/`, Glitch tries the payload as written, then percent-decoded, then
+base64-decoded. Use UTF-8 and URL-safe base64 without padding for multiline data such as
+a WireGuard configuration or several server links, one per line.
+
+### Subscription URL with a query
+
+Percent-encode the entire subscription URL once to keep the query inside the payload.
+This example imports `https://sub.example.com/abc123token?format=links&lang=en`.
+
+```text
+glitch://add/https%3A%2F%2Fsub.example.com%2Fabc123token%3Fformat%3Dlinks%26lang%3Den
+```
+
+Use a path for the subscription. An HTTP or HTTPS address with a login or name that fits the
+[proxy link format](subscription.md#socks5-and-http-proxies) imports a proxy instead.
+
+### One server
+
+```text
+glitch://import/trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfurt
+```
+
+The user can also paste or scan a bare subscription URL or server link. When pasting a message,
+keep one subscription URL per message. With several different subscription URLs, Add shows
+**Only one link is allowed**. Use `glitch://` to
+launch the installed app from a page. Encrypted import links are refused.
+The scheme has no `connect`, `disconnect` or `toggle` command.
 
 ## The confirmation
 
-Nothing is stored until the user accepts, and no parameter skips the question.
+The user confirms the import. A parameter cannot skip this step. Finish one import before opening
+another. Glitch can ignore an incoming link while the user is confirming or adding a configuration.
 
-| Link carries | The user sees |
+| Input | What the user can check |
 |---|---|
-| A subscription URL | The host, with the rest of the address masked until they ask to see it. An `http` URL, or one on the user's own network, carries a warning |
-| One server | Its name, protocol, host and port, and its transport and security settings. Keys and passwords are not shown |
-| Several servers | The add field, filled with the text of the link |
-| A routing profile | Its rules, see [Routing links](#routing-links) |
+| Subscription | Scheme, host and port. The rest is masked by default. HTTP and local addresses carry a warning |
+| One server | Name, protocol, host, port and available settings such as transport, SNI and path |
+| Several servers | The list in the Add screen |
+| Routing profile | Rules and proposed group name |
 
-The client refuses a link it cannot read, with a message. It ignores a link opened while another waits for an
-answer.
+If the first request returns no servers, the subscription can remain saved.
+See [what Add shows and when Glitch tries again](responses.md#when-add-finds-no-servers).
 
 ## Routing links
 
-The client lists every rule of the profile and asks for a name. It marks and counts the rules that can take
-traffic out of the VPN: `direct`, `app:`, `process:` and ranges that cover every address.
+```text
+glitch://routing/add/eyJkaXJlY3QiOlsiZG9tYWluOmV4YW1wbGUuY29tIl19
+```
 
-When the user accepts, the rules, geo addresses, resolvers and domain strategy become a new group of the
-user's own, switched on. The group has no tie to your subscription: updates do not reach it. To keep rules up
-to date, [ship them with the subscription](routing.md#how-a-profile-reaches-the-client).
-
-The payload is the profile in base64. The example above decodes to:
+The payload is the following UTF-8 JSON object in base64. `routing/onadd/` also works.
 
 ```json
 {"direct":["domain:example.com"]}
 ```
 
-One rule or geo address the client cannot accept refuses the whole link, and the message names it. In a
-profile delivered by a subscription, only that entry is left out.
+Glitch suggests `name` or, if absent, the host of a supplied geo URL. The user reviews the
+rules and names the group. Glitch highlights `direct` rules, `app:` and `process:` entries and
+ranges covering an entire address family.
 
-| Field | In a link |
+| Field | Import rule |
 |---|---|
-| `geoip`, `geosite` | `https` and a public address only |
-| `dns.servers`, `dns.directServers` | Public resolvers only. Others are left out |
-| `name` | Offered as the group's name |
+| `reject`, `direct`, `proxy` | An invalid rule rejects the link. Duplicates keep the first entry in `reject`, `direct`, `proxy` order |
+| `routes` | Rejected, even as an empty list. [Named targets](routing.md#route-by-server-name) require a subscription |
+| `geoip`, `geosite` | Use public HTTPS URLs with ASCII hosts. A disallowed URL rejects the link |
+| `dns.servers`, `dns.directServers` | Use public resolvers. Glitch drops disallowed entries and strips URL fragments |
+| `domainStrategy` | Glitch drops unknown values |
 
-## What a link cannot do
-
-`connect`, `disconnect` and `toggle` do not exist: a web page that switches the VPN off could see the user's
-real address.
-
-Encrypted links are refused, because the client could not show the user what is inside. Publish a plain
-`https://` URL or a `glitch://add/` link.
+The group starts enabled and belongs to the user. Your subscription updates cannot change it.
+To maintain the rules yourself, [send the profile with the subscription](routing.md#how-a-profile-reaches-the-client).
+`glitch://autorouting/add/` works only inside a subscription response.
 
 ## QR codes
 
-Every link above works as a QR code. A code with a subscription URL is a password in a picture, and
-screenshots get forwarded. Give each user their own URL, one you can revoke.
+For a subscription QR code, encode just the private HTTPS URL or the complete `glitch://add/` link.
+Use a short URL and give each user a separate, revocable link. Anyone with a copy of the QR code
+can read the URL.

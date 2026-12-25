@@ -1,49 +1,38 @@
 # For providers
 
-A standard subscription endpoint works with Glitch as it is.
-
 ## A working subscription
 
-Return a list of links, one per line, plain or base64, and set two headers:
+Give each user a private HTTPS URL such as `https://sub.example.com/abc123token`.
+Return one server link per line. Replace the example hosts and credentials with your own.
 
 ```http
 HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
 profile-title: Example VPN
-subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire=1790951622
+subscription-userinfo: upload=0; download=2153701362; total=107374182400; expire=1893456000
+profile-web-page-url: https://example.com/account
+support-url: https://example.com/support
 
-vless://uuid@server1.example.com:443?security=reality&sni=example.com#🇩🇪 Germany
-vless://uuid@server2.example.com:443?security=reality&sni=example.com#🇳🇱 Netherlands
+trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfurt
+trojan://example-two@nl.example.com:443?security=tls&sni=nl.example.com#Amsterdam
 ```
 
-Everything else is optional:
+The two links supply the servers. The headers give the subscription a name, show traffic and
+expiry, and let the user reach your account and support pages. Enforce limits on your servers.
+Glitch continues to use saved servers after a failed update.
 
-- [Subscription format](subscription.md): protocols, body formats, headers
-- [Responses and errors](responses.md): which status codes end a subscription, and what the user sees
-- [Routing profiles](routing.md): rules you ship with a subscription
-- [Geo databases](geo.md): `.dat` files
-- [Deep links](deep-links.md): `glitch://`
-- [Identifying devices](devices.md): `x-hwid`
+## Integration reference
 
-## What this client does not do
+| Task | Page |
+|---|---|
+| Choose a body format, set headers or read the request | [Subscription format](subscription.md) |
+| Clear a list, explain a refusal or control retries | [Responses and errors](responses.md) |
+| Count installations and report a device limit | [Identifying devices](devices.md) |
+| Set DNS, bypass apps or route a site through a named server | [Routing profiles](routing.md) |
+| Publish and check `geoip` and `geosite` lists | [Geo databases](geo.md) |
+| Encode a subscription, server or rule group for import | [Deep links](deep-links.md) |
 
-**Identify the hardware.** `x-hwid` is a random identifier made when the app is installed. A reinstall
-makes a new one, and the user can switch it off. See [Identifying devices](devices.md) before you set a
-device limit.
-
-**Enforce your limits.** The client shows traffic and the expiry date and cuts nothing off. To stop a
-subscription, stop serving it.
-
-**Show banners.** Your `announce` appears in the notification centre under your name: up to 300 characters,
-with `**bold**`, `*italic*` and `[text](address)` links. A link opens after a warning that shows the
-whole address. A new announcement also arrives as a system notification on Android, and as a message in
-the app while it is open. The user can turn announcements off, yours or everyone's.
-
-## What the user controls
-
-- Where traffic goes when no rule matches it: through the VPN or direct.
-- Whether IPv6 and UDP are blocked.
-- Whether your rules apply, and in what order with the user's own. The user can also edit your rules; your
-  next profile replaces the edits.
-- Which DNS server is used. See [DNS](routing.md#dns).
-
-The client ignores parameters that try to set these.
+The user controls which rule groups are enabled, their order, IPv6 and UDP blocking,
+and where unmatched traffic goes. A subscription cannot override these settings.
+With **Advanced settings** on, your [DNS resolvers](routing.md#dns) apply unless a higher
+active group supplies its own.
