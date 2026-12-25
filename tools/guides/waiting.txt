@@ -1,0 +1,16 @@
+install.en
+install.ru
+install-windows.en
+install-windows.ru
+install-tv.en
+install-tv.ru
+
+
+text:disguise
+text:notifications
+text:downloads
+text:connection-info
+text:inspector
+text:compatibility
+text:priority
+text:profiles
