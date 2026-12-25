@@ -1,0 +1,54 @@
+{
+  "length": 21.95,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "at": 0,
+      "start": 0,
+      "cues": [
+        [
+          1.75,
+          4.43,
+          "Settings"
+        ],
+        [
+          4.43,
+          6.07,
+          "Routing"
+        ],
+        [
+          6.07,
+          8.3,
+          "Routing mode"
+        ],
+        [
+          8.3,
+          11.4,
+          "Selected only"
+        ]
+      ]
+    },
+    {
+      "at": 11.4,
+      "start": 4,
+      "cues": [
+        [
+          11.4,
+          14.75,
+          "Split tunneling"
+        ],
+        [
+          14.75,
+          16.5,
+          "Chrome"
+        ]
+      ]
+    },
+    {
+      "at": 16.5,
+      "start": 6,
+      "cues": []
+    }
+  ]
+}

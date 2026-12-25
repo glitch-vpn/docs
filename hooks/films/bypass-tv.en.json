@@ -1,0 +1,44 @@
+{
+  "length": 17.58,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "at": 0,
+      "start": 0,
+      "cues": [
+        [
+          1.73,
+          4.48,
+          "Settings"
+        ],
+        [
+          4.48,
+          7.02,
+          "Routing"
+        ],
+        [
+          7.02,
+          10.37,
+          "Split tunneling"
+        ]
+      ]
+    },
+    {
+      "at": 10.37,
+      "start": 3,
+      "cues": [
+        [
+          10.37,
+          12.12,
+          "Chrome"
+        ]
+      ]
+    },
+    {
+      "at": 12.12,
+      "start": 4,
+      "cues": []
+    }
+  ]
+}

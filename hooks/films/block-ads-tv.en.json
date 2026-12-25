@@ -1,0 +1,50 @@
+{
+  "length": 15.18,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "at": 0,
+      "start": 0,
+      "cues": [
+        [
+          1.75,
+          4.43,
+          "Settings"
+        ],
+        [
+          4.43,
+          6.5,
+          "Routing"
+        ]
+      ]
+    },
+    {
+      "at": 6.5,
+      "start": 2,
+      "cues": [
+        [
+          6.5,
+          8.05,
+          "Ads and trackers"
+        ]
+      ]
+    },
+    {
+      "at": 8.05,
+      "start": 3,
+      "cues": [
+        [
+          8.05,
+          11.9,
+          "Reconnect"
+        ]
+      ]
+    },
+    {
+      "at": 11.9,
+      "start": 4,
+      "cues": []
+    }
+  ]
+}
