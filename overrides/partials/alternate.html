@@ -1,0 +1,12 @@
+{% set ru = lang.t('language') == 'ru' %}
+{% set theme_title = 'Тема' if ru else 'Theme' %}
+<div class="md-header__option">
+  <label class="md-header__button md-icon theme" title="{{ theme_title }}">
+    {% include ".icons/material/theme-light-dark.svg" %}
+    <select id="theme" aria-label="{{ theme_title }}">
+      <option value="system">{{ 'Как в системе' if ru else 'System' }}</option>
+      <option value="light">{{ 'Светлая' if ru else 'Light' }}</option>
+      <option value="dark">{{ 'Тёмная' if ru else 'Dark' }}</option>
+    </select>
+  </label>
+</div>

@@ -4,8 +4,7 @@
 // and its entries in a repeated field 2 — so one walk serves both. Only record
 // framing is read, so a 20 MB file is a few milliseconds of work.
 //
-// Bytes stay in this page: there is no server here to send them to. A URL is
-// fetched by the browser straight from that host.
+// Measure downloads only the URLs the reader supplies. Rules and local files stay here.
 
 (() => {
   const SIZE_LIMIT = 150 * 1024 * 1024;
@@ -96,6 +95,11 @@
         for (const key of arrays) {
           if (Array.isArray(profile[key])) lines.push(...profile[key]);
         }
+        if (Array.isArray(profile.routes)) {
+          for (const route of profile.routes) {
+            if (Array.isArray(route?.match)) lines.push(...route.match);
+          }
+        }
       } catch {
         return null;
       }
@@ -139,13 +143,12 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     })[c]);
 
-  // A URL only works when the host allows a cross-origin read; a picked file
-  // always does. Returns null when neither was given for this kind.
+  // Returns null when neither a URL nor a file was given for this kind.
   //
   // `no-store` on purpose: without it a 20 MB download lands in the browser's
   // cache on the reader's disk, and a page has no way to remove it afterwards.
   // Nothing is kept, so there is nothing to clean up.
-  const load = async (root, kind, onProgress) => {
+  const load = async (root, kind, onProgress, signal) => {
     const url = root.querySelector(`[data-geo-url="${kind}"]`).value.trim();
 
     if (!url) {
@@ -155,15 +158,25 @@
         return { bytes: new Uint8Array(0), name: file.name, size: file.size, refused: true };
       }
       onProgress(kind, { phase: 'reading', name: file.name });
-      const buffer = await file.arrayBuffer();
+      const buffer = await file.arrayBuffer().catch(() => {
+        throw new Error(`Could not read ${kind}.dat. Choose the file again and select Measure.`);
+      });
       return { bytes: new Uint8Array(buffer), name: file.name, size: file.size };
     }
 
     const name = url.split('/').pop() || url;
     onProgress(kind, { phase: 'connecting', name });
 
-    const response = await fetch(url, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`${kind}: HTTP ${response.status}`);
+    const response = await fetch(url, {
+      cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal,
+    }).catch(() => {
+      // Browsers report a blocked cross-origin read and a network failure alike.
+      throw new Error(`The browser could not read ${kind}.dat. The host may block cross-origin reads. ` +
+        'Download the file, choose it from disk and select Measure.');
+    });
+    if (!response.ok) {
+      throw new Error(`${kind}.dat returned HTTP ${response.status}. Check the URL or choose the file from disk.`);
+    }
 
     const declared = Number(response.headers.get('content-length')) || 0;
     // The client refuses these before spending the transfer, so this does too.
@@ -283,7 +296,7 @@
     return html.join('');
   };
 
-  const run = (root) => {
+  const run = (root, controller) => {
     const out = root.querySelector('[data-geo-out]');
     const wanted = wantedTags(root.querySelector('[data-geo-rules]').value);
 
@@ -293,10 +306,18 @@
         '<p>No <code>geosite:</code> or <code>geoip:</code> entries found in those rules.</p>');
     }
 
-    // One progress line per file, so a slow host is visibly a slow host rather
-    // than a page that might be stuck.
+    for (const input of root.querySelectorAll('[data-geo-url]')) {
+      const url = input.value.trim();
+      if (url && (!input.validity.valid || !/^https?:\/\//i.test(url))) {
+        out.textContent = `Enter an HTTP or HTTPS URL for ${input.dataset.geoUrl}.dat or choose the file from disk.`;
+        input.focus();
+        return;
+      }
+    }
+
     const progress = {};
     const showProgress = (kind, state) => {
+      if (controller.signal.aborted) return;
       progress[kind] = state;
       const lines = KINDS.filter((k) => progress[k]).map((k) => {
         const s = progress[k];
@@ -315,8 +336,9 @@
       out.innerHTML = lines.map((l) => `<p>${l}</p>`).join('');
     };
 
-    Promise.all(KINDS.map((kind) => load(root, kind, showProgress)))
+    Promise.all(KINDS.map((kind) => load(root, kind, showProgress, controller.signal)))
       .then((sources) => {
+        if (controller.signal.aborted) return;
         const results = {};
         KINDS.forEach((kind, i) => {
           if (sources[i]) results[kind] = measure(sources[i], wanted.tags[kind]);
@@ -365,17 +387,30 @@
         out.innerHTML = html.join('');
       })
       .catch((error) => {
-        out.innerHTML =
-          `<p>Could not read that file${error && error.message ? ` — ${esc(error.message)}` : ''}.</p>` +
-          '<p>If you used a URL, the host has to allow a cross-origin read for a page to fetch it, ' +
-          'and most do not. GitHub raw URLs work, its release URLs do not. Download the file and pick ' +
-          'it from disk instead.</p>';
+        if (controller.signal.aborted) return;
+        controller.abort();
+        out.textContent = error instanceof TypeError
+          ? 'The download stopped. Try again or choose the file from disk.'
+          : error.message;
       });
   };
 
   document.addEventListener('DOMContentLoaded', () => {
     for (const root of document.querySelectorAll('[data-geo-slice]')) {
-      root.querySelector('[data-geo-run]').addEventListener('click', () => run(root));
+      root.querySelector('[data-geo-out]').setAttribute('role', 'status');
+      for (const kind of KINDS) {
+        const file = root.querySelector(`[data-geo-file="${kind}"]`);
+        const url = root.querySelector(`[data-geo-url="${kind}"]`);
+        file.setAttribute('aria-label', kind + '.dat');
+        file.addEventListener('change', () => { if (file.files.length) url.value = ''; });
+        url.addEventListener('input', () => { if (url.value.trim()) file.value = ''; });
+      }
+      let current;
+      root.querySelector('[data-geo-run]').addEventListener('click', () => {
+        current?.abort();
+        current = new AbortController();
+        run(root, current);
+      });
     }
   });
 })();

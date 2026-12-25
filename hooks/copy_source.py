@@ -16,7 +16,9 @@ Plain mkdocs hooks rather than a plugin: no dependency to pin.
 import re
 from pathlib import Path
 
-_pages = []
+# By address. Each language is a build of its own and the last one writes the index, so they gather here.
+_pages = {}
+_description = []
 
 
 def on_page_markdown(markdown, page, config, files):
@@ -44,7 +46,7 @@ def on_post_page(output, page, config):
         sibling.parent.mkdir(parents=True, exist_ok=True)
         sibling.write_text(source, encoding="utf-8")
 
-    _pages.append((page.title, page.url, _summary(source)))
+    _pages[page.url] = (page.title, _summary(source))
     return output
 
 
@@ -53,7 +55,7 @@ def _summary(source, limit=200):
     lines = []
     for line in source.splitlines():
         stripped = line.strip()
-        if stripped.startswith("#"):
+        if stripped.startswith(("#", "<", "=== ")) or re.match(r"\d+\. ", stripped):
             continue
         if not stripped:
             if lines:
@@ -81,11 +83,13 @@ def on_post_build(config):
     base = (config.get("site_url") or "/").rstrip("/")
     lines = [f"# {config['site_name']}", ""]
     if config.get("site_description"):
-        lines += [f"> {config['site_description']}", ""]
+        # The first build is the default language's.
+        if not _description:
+            _description.append(config["site_description"])
+        lines += [f"> {_description[0]}", ""]
     lines += ["Every page is also available as Markdown: append `.md` to its URL.", "", "## Pages", ""]
-    for title, url, summary in _pages:
+    for url, (title, summary) in _pages.items():
         markdown_url = f"{base}/{url}".rstrip("/") + ".md" if url else f"{base}/index.md"
         lines.append(f"- [{title}]({markdown_url}){': ' + summary if summary else ''}")
 
     (site / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    _pages.clear()

@@ -1,55 +1,290 @@
-/* Brand colours on Material's own hooks. Everything else is stock theme. */
-
-[data-md-color-scheme='slate'] {
-  --md-default-bg-color: #000000;
-  --md-default-bg-color--light: #171717;
-  --md-default-bg-color--lighter: #1e1e1e;
-  --md-default-bg-color--lightest: #282828;
-
-  --md-default-fg-color: #fefef1;
-  --md-default-fg-color--light: #d5d5c9;
-  --md-default-fg-color--lighter: #b4b2ab;
-  --md-default-fg-color--lightest: #3a3a3a;
-
-  --md-primary-fg-color: #171717;
-  --md-primary-bg-color: #fefef1;
-  --md-accent-fg-color: #ffc43d;
-  --md-typeset-a-color: #27c8f7;
-
-  --md-code-bg-color: #171717;
-  --md-code-fg-color: #fefef1;
+/* Light Neutral and Dark from the app's design/tokens.css. Match Material's
+   scheme + primary specificity so its indigo palette cannot override link ink. */
+@supports (color: light-dark(white, black)) {
+  body[data-md-color-scheme][data-md-color-primary] {
+    --md-default-bg-color: light-dark(#fff, #000);
+    --md-default-fg-color: light-dark(#1c1c1c, #fefef1);
+    --md-default-fg-color--light: light-dark(#3d3d3d, #d5d5c9);
+    --md-default-fg-color--lighter: light-dark(#616161, #b4b2ab);
+    --md-default-fg-color--lightest: light-dark(#dedede, #3a3a3a);
+    --md-typeset-a-color: light-dark(#0e6093, #27c8f7);
+    --md-accent-fg-color: light-dark(#77580b, #ffc43d);
+    --md-code-bg-color: light-dark(#f7f7f7, #1c1c1c);
+    --md-code-hl-string-color: light-dark(#20693c, #54fb43);
+    --md-code-hl-special-color: light-dark(#b60354, #fa5bb0);
+    --md-code-fg-color: var(--md-default-fg-color);
+    --md-code-hl-number-color: var(--md-accent-fg-color);
+    --md-code-hl-keyword-color: var(--md-typeset-a-color);
+    --md-code-hl-constant-color: var(--md-typeset-a-color);
+    --md-code-hl-function-color: var(--md-code-hl-special-color);
+    --md-primary-fg-color: #1c1c1c;
+    --md-primary-bg-color: #fefef1;
+    --md-accent-bg-color: var(--md-default-bg-color);
+    --md-typeset-color: var(--md-default-fg-color);
+    --md-typeset-table-color: var(--md-default-fg-color--lightest);
+    --md-typeset-mark-color: #ffc43d40;
+    --md-accent-fg-color--transparent: #ffc43d1a;
+  }
+}
+body[data-md-color-scheme="default"] { color-scheme: light }
+@media (scripting: none) {
+  body[data-md-color-scheme="default"] { color-scheme: light dark }
+}
+body[data-md-color-scheme="slate"] {
+  color-scheme: dark;
 }
 
-/* The theme styles its content buttons as links, so a <button> in that slot gets
-   no colour and no hover. These four rules give the Copy button the same
-   behaviour as the edit and view icons beside it. */
-.md-typeset button.md-content__button {
-  background: none;
-  border: 0;
-  color: var(--md-typeset-a-color);
+.md-header__button.md-logo img { height: 1.6rem }
+.md-header__button.md-logo { padding-block: .2rem }
+.md-header__title { min-width: 0 }
+@media (min-width: 23em) and (max-width: 76.234375em) {
+  .md-header .md-header__button.md-logo { display: block; margin-inline: 0; padding-inline: 0 }
+  .md-header [for=__drawer] { order: -1 }
+  [dir=ltr] .md-header .md-header__title { margin-left: .5rem }
+}
+.no-js .md-header .theme, .no-js [data-geo-slice] { display: none }
+.theme select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
   cursor: pointer;
 }
-.md-typeset button.md-content__button:hover,
-.md-typeset button.md-content__button:focus-visible {
-  color: var(--md-accent-fg-color);
+.languages { position: relative }
+.languages summary { list-style: none }
+.languages summary::-webkit-details-marker { display: none }
+.languages ul {
+  position: absolute;
+  right: 0;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: var(--md-shadow-z2);
+  border-radius: .4rem;
+  padding-block: .2rem;
+  z-index: 2;
 }
-.md-typeset button.md-content__button:active {
-  transform: translateY(1px);
+.languages .md-select__link {
+  line-height: 2.2rem;
+  white-space: normal;
+  min-width: 100%;
+  width: max-content;
+  max-width: 75vw;
+}
+.languages [aria-current] { color: var(--md-typeset-a-color); font-weight: bold }
+.languages a:hover, .languages a:focus { background: var(--md-code-bg-color) }
+
+.md-content .sections {
+  display: flex;
+  float: left;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  max-width: 100%;
+  margin: -.4rem 0 .6rem;
+  font-size: .72rem;
+}
+.md-content .sections a {
+  display: flex;
+  align-items: center;
+  min-height: 2.2rem;
+  border-bottom: 2px solid transparent;
+  overflow-wrap: anywhere;
+}
+.md-content .sections [aria-current] {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  border-color: var(--md-typeset-a-color);
+}
+.md-content .sections a:is(:hover, :focus-visible) { color: var(--md-accent-fg-color) }
+.md-content .sections ~ h1 { clear: both }
+.md-content .sections ~ .md-content__button { margin-top: .1rem }
+
+.md-typeset p:has(> .md-button + .md-button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.md-typeset .md-button {
+  color: var(--md-typeset-a-color);
+  border-radius: .4rem;
+  text-align: center;
+  padding-inline: 1.25em;
+}
+.md-typeset .md-button--primary {
+  background: var(--md-default-fg-color);
+  border-color: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+}
+.md-typeset button.md-content__button,
+.md-typeset a.md-content__button, .md-typeset .md-code__button {
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+}
+.md-typeset .md-content__button:is(:hover, :focus-visible),
+.md-typeset .md-code__button:is(:hover, :focus-visible) { color: var(--md-accent-fg-color) }
+.md-typeset :is(p, td) a:not(.md-button) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.js .md-typeset .tabbed-labels::before { background: var(--md-typeset-a-color) }
+.md-typeset .tabbed-set:has(> input:focus-visible) > .tabbed-labels {
+  outline: 2px solid var(--md-default-fg-color--light);
+  outline-offset: 1px;
+}
+.md-typeset p, .md-typeset li, .md-typeset h1 { overflow-wrap: anywhere }
+.md-typeset table:not([class]) { font-size: .9em }
+.md-typeset table:not([class]) :is(th, td) { padding: .75em .9em }
+.md-typeset pre code { font-size: .9em }
+.md-typeset pre:has(.md-code__nav) {
+  padding-right: 2.4em;
+  background: var(--md-code-bg-color);
+}
+.md-typeset .md-code__nav { background: var(--md-code-bg-color) }
+.md-typeset__scrollwrap, .md-typeset pre > code { scrollbar-width: auto }
+.no-js .md-typeset table:not([class]) { display: block; overflow-x: auto }
+[data-geo-slice] :is(input, textarea) { max-width: 100%; color: inherit }
+.md-search-result .md-typeset, .md-search-result .md-typeset h2 { font-size: .72rem }
+.md-search-result__meta { color: var(--md-default-fg-color) }
+.md-typeset details.question > summary::before,
+.md-typeset details.question > summary::after { background-color: var(--md-code-hl-string-color) }
+
+body :focus-visible, .theme:has(select:focus-visible) {
+  outline: 2px solid var(--md-default-fg-color--light) !important;
+  outline-offset: -2px;
+}
+.md-header .md-header__button:focus-visible, .md-header .theme:focus-within,
+.md-nav__title[for=__drawer] a:focus-visible { outline-color: #fefef1 !important }
+.md-content :focus-visible { scroll-margin-top: 3rem }
+.md-typeset .md-button:focus-visible { outline-offset: 2px }
+
+/* Keep Material's native checkboxes reachable when the enhanced controls
+   are unavailable. The visible label carries the focus ring. */
+.no-js .md-nav__toggle, .no-js #__drawer {
+  display: block;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.no-js .md-nav__toggle:focus-visible ~ .md-nav__link {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.no-js #__drawer:focus-visible ~ header [for=__drawer] { outline: 2px solid currentColor }
+@media (min-width: 76.25em) {
+  .no-js #__drawer, .no-js .md-nav__item--section > .md-nav__toggle { display: none }
 }
 
-/* Light Neutral. The brand blue washes out on white, which is why the app
-   carries a second one for its light palettes. */
-[data-md-color-scheme='default'] {
-  --md-default-bg-color: #ffffff;
-  --md-default-fg-color: #0a0a0a;
-  --md-default-fg-color--light: #3d3d3d;
-  --md-default-fg-color--lighter: #6b6b6b;
-  --md-default-fg-color--lightest: #cfcfcf;
-
-  --md-primary-fg-color: #0a0a0a;
-  --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: #b8860b;
-  --md-typeset-a-color: #1f9cea;
-
-  --md-code-bg-color: #f7f7f7;
+.drawer-close { display: none }
+@media (max-width: 76.234375em) {
+  html:has(#__drawer:checked) { overflow: hidden }
+  [dir=ltr] .md-sidebar--primary {
+    left: 0;
+    width: min(18rem, 100vw - 56px);
+    height: 100dvh;
+    transform: translateX(-100%);
+  }
+  [dir=ltr] #__drawer:checked ~ .md-container .md-sidebar--primary { transform: none }
+  .md-sidebar--primary .md-sidebar__scrollwrap { overflow: clip }
+  .md-nav--primary .md-nav__title {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex: none;
+    height: auto;
+    min-height: 56px;
+    padding: .5rem 56px .5rem .8rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    color: var(--md-default-fg-color);
+    background: var(--md-code-bg-color);
+  }
+  .md-nav--primary .md-nav__title .md-nav__icon {
+    position: static;
+    flex: none;
+    margin: 0;
+  }
+  .md-nav--primary .md-nav__title[for=__drawer] {
+    color: var(--md-primary-bg-color);
+    background: var(--md-primary-fg-color);
+    padding-block: 0;
+    padding-left: .4rem;
+    gap: .3rem;
+  }
+  .md-nav--primary .md-nav__title .md-logo {
+    position: static;
+    margin: 0;
+    padding: .3rem;
+  }
+  .md-nav--primary .md-nav__title .md-logo img { height: 1.6rem }
+  .md-nav--primary .md-nav__source { background: #303030 }
+  .drawer-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    z-index: 2;
+    top: 4px;
+    right: 4px;
+    width: 48px;
+    height: 48px;
+    font: 1.4rem/1 sans-serif;
+    color: var(--md-default-fg-color);
+    cursor: pointer;
+  }
+  .md-nav--primary:not(:has(.md-nav__toggle:checked)) .drawer-close {
+    color: var(--md-primary-bg-color);
+    outline-color: currentColor !important;
+  }
+  .md-nav--primary .md-nav__title ~ .md-nav__list {
+    overscroll-behavior: contain;
+    scroll-snap-type: none;
+  }
+  .md-nav--primary .md-nav__link { min-height: 48px; align-items: center }
+  .md-nav--primary .md-nav__link .md-ellipsis {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .md-nav--primary .md-nav__container { padding: 0; gap: 0 }
+  .md-nav--primary .md-nav__container > a.md-nav__link { padding: .6rem .8rem }
+  .md-nav--primary .md-nav__container > label.md-nav__link {
+    align-self: stretch;
+    justify-content: center;
+    width: 56px;
+    padding: 0;
+    border-left: 1px solid var(--md-default-fg-color--lightest);
+  }
+  [dir=ltr] .md-nav--primary .md-nav__container .md-nav__link .md-nav__icon { margin: 0 }
+  .md-nav--primary .md-nav__item--active > .md-nav__link,
+  .md-nav--primary .md-nav__item--active > .md-nav__container > .md-nav__link,
+  .md-nav--primary .md-nav--secondary .md-nav__link--active {
+    font-weight: 700;
+    color: var(--md-typeset-a-color);
+    background: var(--md-code-bg-color);
+  }
+  .md-nav--primary .md-nav__link:active, .drawer-close:active {
+    background: var(--md-default-fg-color--lightest);
+  }
+  #__drawer:not(:checked) ~ .md-container .md-sidebar--primary,
+  .md-nav__toggle:not(:checked) ~ .md-nav { visibility: hidden }
+}
+@media (max-width: 46.25em) {
+  .md-content .md-typeset h1 { clear: both; font-size: 1.6em; margin-bottom: .75em }
+  .md-main .md-main__inner { margin-top: .5rem }
+  .md-typeset .md-content__button { margin-bottom: .3rem }
+  .md-typeset .md-button { width: 100% }
+  .md-typeset table:not([class]) :is(th, td) { padding: .7em .6em }
+}
+@media (max-width: 24em) {
+  .md-header__inner .md-header__button { margin: 0; padding: .3rem min(.4rem, 2.5vw) }
+  [dir=ltr] .md-header__title { margin-inline: .25rem }
+  .md-header__inner .md-icon svg { width: min(1.2rem, 9vw) }
+  .md-sidebar--primary { max-width: 100vw }
+  .languages ul { max-width: 80vw }
+  [dir=ltr] .md-search__input { padding-inline: min(2.4rem, 18vw) }
+  .md-search__suggest { display: none }
+  .md-search-result__meta { line-height: 1.4; padding-block: .4rem }
+  [dir=ltr] .md-search-result__article, [dir=ltr] .md-search-result__meta { padding-left: .8rem }
+  .md-search-result__icon { display: none }
 }

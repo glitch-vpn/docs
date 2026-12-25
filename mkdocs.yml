@@ -14,20 +14,15 @@ edit_uri_template: https://github.com/glitch-vpn/docs/edit/main/docs/{path}
 
 theme:
   name: material
+  custom_dir: overrides
+  font: false
   language: en
   logo: assets/logo.svg
   favicon: assets/logo.svg
   palette:
-    # Dark first — it is the app's primary theme. Colours come from
-    # assets/glitch.css, so `primary`/`accent` stay unset here.
-    - scheme: slate
-      toggle:
-        icon: material/weather-night
-        name: Switch to light theme
-    - scheme: default
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to dark theme
+    # The header sets the scheme before paint. Material's palette switcher
+    # saves its initial match as if the reader had selected it.
+    scheme: default
   features:
     # Section landing pages: a group in the nav can have its own index.md.
     - navigation.indexes
@@ -60,15 +55,23 @@ extra_css:
   - assets/glitch.css
 
 extra_javascript:
-  - assets/geo-slice.js
+  - assets/navigation.js
   - assets/copy-page.js
 
 # Publishes each page's Markdown source beside its HTML for the Copy button.
 hooks:
+  - hooks/site_links.py
   - hooks/copy_source.py
 
 plugins:
   - search
+
+# The header shows the theme's picker beside the languages, and only where there is one.
+extra:
+  alternate:
+    - name: English
+      link: ./
+      lang: en
 
 # Every page is listed here on purpose: `mkdocs build --strict` fails on a page
 # that is not, which is what keeps a half-finished draft from being published.

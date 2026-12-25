@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% set geo_checker = page and page.file.src_uri == 'providers/geo.md' %}
+
+{% block site_meta %}
+  {% if error_root %}
+    {# A host may serve 404.html at a missing nested URL on the published site. #}
+    <script>
+      const errorRoot = {{ error_root | tojson }}
+      if (location.pathname.startsWith(errorRoot) && !location.pathname.endsWith('/404.html')) {
+        const base = document.createElement('base')
+        base.href = errorRoot
+        document.head.append(base)
+      }
+    </script>
+  {% endif %}
+  {{ super() }}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'{% if geo_checker %} https: http:{% endif %}; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'">
+{% endblock %}
+
+{% block header %}
+  <script>
+    // Material also reads storage when it starts search and navigation.
+    const readPreference = __md_get
+    __md_get = (...args) => {
+      try { return readPreference(...args) } catch { return null }
+    }
+
+    const systemDark = matchMedia('(prefers-color-scheme: dark)')
+    function applyTheme(theme) {
+      const dark = theme === 'dark' || (theme === 'system' && systemDark.matches)
+      document.body.dataset.mdColorScheme = dark ? 'slate' : 'default'
+    }
+    function currentTheme() {
+      const theme = __md_get('theme')
+      return ['dark', 'light'].includes(theme) ? theme : 'system'
+    }
+    applyTheme(currentTheme())
+    document.addEventListener('DOMContentLoaded', () => {
+      const picker = document.getElementById('theme')
+      picker.value = currentTheme()
+      picker.addEventListener('change', () => {
+        applyTheme(picker.value)
+        try { __md_set('theme', picker.value) } catch {}
+      })
+      systemDark.addEventListener('change', () => applyTheme(picker.value))
+    })
+  </script>
+  {{ super() }}
+{% endblock %}
+
+{% block scripts %}
+  {# Material treats alternate *pages* as site roots and fetches a sitemap
+     under each one. The language links already point at the translations. #}
+  <script>
+    const alternates = document.querySelectorAll('link[rel=alternate][hreflang]')
+    alternates.forEach(link => link.remove())
+  </script>
+  {{ super() }}
+  {% if geo_checker %}
+    <script src="{{ 'assets/geo-slice.js' | url }}"></script>
+  {% endif %}
+  <script>window.addEventListener('load', () => document.head.append(...alternates))</script>
+{% endblock %}

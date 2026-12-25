@@ -20,7 +20,8 @@
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
     '<path d="M21 7 9 19l-5.5-5.5 1.4-1.4L9 16.2 19.6 5.6z"/></svg>';
 
-  const LABEL = 'Copy this page as Markdown';
+  const ru = document.documentElement.lang === 'ru';
+  const LABEL = ru ? 'Скопировать страницу в Markdown' : 'Copy this page as Markdown';
 
   // The theme's own snackbar — the one it shows when a code block is copied — so
   // the confirmation looks and behaves like the rest of the site.
@@ -84,11 +85,11 @@
         if (!response.ok) throw new Error(String(response.status));
         await copy(await response.text());
         button.innerHTML = CHECK;
-        button.title = 'Copied';
-        announce('Copied to clipboard');
+        button.title = ru ? 'Скопировано' : 'Copied';
+        announce(ru ? 'Скопировано в буфер обмена' : 'Copied to clipboard');
       } catch {
-        button.title = 'Could not copy this page';
-        announce('Could not copy this page');
+        button.title = ru ? 'Не удалось скопировать страницу' : 'Could not copy this page';
+        announce(button.title);
       }
       setTimeout(() => {
         button.innerHTML = ICON;
