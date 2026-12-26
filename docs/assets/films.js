@@ -12,6 +12,11 @@ function heading(step) {
   all('.headerlink, .step-platform', title).forEach(node => node.remove())
   return title.textContent.trim()
 }
+function instruction(step) {
+  const told = one('p', step).cloneNode(true)
+  all('.seen', told).forEach(node => node.remove())
+  return told.textContent
+}
 function makePlayer(lesson) {
   const find = selector => one(selector, lesson)
   const video = find('video')
@@ -41,6 +46,15 @@ function makePlayer(lesson) {
     const reading = lesson.classList.toggle('reading')
     mode.textContent = reading ? word('Show video','С видео') : word('Text only','Только текст')
   }
+  all('.in-film',lesson).forEach(link => {
+    show(link,true)
+    link.onclick = () => {
+      mode.click()
+      still(steps.indexOf(link.closest('section')))
+      lesson.scrollIntoView({block:'start'})
+      toggle.focus({preventScroll:true})
+    }
+  })
   const duration = +lesson.dataset.duration
   let index = -1
   let position = 0
@@ -123,7 +137,7 @@ function makePlayer(lesson) {
     dot.style.top = step.dataset.y+'%'
     update(+step.dataset.time)
     controls()
-    if (announce && !broken) status.textContent = headings[i] + '. ' + one('p',step).textContent
+    if (announce && !broken) status.textContent = headings[i] + '. ' + instruction(step)
   }
   function seek(t) {
     preview = false

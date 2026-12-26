@@ -3,9 +3,14 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent))
+from elements import steps_of, tell, tell_group, tell_tabs  # noqa: E402
 
 CUES = Path(__file__).parent / 'films'
-GROUP = re.compile(r'<!-- film ([a-z0-9-]+) ([0-9 ]+?) -->(.*?)<!-- /film -->',re.S)
+MEDIA = CUES.parents[1] / 'docs/guides/media'
+GROUP = re.compile(r'<!-- film ([a-z0-9-]+) ([0-9 ]+?)( pending)? -->(.*?)<!-- /film -->',re.S)
 ICONS = {
     'left':'m15 6-6 6 6 6', 'right':'m9 6 6 6-6 6', 'down':'m6 9 6 6 6-6',
     'play':'M6 3v18l15-9z', 'pause':'M8 5v14m8-14v14',
@@ -21,10 +26,10 @@ def icon(name):
 def on_page_content(html, page, config, files):
     # Separate adjacent device names in Material's plain-text search snippets.
     html = html.replace('</label><label for="__tabbed_', '</label> <label for="__tabbed_')
-    if '<!-- film ' not in html:
-        return html
     ru = page.file.src_uri.endswith('.ru.md') or page.url.startswith('ru/') or config.theme['language'] == 'ru'
     language = 'ru' if ru else 'en'
+    if '<!-- film ' not in html:
+        return tell_tabs(html, Path(page.file.src_uri).name.split('.')[0], language)
 
     def word(en, russian):
         return russian if ru else en
@@ -33,15 +38,13 @@ def on_page_content(html, page, config, files):
         return f'<button type="button" class="{kind}" title="{name}" aria-label="{name}">{content}</button>'
 
     def render(match):
-        name, boundaries, body = match.groups()
+        name, boundaries, pending, body = match.groups()
         cue_file = CUES / f'{name}.{language}.json'
-        if not cue_file.exists():
-            return body
+        if pending or not cue_file.exists() or not (MEDIA / f'{name}.{language}.mp4').exists():
+            return tell_group(body, name, language)
         data = json.loads(cue_file.read_text('utf8'))
         chapters = data['chapters']
-        sections = re.split(r'(?=<h3[ >])',body.strip())
-        if not sections[0]:
-            sections.pop(0)
+        sections = steps_of(body)
         if [c['start'] for c in chapters] != list(map(int,boundaries.split())) or len(sections)!=len(chapters):
             raise ValueError(f'Check chapter boundaries in {name}.{language}')
         width, height, duration = data['width'], data['height'], data['length']
@@ -54,6 +57,7 @@ def on_page_content(html, page, config, files):
         title = escape(page.title,quote=True) + word('. Silent video. Steps follow.', '. Видео без звука. Шаги в тексте.')
         parts = []
         for i, (chapter, section) in enumerate(zip(chapters,sections)):
+            section = tell(section, name, i, language)
             # Search and heading lists lose the surrounding device tab.
             section = section.replace('</h3>', f'<span class="step-platform"> · {platform}</span></h3>', 1)
             point = ''
@@ -86,8 +90,7 @@ def on_page_content(html, page, config, files):
 </div></div>"""
     def picture(match):
         name, alt = match.groups()
-        media = CUES.parents[1] / 'docs/guides/media'
-        if not (media / f'{name}.{language}.webp').exists():
+        if not (MEDIA / f'{name}.{language}.webp').exists():
             return ''
         return f'<img class="window" src="../media/{name}.webp" alt="{escape(alt)}">'
 
