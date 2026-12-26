@@ -28,23 +28,22 @@ Glitch is a VPN client. Add a subscription link from your provider, or a config 
 
 ## What the app connects to
 
-- your servers;
-- the subscription URLs you added, and the fallback URL a subscription names;
-- the address of a routing profile, when a subscription names one;
-- v2fly’s releases on GitHub to check for updates to the built-in geo files in use, about every
-  30 days for address lists and every 7 days for domain lists;
-- geo file addresses you or your provider specify for active rules;
-- a DNS server: `1.1.1.1`, unless you choose another;
-- the ping address: `https://www.google.com/generate_204`, unless you change it;
-- Cloudflare, or ipify when Cloudflare does not answer, to show your exit's IP and country. The app asks
-  through the VPN when you connect, change server or get the connection back;
-- GitHub Releases, at most once a day, to look for a new version. Turn it off in **Settings** ›
-  **Notifications** › **App updates**;
-- your other device, while you send a config to it over the local network;
-- when you run diagnostics for a provider's support: that provider's servers and, through them, the check
-  addresses you can see and change.
+- Your servers.
+- The subscription addresses you add and any fallback, redirect or routing profile addresses the provider supplies. Subscription requests include a random [installation ID](guides/subscriptions.md#hwid) by default.
+- GitHub for updates to the built-in v2fly geo files your rules use, about every 30 days for IP lists and every 7 days for domain lists. If an update fails, Glitch checks again daily. Glitch also checks geo file addresses you or your provider specify for active rules.
+- The DNS servers you choose or your routing profile specifies. The default is Cloudflare’s `1.1.1.1`. An IPv6-only WireGuard tunnel also uses `2606:4700:4700::1111` by default.
+- Glitch looks up VPN server names outside the tunnel. It can ask your device’s DNS server, the one you or a routing profile set, Cloudflare or Google. If a server link specifies a DNS server for an ECH key, Glitch asks it outside the tunnel.
+- The [ping address](guides/change-server.md#ping), also used to check the connection, through the server. The default is `https://www.google.com/generate_204`.
+- Cloudflare through the server to show your exit IP and country when you connect, change server or get the connection back. If Cloudflare doesn’t answer, Glitch asks ipify for the IP alone.
+- GitHub Releases for [app updates](guides/install.md). Automatic checks run at most once a day. [Turn off automatic checks](guides/notifications.md#updates).
+- Your other device when you transfer a config, logs, a report or routes from the [Routing Inspector](guides/inspector.md) over the local network.
+- When you run [diagnostics](guides/not-working.md#report), the servers you’re testing and, through them, the check addresses you can see and change.
 
-It sends no telemetry, analytics or crash reports.
+On Windows, when the VPN service isn’t running, Glitch can test whether [Kill switch](guides/kill-switch.md) blocks traffic by attempting an empty connection to a reserved address (`192.0.2.1` or `2001:db8::1`).
+
+When you [allow one subscription download](guides/kill-switch.md#download) on Windows, Glitch asks your device’s DNS server for the site’s address outside the VPN. If it gets no answer, it asks the configured DNS servers or, if none are set, Cloudflare and Google over HTTPS.
+
+Glitch sends no telemetry, analytics or crash reports.
 
 ## Source
 

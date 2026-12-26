@@ -15,7 +15,7 @@ Open Glitch on the TV and on the phone or computer that has your subscription. C
 
     ### TV · display the code
 
-    On Home select the **+** tile at the end of the row. If there are no servers, choose **Add configuration**. Then select **Receive from phone or computer**. On first launch the QR code appears automatically.
+    On Home select the **+** tile at the end of the row. If you have no subscriptions or servers, choose **Add configuration**. Then select **Receive from phone or computer**. On first launch the QR code appears automatically.
 
     ### Phone · scan the TV code
 
@@ -34,7 +34,7 @@ Open Glitch on the TV and on the phone or computer that has your subscription. C
 
     ### TV · check the result
 
-    On **Subscription added**, check the server count and choose **Done**. Home opens with the power icon focused and **Not connected** below it.
+    On **Subscription added** or **Subscription details**, check the server count and choose **Done**. Find your provider on Home. On first launch, the power icon is selected and **Not connected** appears below it.
 
     <!-- /film -->
 
@@ -44,7 +44,7 @@ Open Glitch on the TV and on the phone or computer that has your subscription. C
 
     ### TV · find the address and code
 
-    On Home select the **+** tile at the end of the row. If there are no servers, choose **Add configuration**. Then select **Receive from phone or computer**. On first launch the code appears automatically. Leave the address and code below the QR code on screen.
+    On Home select the **+** tile at the end of the row. If you have no subscriptions or servers, choose **Add configuration**. Then select **Receive from phone or computer**. On first launch the code appears automatically. Leave the address and code below the QR code on screen.
 
     ### Windows · choose a subscription
 
@@ -70,18 +70,20 @@ Open Glitch on the TV and on the phone or computer that has your subscription. C
 
     ### TV · check the result
 
-    On **Subscription added**, check the server count and choose **Done**. Home opens with the power icon focused and **Not connected** below it.
+    On **Subscription added** or **Subscription details**, check the server count and choose **Done**. Find your provider on Home. On first launch, the power icon is selected and **Not connected** appears below it.
 
     <!-- /film -->
+
+[Start the VPN on TV](connect.md#tv-vpn) · [Subscription on TV but no servers?](subscriptions.md#no-servers)
 
 ??? question "Code expired?"
     The code lasts two minutes. Choose **New code** on the TV.
 
 ??? question "TV not reached?"
-    Check that the devices share a network. Guest Wi-Fi can isolate devices. Try the main network.
+    Check that the devices share a network. Guest Wi-Fi can isolate devices. Connect both devices to the main network.
 
-## Add a link or file with the remote
+## Add a link or file with the remote { #remote }
 
-On the first QR screen select **Other ways**. On Home select the last tile, **+**, or **Add configuration** if there are no servers. Choose **Type a link**, enter the complete address with the on-screen keyboard and choose **Save**. For a file, select **Import from file** if available, open the drive and choose the file.
+On the first QR screen select **Other ways**. On Home select the last tile, **+**, or **Add configuration** if you have no subscriptions or servers. Choose **Type a link**, enter the complete address with the on-screen keyboard and choose **Save**. For a file, select **Import from file** if available, open the drive and choose the file.
 
 Check the address, then choose **Add**. For a subscription, check the server count and choose **Done**. For [your own links](own-servers.md), check **My own servers** on Home.

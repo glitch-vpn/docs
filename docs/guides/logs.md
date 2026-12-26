@@ -5,7 +5,7 @@ hide:
 
 # Send logs to support
 
-Use the level support requested. Keep the recording short and close unrelated apps. For a test of several servers, [collect diagnostics](not-working.md).
+Use the level support requested. Keep the recording short and close unrelated apps. For a test of several servers, [collect diagnostics](not-working.md#report).
 
 === "Android"
 

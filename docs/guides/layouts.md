@@ -21,7 +21,7 @@ Choose **Button** if you usually connect to the same server, **List** if you swi
 
     ### List
 
-    Servers are now on Home. Tap a row to select a server, such as *Netherlands*. The triangle near the bottom connects, and the square disconnects.
+    Home shows your servers. Tap a row to select a server, such as *Netherlands*. The triangle near the bottom connects, and the square disconnects.
 
     ### Bring back the large button
 
@@ -69,7 +69,7 @@ Choose **Button** if you usually connect to the same server, **List** if you swi
     In **Button** or **Table**, open **Connect button** below **Home style** and choose **Glitch Dog** or **Power Comet**. **List** uses the triangle and square instead.
 
 ??? question "Where is this setting on Android TV?"
-    Android TV has a fixed Home layout. [Choose a provider and server](change-server.md) with the remote. You can still change the button’s appearance in **Settings**.
+    Android TV has a fixed Home layout. [Choose a provider and server](change-server.md) with the remote. To change the button, open **Settings** › **Interface** › **Connect button**.
 
 ??? question "How do I find my language again?"
     Open the gear and look for **Language** near the top on a phone, under **Interface** on a wide tablet or TV, or **General** on Windows. Choose the language by its own name, such as **English**.

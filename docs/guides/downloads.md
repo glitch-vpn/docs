@@ -5,9 +5,7 @@ hide:
 
 # Download subscriptions and geo files through a proxy or server
 
-In **Standard** mode, if a direct download fails, Glitch can fetch a subscription or its geo files through that provider’s servers. For updates to the built-in geo files, it can use any saved server, starting with your own.
-
-The setting below applies to all subscriptions and geo files. [App updates](install.md) have a separate check.
+If your network blocks the provider’s address, send downloads through a proxy or server. If that fails, Glitch won’t switch to a direct connection.
 
 === "Android"
 
@@ -21,7 +19,7 @@ The setting below applies to all subscriptions and geo files. [App updates](inst
 
     ### Retry the download
 
-    The choice applies immediately. [Update the subscription](subscriptions.md) or [refresh the geo file](profiles.md). Check its date. To undo, select **Direct** in the same menu.
+    Close the panel. [Update the subscription](subscriptions.md) or [refresh the geo file](profiles.md). Check its date. To undo, select **Direct** in the same menu.
 
 === "Windows"
 
@@ -35,4 +33,10 @@ The setting below applies to all subscriptions and geo files. [App updates](inst
 
     ### Retry the download
 
-    The choice applies immediately. [Update the subscription](subscriptions.md) or [refresh the geo file](profiles.md). Check its date. To undo, select **Direct** in the same menu.
+    Close the panel. [Update the subscription](subscriptions.md) or [refresh the geo file](profiles.md). Check its date. To undo, select **Direct** in the same menu.
+
+??? question "Which downloads use this setting?"
+    A proxy or server you select here handles all subscriptions, routing profiles and geo files. The choice stays in effect when you turn off **Advanced settings**. A [one-time download past the Windows Kill switch](kill-switch.md#download) goes directly. [App updates](install.md) have a separate check.
+
+??? question "What happens with Direct?"
+    With **Direct** selected, Glitch can retry an incomplete or failed download through a server. For a subscription, its routing profile or its geo files, Glitch uses only that provider’s servers. For the built-in geo files, it can use any saved server, starting with your own.

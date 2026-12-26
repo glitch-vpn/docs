@@ -20,7 +20,7 @@ Connect first. Wait for **Connected** and the address check. The server name alo
     Select **Info** in the top bar. Read the card on the right without moving focus. Check **Country**, **Protocol**, **IPv4**, **IPv6** and the two traffic counters.
 
 ??? question "Why is one address missing?"
-    **Off for this session** means that address family is disabled. **Could not be checked** means the lookup failed. Try [another server](change-server.md) and check again. With several exits, individual requests can use different servers.
+    **Off for this session** means that address family is disabled. **Could not be checked** means the lookup failed. Select [another server](change-server.md) and check again. With several exits, individual requests can use different servers.
 
 ??? question "Is this my monthly usage?"
-    These counters cover the current connection. For the provider’s limit and reset date, open [subscription details](subscriptions.md).
+    These counters cover the current connection. [Check your subscription’s traffic limit](subscriptions.md#traffic) above the provider’s server list.

@@ -5,7 +5,13 @@ hide:
 
 # Install or update Glitch
 
-Open [Glitch releases](https://github.com/glitch-vpn/glitch/releases). Choose the latest stable version and expand *Assets*. The version in the file name changes with each release.
+Open [Glitch releases](https://github.com/glitch-vpn/glitch/releases). Expand *Assets* under the newest release.
+
+??? question "What does Pre-release mean?"
+    It’s a test version. Glitch checks for stable updates only. Download test versions from the releases page.
+
+??? question "Already have Glitch 0.4 on Android?"
+    Install Glitch alongside 0.4. Your sign-in doesn’t carry over. [Add a subscription link and connect](connect.md) before removing 0.4.
 
 === "Android"
 
@@ -13,11 +19,7 @@ Open [Glitch releases](https://github.com/glitch-vpn/glitch/releases). Choose th
 
     ### Choose an APK
 
-    Check the Android architecture in the device specifications. Match it to the end of the file name.
-
-    - 64-bit ARM · `-arm64-v8a.apk`
-    - 32-bit ARM · `-armeabi-v7a.apk`
-    - 64-bit Intel or AMD · `-x86_64.apk`
+    For most phones, download the file ending in `-arm64-v8a.apk`. If Android reports that it’s incompatible, download `-armeabi-v7a.apk` for 32-bit ARM. For 64-bit Intel or AMD, use `-x86_64.apk`.
 
     ### Install
 
@@ -25,44 +27,47 @@ Open [Glitch releases](https://github.com/glitch-vpn/glitch/releases). Choose th
 
     ### Check for a new version
 
-    In **Settings**, scroll to **About**. Tap **Check now** or, if a version is already listed, **What's new**. Read the changes and tap **Update**.
+    In **Settings**, scroll to **About**. Tap **Check now** or, if a version is already listed, **What's new**. If an update is available, read the changes and tap **Update**.
 
     ??? question "Installed from Google Play?"
         Finish the update in Google Play when it opens.
 
     ### Install the update
 
-    If asked, tap **Open settings**, allow installs from Glitch and go back. After the download, read what will happen to the VPN. Tap **Install** and confirm in Android. Reopen Glitch and check the connection.
+    If asked, tap **Open settings**, allow installs from Glitch and go back. The install screen tells you whether the VPN will reconnect automatically. Tap **Install** and confirm in Android. Reopen Glitch and check the connection.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film install-windows 0 3 8 13 -->
+    <!-- film install-windows 0 3 8 -->
 
-    ### Installer or ZIP
+    ### Download the installer
 
-    For a regular installation on 64-bit Windows, download the `.exe`, for example `Glitch-1.0.0.exe`. The installer needs administrator permission and sets up the VPN service for all users.
+    For a regular installation on 64-bit Windows, download the file ending in `.exe`. The installer needs administrator permission and sets up the VPN service for all users.
+
+    ??? question "Edge says the file isn’t commonly downloaded?"
+        Check that the file came from Glitch releases. In Downloads, open the menu beside the file and choose *Keep*, then *Keep anyway* if prompted.
 
     ### Run Setup
 
-    Choose the installer language and approve the Windows prompt when asked. Choose whether to create a desktop shortcut. Install, leave Glitch selected to launch and finish.
+    Open the downloaded file. The installer is unsigned. If you see *Windows protected your PC*, click *More info*. Windows lists *Unknown publisher*. Check the file name and click *Run anyway* only if you downloaded this installer from the Glitch release page.
 
-    ### Run a portable copy
-
-    For a portable copy, extract the entire `-portable.zip` to a writable folder. Leave the `portable` file beside `glitch.exe` and run `glitch.exe`. A VPN connection asks for administrator rights even if the service is installed.
-
-    ??? question "Can someone read my servers?"
-        Anyone with the drive can read the portable copy’s `userdata` folder, including server keys. Keep it private. The installed copy encrypts its database.
+    Approve the administrator prompt and choose the installer language. Choose whether to create a desktop shortcut and click *Install*. Leave *Launch Glitch* checked and click *Finish*.
 
     ### Install a new version
 
-    In **Settings** › **About**, click **Check now** or **What's new**, then **Update**. On GitHub download the new `.exe` and run it over the installed version. Setup closes a running copy and opens it again. Check that the VPN reconnects.
+    In **Settings** › **About**, click **Check now** or **What's new**. If a new version appears, click **Update**. On GitHub download the new `.exe` and run it over the installed version. Setup closes a running copy and opens it again. If the VPN was on, check that it reconnects.
+
+    <!-- /film -->
+
+    ??? question "How do I run the portable ZIP instead?"
+        Download and extract the entire `-portable.zip` to a writable folder. Leave the `portable` file beside `glitch.exe` and run `glitch.exe`. A VPN connection asks for administrator rights even if the service is installed.
+
+        Anyone with the drive can read the portable copy’s `userdata` folder, including server keys. Keep it private. The installed copy encrypts its database.
 
     ??? question "Updating the ZIP?"
         Disconnect and quit Glitch from the tray. Extract the new ZIP into a fresh folder. Copy your old `userdata` folder beside the new `glitch.exe` before starting it. Check your servers before removing the old copy.
-
-    <!-- /film -->
 
 === "Android TV"
 
@@ -70,7 +75,7 @@ Open [Glitch releases](https://github.com/glitch-vpn/glitch/releases). Choose th
 
     ### Get the APK without a store
 
-    On a computer, choose the APK for the TV’s Android system. Use `-armeabi-v7a.apk` for 32-bit ARM, `-arm64-v8a.apk` for 64-bit ARM or `-x86_64.apk` for x86-64. A 64-bit TV processor can run 32-bit Android.
+    If you’re unsure which file to use, download `-armeabi-v7a.apk` on a computer first. Even TVs with a 64-bit processor can run 32-bit Android. For 64-bit Android, choose `-arm64-v8a.apk` on ARM or `-x86_64.apk` on Intel or AMD.
 
     ### Open the file on the TV
 
@@ -85,11 +90,11 @@ Open [Glitch releases](https://github.com/glitch-vpn/glitch/releases). Choose th
     If asked, choose **Open settings**, enable Glitch and press Back. After the download choose **Install** and confirm in Android. Open Glitch and check the VPN.
 
     ??? question "Settings didn’t open?"
-        On the TV try Settings › Device Preferences › Security & restrictions › Unknown sources. Enable Glitch. The names vary by TV.
+        On the TV open Settings › Device Preferences › Security & restrictions › Unknown sources. Enable Glitch. The names vary by TV.
 
     <!-- /film -->
 
 ??? question "Can I update during a VPN session?"
-    Installation interrupts the connection. Choose **Later** if you need it now. On Android, the install screen tells you whether Glitch will reconnect automatically. If it doesn’t, open Glitch and connect again.
+    Installation interrupts the connection. To keep the VPN running, choose **Later** when Glitch offers an update.
 
 [Add a subscription and connect](connect.md) · [Add your own servers](own-servers.md)

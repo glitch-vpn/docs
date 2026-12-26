@@ -7,7 +7,7 @@ hide:
 
 === "Android"
 
-    <!-- film keep-connected 0 2 4 6 -->
+    <!-- film keep-connected 0 2 4 6 pending -->
 
     ### Background activity
 
@@ -29,7 +29,7 @@ hide:
 
     ### Check access
 
-    Check **VPN access**. If Android needs permission, open the row and review the request.
+    Check **VPN access**. If Android needs permission, tap the row and approve the VPN request for Glitch. If **VPN status** shows a warning, tap it and allow notifications.
 
     <!-- /film -->
 
@@ -47,13 +47,13 @@ hide:
 
     ### Next sign-in
 
-    Leave both switches on. At the next sign-in Glitch starts and connects to your selected server.
+    Leave both switches on. At the next sign-in Glitch starts and connects to your selected server. If the VPN needs administrator rights, open Glitch from the tray, click **CONNECT** and approve the Windows prompt.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film keep-connected-tv 0 2 4 -->
+    <!-- film keep-connected-tv 0 2 4 pending -->
 
     ### Connection settings
 
@@ -61,7 +61,7 @@ hide:
 
     ### Start and connect
 
-    Press OK on **Start automatically**. This also turns on **Connect on launch**.
+    Move down to **Start automatically** and press OK once. This also turns on **Connect on launch**.
 
     ### VPN permission
 
@@ -73,4 +73,4 @@ hide:
     Android allows one active VPN at a time. Disconnect the other app before starting Glitch again.
 
 ??? question "How do I close Glitch completely on Windows?"
-    **Launch at sign-in** alone starts Glitch in the tray. **Connect on launch** starts the connection. With **Minimize to tray on close** on in **Settings** › **General**, closing the window leaves the VPN running. Right-click the tray icon and choose Quit Glitch to disconnect and exit. [Kill switch](kill-switch.md) can still block traffic after exit.
+    If **Minimize to tray on close** is enabled in **Settings** › **General**, closing the window leaves the VPN running. Right-click the tray icon and choose Quit Glitch to disconnect and exit. [Kill switch](kill-switch.md) can still block traffic after exit.

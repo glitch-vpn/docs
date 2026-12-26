@@ -71,35 +71,54 @@ hide:
 
     <!-- /film -->
 
-    ### Add another subscription
+    ### Add another subscription on Android TV { #add-another-subscription }
 
-    On Home select the **+** tile at the end of the row. If there are no servers, choose **Add configuration**. Then select **Receive from phone or computer**. Connect the TV and the phone with the new subscription to the same Wi-Fi network.
-
-    Scan the TV code with the phone camera. Open the link, tap **Connect** in Glitch, select the new subscription and tap **Send**.
-
-    On the TV check the provider, choose **Add**, then **Done**. Look for the new provider on Home.
-
-    ??? question "Only have a link?"
-        On Home select the **+** tile, then **Type a link**. Enter the full subscription link, choose **Save**, then **Add** and **Done**.
+    [Send the subscription from your phone or computer](tv.md) or [enter a link with the remote](tv.md#remote).
 
 ??? question "What if I add the same link twice?"
-    Glitch updates the existing subscription. [What if no servers appear?](connect.md)
+    Glitch updates the existing subscription.
 
-??? question "Too many devices?"
-    Your provider may count a new installation separately. Ask them to remove old installations.
+??? question "My provider changed the servers. Why am I still on the old one?"
+    Updating the list can leave the current connection running with its previous servers. [Choose a server](change-server.md) from the updated list. To start **Auto** with the new list, disconnect and connect again.
 
-## Traffic, expiry and renewal
+## No servers in the subscription { #no-servers }
 
-On Home, select the provider to see traffic usage, the reset date and the expiry date, if supplied. If **Renew** appears, select it to open the provider’s page.
+On a phone or computer, open the provider’s list on Home to see the reason. If there are no servers at all, Home shows the last subscription you added. If a retry time appears, Glitch will check again automatically. Select **Update** to check now.
 
-On Android and Windows open **⋮** beside the provider. Use **Account** to renew or **Support** to ask about a limit if these links are available. On TV open **Details** to check the subscription.
+If the provider rejected the link, copy the new one and select **Paste link**. If asked, check the address and select **Add**. Glitch replaces the link and updates the subscription.
 
-??? question "Should I share HWID?"
-    Some providers count devices by this random installation ID. Sharing is on by default. All your subscriptions receive the same ID while it’s on. A reinstall can take another slot. To check the choice, enable **Advanced settings** on a phone or computer, then open **Connection** › **Share HWID with providers**. On TV go straight to **Connection**. If sharing is off and your provider requires it, decide whether to share the ID. If you agree, turn sharing back on and update the subscription.
+On TV, choose **Try again** to fetch the list or **Later** to keep the subscription. On the setup screen or Home, select the subscription and press OK on **Update**. If the summary appears, choose **Done**.
+
+To replace a link on TV, wait for the download to finish. Press Left from **Update**, choose **Delete** and confirm with **Delete**. [Add the new link](tv.md).
+
+??? question "Some servers are missing after an update?"
+    The update message shows how many entries Glitch couldn’t read. If a server you need is missing, send its name and the reason shown to your provider.
+
+??? question "Download blocked by Kill switch?"
+    [Allow one subscription download](kill-switch.md#download) or connect the VPN before updating.
+
+## Traffic, expiry and renewal { #traffic }
+
+Open the server list and select your provider. On TV, move to the provider’s tile. Traffic usage and expiry appear above the servers if the provider supplies them. On phones and computers, the reset date appears only after you reach the limit.
+
+On a phone or computer, open **⋮** beside the provider and choose **Account** to renew or **Support** for help, if available. If **Renew** appears in place of the servers, select it to open the provider’s page.
+
+## Device limit and HWID { #hwid }
+
+If you see **Device limit reached**, open **Account** and remove an old device, or use **Support** to contact your provider. On TV, use the provider’s site on your phone. Then update the subscription. Reinstalling Glitch or changing the HWID can use another slot.
+
+Glitch generates a random ID for this installation. By default it sends the same ID to all your subscription providers.
+
+- On a phone or computer, enable **Advanced settings** in **Settings** (on Windows, under **General**). Open **Connection**. If your provider asks for the ID, select the copy icon beside the value under **Share HWID with providers**.
+- On TV, open **Settings** › **Connection**. Read the ID beside **Change HWID**.
+
+To generate a new ID for all subscriptions, select the circular arrow (**Change HWID**) or the **Change HWID** row on TV. Confirm with **Change**.
+
+To stop sending it, turn off **Share HWID with providers** and confirm. If your provider requires an ID, turn sharing on and update the subscription to get servers. Changes take effect on the next subscription update.
 
 ## Refresh settings
 
-Open the provider menu › **Details** › **Interval**. Once the subscription has servers, **Auto** uses the provider’s interval or 12 hours if none is given. To refresh every provider now, choose **Update all** in the provider list. On TV move to **Auto** first. If one fails, open it separately and retry or [change the download path](downloads.md).
+Open the provider menu › **Details** › **Interval**. Once the subscription has servers, **Auto** uses the provider’s interval or 12 hours if none is given. To refresh every provider at once, choose **Update all** in the provider list. On TV move to **Auto** first. If one fails, open it separately and retry or [change the download path](downloads.md).
 
 ??? question "Avoid background downloads on mobile data?"
     On Android open **Settings** › **Connection** and enable **Background downloads on Wi-Fi only**. This defers automatic geo file downloads on metered networks. Subscription refreshes and manual downloads can still use mobile data.

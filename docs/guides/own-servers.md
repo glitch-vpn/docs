@@ -16,7 +16,7 @@ A server link such as `vless://…` sets up one connection. For a provider’s l
     Copy one server link or a list with one link per line. On Home choose **+**{ title="Add configuration" } › **Paste**. Check the text and choose **Add**.
 
     ??? question "Fewer servers than lines?"
-        Check the counts after adding. Glitch skips duplicates and reports entries it couldn’t read or save. Copy just the missing links in full and try again.
+        Check the counts after adding. Glitch skips duplicates and reports entries it couldn’t read or save. Copy just the missing links in full and add them again.
 
     ### Find the server
 
@@ -24,7 +24,7 @@ A server link such as `vless://…` sets up one connection. For a provider’s l
 
     ### Replace a config
 
-    Hold that server (*Office*) and choose **Edit config**. Copy one complete config, tap **Paste** to replace the contents, then **Save**. If you use that server now, choose **Reconnect**.
+    Hold that server (*Office*) and choose **Edit config**. Copy one complete config, tap **Paste** to replace the contents, then **Save**. If you’re connected to that server, Glitch reconnects automatically.
 
     ### Remove one server
 
@@ -41,7 +41,7 @@ A server link such as `vless://…` sets up one connection. For a provider’s l
     Copy one server link or a list with one link per line. On Home choose **+**{ title="Add configuration" } › **Paste**. Check the text and choose **Add**.
 
     ??? question "Fewer servers than lines?"
-        Check the counts after adding. Glitch skips duplicates and reports entries it couldn’t read or save. Copy just the missing links in full and try again.
+        Check the counts after adding. Glitch skips duplicates and reports entries it couldn’t read or save. Copy just the missing links in full and add them again.
 
     ### Find the server
 
@@ -49,7 +49,7 @@ A server link such as `vless://…` sets up one connection. For a provider’s l
 
     ### Replace a config
 
-    Open the menu on that server (*Office*) and choose **Edit config**. Copy one complete config, click **Paste** to replace the contents, then **Save**. If you use that server now, choose **Reconnect**.
+    Open the menu on that server (*Office*) and choose **Edit config**. Copy one complete config, click **Paste** to replace the contents, then **Save**. If you’re connected to that server, Glitch reconnects automatically.
 
     ### Remove one server
 
@@ -63,7 +63,7 @@ A server link such as `vless://…` sets up one connection. For a provider’s l
 
     ### Add a list
 
-    On Home select the last tile, **+**{ title="Add configuration" }, or **Add configuration** if there are no servers. Choose **Import from file**. Open a text file with one server link per line (here `servers.txt`). Check it and choose **Add**.
+    On Home select the last tile, **+**{ title="Add configuration" }, or **Add configuration** if you have no subscriptions or servers. Choose **Import from file**. Open a text file with one server link per line (here `servers.txt`). Check it and choose **Add**.
 
     ??? question "Just one link or no file picker?"
         Choose **Type a link**, enter the link, then choose **Save** and **Add**. On first launch choose **Other ways** under the QR code first.
@@ -86,6 +86,8 @@ A server link such as `vless://…` sets up one connection. For a provider’s l
 
     <!-- /film -->
 
+Deleting a server in use disconnects the VPN.
+
 ??? question "First time opening Glitch?"
     On Android and Windows choose **Paste link or config**. After adding the servers, finish [Home setup](layouts.md).
 
@@ -93,4 +95,4 @@ A server link such as `vless://…` sets up one connection. For a provider’s l
     Your provider manages servers in a subscription. [Update the subscription](subscriptions.md) to get their changes.
 
 ??? question "How do I copy just one server?"
-    Open the server menu and choose **Share**. Scan the QR code with your other device. On a phone or computer you can also copy the link or the whole config. It contains access keys. Keep the screen and the copy private.
+    Open the menu of a server in **My own servers** and choose **Share**. If a QR code appears, scan it with your other device. On a phone or computer you can also copy the link or the whole config. It contains access keys. Keep the screen and the copy private.

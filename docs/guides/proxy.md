@@ -7,6 +7,8 @@ hide:
 
 To connect another device, [share the VPN over Wi-Fi from Windows](hotspot.md). The proxy works only on the device running Glitch.
 
+If you’re already connected, Glitch switches modes automatically. Skip the step that starts the proxy.
+
 === "Android"
 
     <!-- film proxy 0 3 5 7 -->
@@ -53,18 +55,16 @@ To connect another device, [share the VPN over Wi-Fi from Windows](hotspot.md). 
 
     <!-- /film -->
 
-    For one program, choose **Proxy** instead. Start it on Home, click the address and choose **Copy as URL**. Paste the URL into that program.
+    For one program, choose **Proxy** instead. Once it’s running, click the address on Home and choose **Copy as URL**. Paste the URL into that program.
 
 ??? question "Which address and port?"
-    Glitch listens only on this device. SOCKS5 and HTTP use the same port, `10808` by default. In **Proxy** or **System proxy** mode, check **Settings** › **Connection** › **Proxy**.
+    SOCKS5 and HTTP use the same port, `10808` by default. In **Proxy** or **System proxy** mode, check **Settings** › **Connection** › **Proxy**.
 
-The proxy cannot run with the [kill switch](kill-switch.md) on.
+??? question "Why is the proxy blocked?"
+    The [kill switch](kill-switch.md) only allows connections through a VPN. A proxy only handles apps set up to use it. To use a proxy on Windows, turn off **Kill switch** in **Settings** › **Connection**. On Android, open the system VPN settings for Glitch and turn off **Block connections without VPN**, then **Always-on VPN**.
 
 ## Change the port or password
 
 Open **Settings** › **Connection**. With **Proxy** selected, open the **Proxy** row. If another app uses the port, enter a free one from 1024 to 65535. Leave the field. Under **Auth** change the login and password. Close the panel and let Glitch reconnect.
 
 Copy the new URL on Home and replace the old one in the other app. Keep it private. For **System proxy** only the port is editable.
-
-??? question "Why is the proxy blocked?"
-    A proxy leaves other apps free to connect directly. Keep VPN mode if you need the block. Otherwise turn off **Kill switch** on Windows or **Block connections without VPN** in Android’s VPN settings before starting the proxy.

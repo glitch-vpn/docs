@@ -42,7 +42,7 @@ If the VPN disconnects, the kill switch blocks internet access until the VPN con
 
     ### Enable the block
 
-    Switch on **Kill switch** and click **Turn on**.
+    Switch on **Kill switch** and click **Turn on**. This also enables **Launch at sign-in**.
 
     ### Confirm in time
 
@@ -52,7 +52,16 @@ If the VPN disconnects, the kill switch blocks internet access until the VPN con
 
     The switch stays on after you disconnect, close Glitch or restart Windows. Turn it off in **Connection**.
 
+    ??? question "Internet blocked at sign-in?"
+        Click the *Kill switch is blocking the internet* notification to connect. If no server is selected, Glitch opens so you can [choose one](change-server.md).
+
     ??? question "What if Glitch won’t open?"
         In the Windows Start menu, run *Turn off Glitch kill switch*. Approve the administrator prompt to remove the block.
 
     <!-- /film -->
+
+## Download a subscription on Windows { #download }
+
+If you see **Download blocked by Kill switch**, connect to a saved VPN server and repeat the download. If you need the subscription to connect, check the address and click **Allow**. Glitch downloads it once without the VPN, regardless of your [download settings](downloads.md). The site sees your IP address. Over HTTP, others on the network can read the link. Check any new address before clicking **Allow** again.
+
+The block stays on. Update subscriptions one at a time. If the only button is **Kill switch**, it opens the switch in **Connection**.

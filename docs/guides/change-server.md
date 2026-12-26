@@ -15,15 +15,9 @@ Already see servers on Home? Select one in the list or table, or [switch back to
 
     Tap the server under the connection button, then your provider. The example uses **Auto** and *Example VPN*.
 
-    ??? question "What does Auto do?"
-        By default Glitch chooses a server with a low ping and switches if it stops responding. The first **Auto** includes all providers. Inside a provider it only uses that subscription.
-
     ### Pick a server
 
-    Tap a server, such as *Germany*. If the VPN is on, Glitch switches immediately.
-
-    ??? question "What are the numbers on the right?"
-        Ping measures response time in milliseconds. Lower is faster. Tap **Check ping** to check again.
+    Tap a server, such as *Germany*. If the VPN is on, wait for **Switching** to finish.
 
     ### Check your choice
 
@@ -44,11 +38,11 @@ Already see servers on Home? Select one in the list or table, or [switch back to
 
     ### Choose a server
 
-    Click the server you want, such as *Germany*. If the VPN is on, Glitch switches immediately.
+    Click the server you want, such as *Germany*. If the VPN is on, wait for **Switching** to finish.
 
     ### Check the server
 
-    Check the name below the button. To let Glitch choose again, select **Auto**.
+    Check the name below the button. To let Glitch choose again, open the server list and select **Auto**.
 
     <!-- /film -->
 
@@ -66,12 +60,12 @@ Already see servers on Home? Select one in the list or table, or [switch back to
 
     ### Check the selection
 
-    Look for the selected server on Home. To let Glitch choose again, select **Auto**.
+    Look for the selected server on Home. To let Glitch choose again, open the server list and select **Auto**.
 
     <!-- /film -->
 
 ??? question "How do I keep a server handy?"
-    On your phone or computer select the star next to it. The server appears in **Favourites**.
+    On your phone or computer select the star next to it. The server appears in **Favourites**. On TV, move to the star in the server row and press OK.
 
 ??? question "What does TLS unverified mean?"
     Glitch does not verify the server’s identity. Ask your provider why verification is off.
@@ -82,16 +76,20 @@ Already see servers on Home? Select one in the list or table, or [switch back to
 
 On a wide tablet, select a provider on Home and pick from its servers alongside. If the window narrows, open the server under the button or use the list on Home. On Android and Windows, search by name, protocol or country. Clear the search to see **Auto** again.
 
-The first **Auto** uses servers across providers. Choose **Auto** inside one provider to stay within it. On TV use the tiles. To save a favourite, move to the star on the server row and press OK. Find it in **Favourites**.
+The first **Auto** chooses from all providers. To stay with one provider, select **Auto** in that provider’s list. By default, Glitch picks a server with a low ping and switches if it stops responding.
 
-## Check ping again
+## Check ping again { #ping }
 
-Open the server menu and choose **Check ping**, or use the ping control above the list for a batch. On TV move to the ping button in the row or **Ping all** above the list. Press the running control again to stop the batch.
+Hold a server on Android or right-click it on Windows. Choose **Check ping**. To check all servers, press the ping button above the list. On TV, press OK on the ping button in a server row or on **Ping all** above the list. Press the same button again to stop the check.
+
+Ping is the response time in milliseconds. Lower is faster. With the default ping address, a manual check can also detect connections that drop partway through loading a page. This extra check doesn’t run for WireGuard or AmneziaWG.
+
+**n/a** means there’s no result yet or the check failed. If it’s still there after the check, choose another server.
 
 ??? question "All checks fail on a working connection?"
     On a phone or Windows enable **Advanced settings**. Open **Connection** › **Ping address** › **Custom**. Enter a reachable HTTPS test URL and choose **Save**. Repeat the test. This address also checks connection health. Choose **Default** and **Save** to restore it.
 
 ??? question "Auto keeps switching. Can I change how it chooses?"
-    With **Advanced settings** on, look under **Engine** in **Connection** on Android or **General** on Windows. For **Mihomo balancer**, try **Fallback** to prefer the first available server. For **Xray balancer**, **Round robin** takes turns across servers for new connections. Reconnect after choosing. To reset, choose **URL test** for Mihomo or **Default** for Xray. For a fixed exit, pick one server manually.
+    With **Advanced settings** on, look under **Engine** in **Connection** on Android or **General** on Windows. For **Mihomo balancer**, choose **Fallback** to prefer the first available server. For **Xray balancer**, **Round robin** takes turns across servers for new connections. Glitch reconnects automatically when the choice affects the current group. To reset, choose **URL test** for Mihomo or **Default** for Xray. For a fixed exit, pick one server manually.
 
 [Check the actual exit](connection-info.md)

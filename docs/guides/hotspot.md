@@ -16,7 +16,7 @@ If your TV or console can’t run Glitch, connect it to your computer’s Wi-Fi 
     On **Home**, click **CONNECT**. Wait for **DISCONNECT** to appear. Keep the computer awake and Glitch running.
 
     ??? question "Using a proxy?"
-        In **Settings** › **Connection**, choose **VPN** under **Connection mode**. Return to **Home** and connect. Neither proxy mode provides a VPN tunnel for the hotspot.
+        In **Settings** › **Connection**, choose **VPN** under **Connection mode**. If the proxy is running, Glitch switches to the VPN automatically. Otherwise, connect on **Home**.
 
     ### Turn on the hotspot
 

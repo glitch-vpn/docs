@@ -4,6 +4,14 @@ install-windows.en
 install-windows.ru
 install-tv.en
 install-tv.ru
+retake:connect.en
+retake:connect.ru
+retake:keep-connected.en
+retake:keep-connected.ru
+retake:keep-connected-tv.en
+retake:keep-connected-tv.ru
+retake:keep-connected-windows.en
+retake:keep-connected-windows.ru
 
 
 text:disguise

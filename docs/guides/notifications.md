@@ -9,9 +9,11 @@ hide:
 
     ### Read a provider announcement
 
-    Open the bell at the top. A dot marks unread notices. Select a provider to see its announcements.
+    Select the bell at the top. A dot marks unread notices. Choose a provider in the filter at the top to see its announcements.
 
-    Closing the list marks the notices it showed as read. You can reopen them until you dismiss them. **Clear all** removes the notices in the current filter.
+    Tap an announcement in Android’s notification shade to open it directly.
+
+    Closing the list marks the notices it showed as read. You can reopen them until you dismiss them. Open **⋮** and choose **Clear all** to remove the notices in the current filter.
 
     ### Silence a provider
 
@@ -21,9 +23,9 @@ hide:
 
     ### Read a provider announcement
 
-    Open the bell at the top. A dot marks unread notices. Select a provider to see its announcements.
+    Select the bell at the top. A dot marks unread notices. Choose a provider in the filter at the top to see its announcements.
 
-    Closing the list marks the notices it showed as read. You can reopen them until you dismiss them. **Clear all** removes the notices in the current filter.
+    Closing the list marks the notices it showed as read. You can reopen them until you dismiss them. Open **⋮** and choose **Clear all** to remove the notices in the current filter.
 
     ### Silence a provider
 
@@ -39,5 +41,8 @@ hide:
 
     Open **Notification settings** › **Announcements**. Turn off the provider with OK.
 
-??? question "What does App updates turn off?"
-    Turning off **App updates** stops automatic version checks. You can still [check manually](install.md).
+## Turn off automatic update checks { #updates }
+
+Open **Settings** and find **Notifications**. On Windows it’s under **General**. On TV, open **Notification settings** under **Notifications**.
+
+Turn off **App updates**. You can still [check manually](install.md).
