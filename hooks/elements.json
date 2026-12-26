@@ -1,0 +1,1276 @@
+{
+ "phone": {
+  "add.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "add.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "https://sub.example.com/u/3fK9wQ7t"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     52.0
+    ],
+    "word": "https://sub.example.com/u/3fK9wQ7t"
+   }
+  },
+  "add.done": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "add.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     276.0,
+     40.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     276.0,
+     40.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "connection.killSwitch": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Kill switch"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Kill switch"
+   }
+  },
+  "consent.continue": {
+   "en": {
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Continue"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Продолжить"
+   }
+  },
+  "home.connect": {
+   "en": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "CONNECT"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "ПОДКЛЮЧИТЬ"
+   }
+  },
+  "home.disconnect": {
+   "en": {
+    "shape": "own",
+    "size": [
+     140.3,
+     159.0
+    ],
+    "word": "DISCONNECT"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     140.3,
+     159.0
+    ],
+    "word": "ОТКЛЮЧИТЬ"
+   }
+  },
+  "home.timer": {
+   "en": {
+    "shape": "row",
+    "size": [
+     132.7,
+     32.3
+    ],
+    "word": "Connected"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     146.0,
+     32.3
+    ],
+    "word": "Подключено"
+   }
+  },
+  "nav.settings": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     169.3,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     225.3,
+     56.0
+    ],
+    "word": "Settings"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     186.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     242.3,
+     56.0
+    ],
+    "word": "Настройки"
+   }
+  },
+  "notifications.continue": {
+   "en": {
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Continue"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Продолжить"
+   }
+  },
+  "notifications.notNow": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Not now"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Не сейчас"
+   }
+  },
+  "routing.addRule": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add rule"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить правило"
+   }
+  },
+  "routing.myRules": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "My rules"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Мои правила"
+   }
+  },
+  "routing.rule": {
+   "en": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "video.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "video.example.com"
+   }
+  },
+  "rule.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.chooseServer": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     42.0
+    ],
+    "word": "Choose a server"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     42.0
+    ],
+    "word": "Выберите сервер"
+   }
+  },
+  "rule.domain": {
+   "en": {
+    "shape": "own",
+    "size": [
+     82.3,
+     40.0
+    ],
+    "word": "domain"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     82.3,
+     40.0
+    ],
+    "word": "domain"
+   }
+  },
+  "rule.server": {
+   "en": {
+    "part": [
+     165.8,
+     23.3,
+     63.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Server"
+   },
+   "ru": {
+    "part": [
+     259.6,
+     24.0,
+     66.1,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Сервер"
+   }
+  },
+  "rule.value": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   }
+  },
+  "settings.advanced": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Advanced settings"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     72.0
+    ],
+    "word": "Расширенные настройки"
+   }
+  },
+  "settings.connection": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Connection"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Подключение"
+   }
+  },
+  "settings.routing": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Routing"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Маршрутизация"
+   }
+  },
+  "start.button": {
+   "en": {
+    "shape": "own",
+    "size": [
+     101.0,
+     153.7
+    ],
+    "word": "Button"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     101.0,
+     164.0
+    ],
+    "word": "Кнопка"
+   }
+  },
+  "start.done": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "start.next": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Next"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Далее"
+   }
+  },
+  "start.paste": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Paste link or config"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Вставить ссылку или конфиг"
+   }
+  },
+  "start.standard": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Standard"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Стандартный"
+   }
+  },
+  "target.provider": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "target.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Netherlands"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Нидерланды"
+   }
+  }
+ },
+ "tv": {
+  "tv.connected": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     129.3,
+     176.7
+    ],
+    "word": "Connected"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     143.0,
+     176.7
+    ],
+    "word": "Подключено"
+   }
+  },
+  "tv.continue": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     90.0,
+     38.3
+    ],
+    "word": "Continue"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     120.7,
+     38.3
+    ],
+    "word": "Продолжить"
+   }
+  },
+  "tv.notConnected": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     124.7,
+     176.7
+    ],
+    "word": "Not connected"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     124.7,
+     176.7
+    ],
+    "word": "Не подключено"
+   }
+  }
+ },
+ "windows": {
+  "add.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "add.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "https://sub.example.com/u/3fK9wQ7t"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "https://sub.example.com/u/3fK9wQ7t"
+   }
+  },
+  "add.done": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "add.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     88.0,
+     32.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     115.0,
+     32.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "connection.killSwitch": {
+   "en": {
+    "shape": "row",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Kill switch"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Kill switch"
+   }
+  },
+  "connection.vpn": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     283.3,
+     28.0
+    ],
+    "word": "VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     315.7,
+     28.0
+    ],
+    "word": "VPN"
+   }
+  },
+  "home.connect": {
+   "en": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "CONNECT"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "ПОДКЛЮЧИТЬ"
+   }
+  },
+  "home.disconnect": {
+   "en": {
+    "shape": "own",
+    "size": [
+     140.3,
+     159.0
+    ],
+    "word": "DISCONNECT"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     140.3,
+     159.0
+    ],
+    "word": "ОТКЛЮЧИТЬ"
+   }
+  },
+  "killSwitch.keep": {
+   "en": {
+    "shape": "own",
+    "size": [
+     176.0,
+     38.0
+    ],
+    "word": "Keep"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     176.0,
+     38.0
+    ],
+    "word": "Оставить"
+   }
+  },
+  "killSwitch.turnOn": {
+   "en": {
+    "shape": "own",
+    "size": [
+     176.0,
+     38.0
+    ],
+    "word": "Turn on"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     176.0,
+     38.0
+    ],
+    "word": "Включить"
+   }
+  },
+  "nav.settings": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     104.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Settings"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     104.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Настройки"
+   }
+  },
+  "routing.addRule": {
+   "en": {
+    "shape": "own",
+    "size": [
+     319.0,
+     32.0
+    ],
+    "word": "Add rule"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     319.0,
+     32.0
+    ],
+    "word": "Добавить правило"
+   }
+  },
+  "routing.myRules": {
+   "en": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "My rules"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "Мои правила"
+   }
+  },
+  "routing.rule": {
+   "en": {
+    "shape": "row",
+    "size": [
+     383.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     383.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   }
+  },
+  "rule.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.chooseServer": {
+   "en": {
+    "shape": "own",
+    "size": [
+     344.0,
+     42.0
+    ],
+    "word": "Choose a server"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     344.0,
+     42.0
+    ],
+    "word": "Выберите сервер"
+   }
+  },
+  "rule.domain": {
+   "en": {
+    "shape": "own",
+    "size": [
+     74.3,
+     32.0
+    ],
+    "word": "domain"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     74.3,
+     32.0
+    ],
+    "word": "domain"
+   }
+  },
+  "rule.server": {
+   "en": {
+    "part": [
+     165.8,
+     23.3,
+     63.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Server"
+   },
+   "ru": {
+    "part": [
+     259.6,
+     24.0,
+     66.1,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Сервер"
+   }
+  },
+  "rule.value": {
+   "en": {
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     344.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   }
+  },
+  "settings.advanced": {
+   "en": {
+    "shape": "row",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Advanced settings"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     352.0,
+     64.0
+    ],
+    "word": "Расширенные настройки"
+   }
+  },
+  "settings.connection": {
+   "en": {
+    "end": "head",
+    "part": [
+     100.4,
+     0.0,
+     123.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     413.7,
+     32.0
+    ],
+    "word": "Connection"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     96.5,
+     0.0,
+     145.9,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     561.7,
+     32.0
+    ],
+    "word": "Подключение"
+   }
+  },
+  "settings.general": {
+   "en": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     100.4,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     413.7,
+     32.0
+    ],
+    "word": "General"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     96.5,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     561.7,
+     32.0
+    ],
+    "word": "Общие"
+   }
+  },
+  "settings.routing": {
+   "en": {
+    "end": "head",
+    "part": [
+     224.0,
+     0.0,
+     100.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     413.7,
+     32.0
+    ],
+    "word": "Routing"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     242.4,
+     0.0,
+     165.9,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     561.7,
+     32.0
+    ],
+    "word": "Маршрутизация"
+   }
+  },
+  "start.button": {
+   "en": {
+    "shape": "own",
+    "size": [
+     178.7,
+     162.0
+    ],
+    "word": "Button"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     178.7,
+     178.0
+    ],
+    "word": "Кнопка"
+   }
+  },
+  "start.done": {
+   "en": {
+    "shape": "own",
+    "size": [
+     64.3,
+     38.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     78.3,
+     38.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "start.next": {
+   "en": {
+    "shape": "own",
+    "size": [
+     62.7,
+     38.0
+    ],
+    "word": "Next"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     74.0,
+     38.0
+    ],
+    "word": "Далее"
+   }
+  },
+  "start.paste": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Paste link or config"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Вставить ссылку или конфиг"
+   }
+  },
+  "start.standard": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Standard"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Стандартный"
+   }
+  },
+  "target.provider": {
+   "en": {
+    "shape": "own",
+    "size": [
+     344.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     344.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "target.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     344.0,
+     48.0
+    ],
+    "word": "Netherlands"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     344.0,
+     48.0
+    ],
+    "word": "Нидерланды"
+   }
+  }
+ }
+}

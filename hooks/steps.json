@@ -1,0 +1,48 @@
+{
+ "connect": [
+  ["start.paste"],
+  ["add.paste", "~add.address", "add.add", "add.done"],
+  ["start.next", "start.button", "start.standard", "start.done"],
+  ["home.connect", "consent.continue", "@film"],
+  ["notifications.continue", "@film", "notifications.notNow"],
+  ["home.disconnect", "~home.timer"]
+ ],
+ "connect-windows": [
+  ["start.paste"],
+  ["add.paste", "~add.address", "add.add", "add.done"],
+  ["start.next", "start.button", "start.standard", "start.done"],
+  ["home.connect"],
+  ["home.disconnect"]
+ ],
+ "connect-tv": [
+  ["tv.notConnected"],
+  ["tv.continue", "@film"],
+  ["tv.connected"]
+ ],
+ "kill-switch": [
+  ["nav.settings", "settings.connection", "connection.killSwitch"],
+  ["-Settings / Настройки", "@film"],
+  ["@film"],
+  ["@film"]
+ ],
+ "kill-switch-windows": [
+  ["nav.settings", "settings.connection", "connection.vpn"],
+  ["connection.killSwitch", "killSwitch.turnOn", "-Launch at sign-in / Запускать при входе в систему"],
+  ["killSwitch.keep"],
+  ["settings.connection"]
+ ],
+ "route-to-server": [
+  ["nav.settings", "settings.advanced", "settings.routing", "routing.myRules"],
+  ["routing.addRule", "rule.domain", "rule.value"],
+  ["-Action / Действие", "rule.server", "rule.chooseServer", "target.provider", "target.server"],
+  ["rule.add"],
+  ["routing.rule"]
+ ],
+ "route-to-server-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "settings.routing", "routing.myRules"],
+  ["routing.addRule", "rule.domain", "rule.value"],
+  ["-Action / Действие", "rule.server", "rule.chooseServer", "target.provider", "target.server"],
+  ["rule.add"],
+  ["routing.rule"]
+ ]
+}
