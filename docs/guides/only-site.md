@@ -5,56 +5,59 @@ hide:
 
 # Use the VPN for one site
 
-Send the work portal and its subdomains through the VPN while other sites open directly. Start with an empty **Through VPN** list.
+Send your work portal and its subdomains through the VPN. Other sites open directly by default.
 
 === "Android"
 
-    <!-- film only-site 0 3 6 8 -->
+    <!-- film only-site 0 3 6 7 pending -->
 
     ### Routing mode
 
-    Open **Settings** › **Routing** and choose **Selected only**. Unmatched traffic now goes directly.
+    In **Settings** › **Routing**, choose **Selected only**.
 
     ### Portal domain
 
-    Choose **Add rule** › **Site**. Enter `work.example.com` without `https://` or a path.
+    Choose **Add rule** › **Site**. Enter your portal’s domain, for example `work.example.com`, without `https://` or a path.
 
     ### Apply the rule
 
-    Leave **Through VPN** selected. Choose **Add**. If connected, select **Reconnect**.
+    Keep **Through VPN** selected and choose **Add**.
 
     ### Check the list
 
-    Find the portal in **Through VPN**. A sign-in page on another domain needs its own rule.
+    Find the domain under **Through VPN** and open the portal. If sign-in takes you to another domain, add that domain too.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film only-site-windows 0 3 6 8 -->
+    <!-- film only-site-windows 0 3 6 7 pending -->
 
     ### Routing mode
 
-    Open **Settings** › **Routing** and choose **Selected only**. Unmatched traffic now goes directly.
+    In **Settings** › **Routing**, choose **Selected only**.
 
     ### Portal domain
 
-    Choose **Add rule** › **Site**. Enter `work.example.com` without `https://` or a path.
+    Choose **Add rule** › **Site**. Enter your portal’s domain, for example `work.example.com`, without `https://` or a path.
 
     ### Apply the rule
 
-    Leave **Through VPN** selected. Choose **Add**. If connected, select **Reconnect**.
+    Keep **Through VPN** selected and choose **Add**.
 
     ### Check the list
 
-    Find the portal in **Through VPN**. A sign-in page on another domain needs its own rule.
+    Find the domain under **Through VPN** and open the portal. If sign-in takes you to another domain, add that domain too.
 
     <!-- /film -->
 
+??? question "Can’t find Selected only?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+
 ??? question "How do I switch back?"
-    Choose **All through VPN** and reconnect. Glitch keeps a separate list for each mode.
+    Choose **All through VPN**. The rules stay saved. [Other groups](priority.md) can still affect the route.
 
 ??? question "Why does the entire browser use the VPN on Android?"
-    Remove the browser from the app list if you only want site rules. With apps selected, Android limits the tunnel to those apps and their other connections use the VPN by default.
+    Remove all apps from **Through VPN** to use site rules in every browser. With apps selected, Android limits the tunnel to those apps and their other connections use the VPN by default.
 
 [Find another routing rule](routing.md)

@@ -9,45 +9,48 @@ Use one browser for local sites and keep your other apps on the VPN. If only one
 
 === "Android"
 
-    <!-- film bypass-app 0 3 5 7 -->
+    <!-- film bypass-app 0 3 5 6 pending -->
 
     ### Routing
 
-    Open **Settings** › **Routing**. With **All through VPN** selected, choose **Add rule**.
+    Open **Settings** › **Routing** and choose **Add rule** in **All through VPN** mode.
 
     ### Choose the app
 
-    Choose **App**. Tick *Chrome* to let that browser open sites directly. Keep **Bypass VPN** selected.
+    Choose **App**, tick *Chrome* and keep **Bypass VPN** selected.
 
     ### Save the exception
 
-    Select **Add 1**. The number follows your selection. If connected, select **Reconnect**.
+    Choose **Add 1**.
 
     ### Check the list
 
-    Find *Chrome* in **Bypass VPN**. Open a new tab in that browser.
+    Find *Chrome* under **Bypass VPN**.
 
     <!-- /film -->
 
+    ??? question "Does the rule say “Not supported in Proxy mode”?"
+        In **Settings** › **Connection** › **Connection mode**, choose **VPN**.
+
 === "Windows"
 
-    <!-- film bypass-app-windows 0 3 5 7 -->
+    <!-- film bypass-app-windows 0 3 5 6 pending -->
 
     ### Routing
 
-    Open **Settings** › **Routing**. With **All through VPN** selected, choose **Add rule**.
+    Open **Settings** › **Routing** and choose **Add rule** in **All through VPN** mode.
 
     ### Choose the app
 
-    Choose **App**. Tick *Microsoft Edge* to let that browser open sites directly. Keep **Bypass VPN** selected.
+    Choose **App**, tick *Microsoft Edge* and keep **Bypass VPN** selected.
 
     ### Save the exception
 
-    Select **Add 1**. The number follows your selection. If connected, select **Reconnect**.
+    Choose **Add 1**.
 
     ### Check the list
 
-    Find *Microsoft Edge* in **Bypass VPN**. Open a new tab in that browser.
+    Find `msedge.exe` under **Bypass VPN**.
 
     <!-- /film -->
 
@@ -57,17 +60,20 @@ Use one browser for local sites and keep your other apps on the VPN. If only one
 
     ### App routing
 
-    Open **Settings**, then **Routing**. With **All through VPN** selected, open **Split tunneling**.
+    Open **Settings**, move to **Routing**, press Right and open **Split tunneling** with **All through VPN** selected.
 
     ### Pick apps
 
     Tick each app with OK, for example *Chrome*. **Bypass VPN** is already selected on the left, so these apps will connect directly.
 
-    ### Apply
+    ### Check the list
 
-    Press Back and check the app count. Reconnect if the VPN is running.
+    Check the tick beside *Chrome*, then press Back.
 
     <!-- /film -->
+
+??? question "No Add rule button at the top?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
 
 ??? question "Why did the excluded app go offline on Android?"
     Android’s **Block connections without VPN** also blocks excluded apps. Check the [kill switch settings](kill-switch.md).

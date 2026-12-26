@@ -5,59 +5,47 @@ hide:
 
 # Block ads and trackers
 
-Block connections to known advertising and tracking domains. Ads delivered from the same address as the content can still appear.
+Glitch blocks connections to known ad and tracking domains. Ads from the same domain as the content can still appear.
 
 === "Android"
 
-    <!-- film block-ads 0 2 3 4 -->
+    <!-- film block-ads 0 2 3 pending -->
 
     ### Routing
 
-    Open **Settings** › **Routing**. Find **Block** below your list of exceptions.
+    Open **Settings** › **Routing** and find **Block** below the rules.
 
     ### Enable the list
 
     Turn on **Ads and trackers**.
 
-    ### Apply the rule
-
-    Select **Reconnect** if prompted.
-
-    While the [geo files](profiles.md) download, Glitch connects without this rule. It reconnects automatically when the files are ready.
-
     ### Check the result
 
-    Check the switch is on and reload a page in your VPN browser.
+    Check the switch is on and reload a page in a browser that uses the VPN.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film block-ads-windows 0 2 3 4 -->
+    <!-- film block-ads-windows 0 2 3 pending -->
 
     ### Routing
 
-    Open **Settings** › **Routing**. Find **Block** below your list of exceptions.
+    Open **Settings** › **Routing** and find **Block** below the rules.
 
     ### Enable the list
 
     Turn on **Ads and trackers**.
 
-    ### Apply the rule
-
-    Select **Reconnect** if prompted.
-
-    While the [geo files](profiles.md) download, Glitch connects without this rule. It reconnects automatically when the files are ready.
-
     ### Check the result
 
-    Check the switch is on and reload a page in your VPN browser.
+    Check the switch is on and reload a page in a browser that uses the VPN.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film block-ads-tv 0 2 3 4 -->
+    <!-- film block-ads-tv 0 2 3 pending -->
 
     ### Routing
 
@@ -67,19 +55,16 @@ Block connections to known advertising and tracking domains. Ads delivered from 
 
     Move down to **Ads and trackers** and press OK.
 
-    ### Apply the rule
-
-    Select **Reconnect** if prompted.
-
-    While the [geo files](profiles.md) download, Glitch connects without this rule. It reconnects automatically when the files are ready.
-
     ### Check the result
 
     Check that the switch is on and reopen your TV app.
 
     <!-- /film -->
 
+??? question "Can’t find Ads and trackers?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+
 ??? question "Did part of a page stop working?"
-    Turn the switch off and reconnect to compare. The preset uses the [geosite category](rule-geosite.md) `category-ads-all`. You don’t need to add it again.
+    Turn the switch off and reload the page.
 
 [Find another routing rule](routing.md)

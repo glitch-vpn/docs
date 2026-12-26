@@ -3,57 +3,51 @@ hide:
   - toc
 ---
 
-# Block names containing a keyword
+# Block sites by a word in the domain
 
-Use `keyword` when the same fragment occurs in different domains. The example `ads` also catches `downloads.example.org`. For ad filtering, prefer the [ready-made list](block-ads.md). [Compare rule types](routing.md).
+A `keyword` rule for `playtest` blocks both `playtest.example.org` and `myplaytest.example.com`. For [one exact name](rule-full.md), choose `full`.
 
 === "Android"
 
-    <!-- film rules 0 3 6 9 -->
+    <!-- film rules 0 3 6 8 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings**, then open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings**, then open **Routing** › **My rules**.
 
     ### Match a name
 
-    Under **Rules** select **Add rule**. Choose `keyword` and enter `ads`.
-
-    ??? question "Which sites will match?"
-        Any name containing `ads` matches, even if the site has no ads. Use `full` to match one exact name.
+    Under **Rules** select **Add rule**. Choose `keyword` and enter `playtest`.
 
     ### Block matches
 
-    Choose **Block**, then **Add**. If connected, select **Reconnect**.
+    Choose **Block**, then **Add**.
 
     ### Check the rule
 
-    Find `ads` in the group. The block applies on the next connection.
+    Look for `reject` beside `playtest`.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rules-windows 0 3 6 9 -->
+    <!-- film rules-windows 0 3 6 8 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings**, then open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings**, then open **Routing** › **My rules**.
 
     ### Match a name
 
-    Under **Rules** select **Add rule**. Choose `keyword` and enter `ads`.
-
-    ??? question "Which sites will match?"
-        Any name containing `ads` matches, even if the site has no ads. Use `full` to match one exact name.
+    Under **Rules** select **Add rule**. Choose `keyword` and enter `playtest`.
 
     ### Block matches
 
-    Choose **Block**, then **Add**. If connected, select **Reconnect**.
+    Choose **Block**, then **Add**.
 
     ### Check the rule
 
-    Find `ads` in the group. The block applies on the next connection.
+    Look for `reject` beside `playtest`.
 
     <!-- /film -->
 
@@ -68,34 +62,42 @@ Use `keyword` when the same fragment occurs in different domains. The example `a
 - [Android app · app](rule-app.md)
 - [Windows program · process](rule-process.md)
 
-**Proxy** sends matches through the VPN, **Direct** bypasses it and **Block** stops the connection. **Server** lets you choose [one server](route-to-server.md) or a [chain](route-chain.md) for a name or address. Android apps can only use **Direct** or **Proxy**. Windows processes can also use **Block**.
+By default, `ip/cidr` and `geoip` match connections made by IP address. For sites opened by name, use [domain](rule-domain.md) or a [country rule](route-country.md).
+
+**Proxy** sends traffic through the VPN, **Direct** bypasses it and **Block** stops the connection. For a domain or IP address, **Server** lets you choose [one server](route-to-server.md) or a [chain](route-chain.md).
 
 ## Enter several rules at once
 
-Switch from **Table** to **Text**. Enter one rule per line, starting with the action.
+Switch from **Table** to **Text**. Keep the lines you still need and add one rule per line, starting with the action. Choose **Save** to apply the whole list.
 
 ```
-direct domain:example.com
+direct domain:library.example.org
 direct 192.168.0.0/16
-block keyword:ads
+block keyword:playtest
 proxy full:catalog.library.example.org
 ```
 
 ## Which rule wins?
 
-For a site or address, the first applicable group with a match wins. Drag a group higher to give it priority. On Android, hold its handle first. Check **See what applies to a server** for the server you use.
+For sites and IP addresses, the first active group with a matching rule wins. [Move a group higher](priority.md) to give it priority.
 
-Within that group, names are checked from `full` to `domain` (longer suffix first), then `keyword` and `regexp`, then `geosite`. Narrower IP ranges beat wider ones, and both beat `geoip`. For equally specific matches, **Block** wins over **Direct**, then **Proxy**. [Windows processes](rule-process.md) follow their own order.
+Within a group, more specific rules take priority.
+
+1. For names, `full` comes first, then `domain` (more specific domains first), then `keyword` and `regexp`, then `geosite` and whole domain endings like `de`.
+2. For IP addresses, narrower ranges come before wider ones. Both come before `geoip`.
+3. For equally specific matches, the order is **Block**, **Direct**, **Server**, **Proxy**.
+
+[Windows processes](rule-process.md) follow their own order.
 
 **Catch All** sets the default for unmatched traffic. Choose **proxy** for the VPN or **direct** for a direct connection.
 
-[Find another routing rule](routing.md)
-
 ## Fix or remove a rule
 
-In **Text**, keep existing lines you still need. Correct the first line named in the error, for example change `blok keyword:ads` to `block keyword:ads`. Choose **Save** once the errors are gone. Move a line by cutting and pasting it before saving. For priority between groups, [move the group](priority.md). Rules with a specific server stay in **Table**.
+In **Text**, correct the line named in the error and choose **Save**. Edit rules with a specific server in **Table**.
 
-In **Table**, tap a row on Android or click its pencil on Windows to edit it. To remove the example block, hold the row on Android or tick it on Windows, then choose **Delete**. **Undo** in the message restores it. Reconnect and retry the same site. If the keyword caught other sites, replace it with [one exact host](rule-full.md).
+In **Table** on Android, tap a row to edit the rule. To remove it, tap **Delete** in the form. On Windows, click the pencil to edit or **×** to remove. **Undo** restores the rule.
 
 ??? question "A rule stopped working after a change?"
-    Filter by **Errors** to find invalid values or **Unsupported** to see what the current mode or engine leaves out. Read the reason under the row. Correct it or [change the engine](compatibility.md), select **All**, reconnect and [check the route](inspector.md).
+    Select **Errors** or **Unsupported** and read the reason under the rule. Correct the value, refresh the [geo file](profiles.md) or [change the engine](compatibility.md). Then [check the route](inspector.md).
+
+[Find another routing rule](routing.md)

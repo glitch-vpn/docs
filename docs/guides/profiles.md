@@ -11,13 +11,11 @@ hide:
 
     ### Copy rules
 
-    Choose **New group**, give it a unique **Name**, choose **Copy rules from another group**, select the source and choose **Create**. Check **Applies to**. New groups start at the end of the list and cover all servers.
+    Choose **New group** and enter a **Name**. Choose **Copy rules from another group**, select the group and choose **Create**. The copy is active for all servers. Change this under **Applies to**.
 
     ### Import a profile
 
-    In **New group**, select **Import from file** and open the JSON profile, or select **Import from link** and paste a routing link. Name the group and choose **Create**. Check the rules, DNS and geo file addresses before reconnecting.
-
-    If a link opens **Import routing profile** directly, review the marked rules that bypass the VPN, resolver hosts and any omitted entries before choosing **Add**. The group starts enabled. Close the preview if you don’t trust the source.
+    In **New group**, enter a name. Choose **Import from file** and open the JSON profile, or choose **Import from link** and paste the link. Choose **Create** to enable the group for all servers.
 
     ### Export
 
@@ -29,28 +27,36 @@ hide:
 
     ### Copy rules
 
-    Choose **New group**, give it a unique **Name**, choose **Copy rules from another group**, select the source and choose **Create**. Check **Applies to**. New groups start at the end of the list and cover all servers.
+    Choose **New group** and enter a **Name**. Choose **Copy rules from another group**, select the group and choose **Create**. The copy is active for all servers. Change this under **Applies to**.
 
     ### Import a profile
 
-    In **New group**, select **Import from file** and open the JSON profile, or select **Import from link** and paste a routing link. Name the group and choose **Create**. Check the rules, DNS and geo file addresses before reconnecting.
-
-    If a link opens **Import routing profile** directly, review the marked rules that bypass the VPN, resolver hosts and any omitted entries before choosing **Add**. The group starts enabled. Close the preview if you don’t trust the source.
+    In **New group**, enter a name. Choose **Import from file** and open the JSON profile, or choose **Import from link** and paste the link. Choose **Create** to enable the group for all servers.
 
     ### Export
 
     Select the group, click **⋮** beside its name and choose **Export**. Choose the folder and save the file.
 
+The file leaves out rules with the **Server** action. To keep them in another group on this device, copy the rules. **Custom DNS records** are exported but won’t be imported.
+
+??? question "What isn’t copied?"
+    DNS settings and geo file addresses. Later changes to the original group won’t affect the copy.
+
+??? question "Did the link open Import routing profile?"
+    Fill in the group name if it’s blank. Check the marked rules that bypass the VPN, DNS servers and geo file sources. If you trust the source, choose **Add** to enable the group for all servers. Otherwise close the window.
+
 ## Geo files
 
-Glitch includes v2fly’s domain and IP lists and checks for updates to the lists in use about once a week. If your provider specifies a different file, the rules that use it wait for that file.
+### Home shows **Downloading…**
 
-You can connect while Home shows **Downloading…** next to **Geo files**. Glitch skips the rules that need those files and reconnects automatically when the files are ready. Select **Reconnect** if prompted.
+You can connect. Rules that need the file will take effect automatically when it arrives. In **Selected only**, a site may open directly until then.
 
-### Refresh a missing file
+### Home shows **Not downloaded yet**
 
-Open the affected group’s **Geo files**. Check the address under **Geosite.dat** for domains or **Geoip.dat** for IP ranges. Use the update arrow beside that file. The date and size appear when the file is ready.
+Press the refresh arrow beside **Geo files**. If there’s no arrow, open **Geo files** in the group and press the arrow beside **Geosite.dat** for domains or **Geoip.dat** for IP addresses. The group shows the date and size when the file is ready.
 
-Only **My rules** lets you change a source. Enter the new address and leave the field, or clear it to restore the built-in source. Retry the download. If the address won’t open directly, [use a server or proxy](downloads.md).
+### Use your own file
+
+Open **My rules** › **Geo files**. Groups without their own address also use this file while **My rules** is on. Enter the file address or clear it to restore the built-in list. Tap or click outside the field, then press the refresh arrow. If the address is unreachable directly, [use a server or proxy](downloads.md).
 
 [Check the group’s priority and scope](priority.md)

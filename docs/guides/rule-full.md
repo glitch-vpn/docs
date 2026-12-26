@@ -5,15 +5,15 @@ hide:
 
 # Route one exact hostname
 
-Start with a [direct rule for the library domain](rule-domain.md). Make one exception so the catalogue still uses the VPN. In the same group, `full` takes precedence over `domain`.
+To send just the catalogue through the VPN, add a `full` rule in the same group as the [library’s domain rule](rule-domain.md). The exact name takes priority.
 
 === "Android"
 
-    <!-- film rule-full 0 2 5 7 -->
+    <!-- film rule-full 0 2 5 6 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by full
 
@@ -21,21 +21,21 @@ Start with a [direct rule for the library domain](rule-domain.md). Make one exce
 
     ### Action · Proxy
 
-    Under **Action**, keep **Proxy**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, keep **Proxy** selected, then select **Add**.
 
     ### Check the rule
 
-    Check the complete name and the VPN action. Neither `library.example.org` nor `img.catalog.library.example.org` matches this exact name.
+    Check for `proxy` beside the complete name. Neither `library.example.org` nor `img.catalog.library.example.org` matches this exact name.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-full-windows 0 2 5 7 -->
+    <!-- film rule-full-windows 0 2 5 6 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by full
 
@@ -43,11 +43,11 @@ Start with a [direct rule for the library domain](rule-domain.md). Make one exce
 
     ### Action · Proxy
 
-    Under **Action**, keep **Proxy**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, keep **Proxy** selected, then select **Add**.
 
     ### Check the rule
 
-    Check the complete name and the VPN action. Neither `library.example.org` nor `img.catalog.library.example.org` matches this exact name.
+    Check for `proxy` beside the complete name. Neither `library.example.org` nor `img.catalog.library.example.org` matches this exact name.
 
     <!-- /film -->
 

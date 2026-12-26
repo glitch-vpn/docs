@@ -5,60 +5,53 @@ hide:
 
 # Bypass the VPN for a country’s IP ranges
 
-To reach German services directly, match addresses listed under `de` in `Geoip.dat`. The country of the address can differ from the site’s language or domain ending.
+Use `geoip` for connections to a country’s IP addresses. By default, sites you open by name won’t match. For those, use a [country rule](route-country.md) or [add a domain](bypass.md).
 
 === "Android"
 
-    <!-- film rule-geoip 0 2 5 8 -->
+    <!-- film rule-geoip 0 2 5 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by geoip
 
-    Choose **Add rule**. Select `geoip` and enter `de`.
+    Choose **Add rule**, select `geoip` and enter the country code, for example `de` for Germany.
 
     ### Action · Direct
 
-    Under **Action**, choose **Direct**. Select **Add**, then **Reconnect** if prompted.
-
-    While the [geo files](profiles.md) download, Glitch connects without this rule. It reconnects automatically when the files are ready.
+    Under **Action**, choose **Direct**, then select **Add**.
 
     ### Check the rule
 
-    Check for `de` and the direct action. A `.de` site hosted on an address outside the list won’t match this rule.
+    Look for `direct` beside `de`.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-geoip-windows 0 2 5 8 -->
+    <!-- film rule-geoip-windows 0 2 5 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by geoip
 
-    Choose **Add rule**. Select `geoip` and enter `de`.
+    Choose **Add rule**, select `geoip` and enter the country code, for example `de` for Germany.
 
     ### Action · Direct
 
-    Under **Action**, choose **Direct**. Select **Add**, then **Reconnect** if prompted.
-
-    While the [geo files](profiles.md) download, Glitch connects without this rule. It reconnects automatically when the files are ready.
+    Under **Action**, choose **Direct**, then select **Add**.
 
     ### Check the rule
 
-    Check for `de` and the direct action. A `.de` site hosted on an address outside the list won’t match this rule.
+    Look for `direct` beside `de`.
 
     <!-- /film -->
 
-??? question "Missing a list?"
-    In your group, open **Geo files** and select the refresh icon beside the file you need. If the tag is still missing after the update, check which tags that file contains.
-
-??? question "Need both domains and addresses?"
-    Use the [country preset](route-country.md) if your country is listed.
+??? question "Country not found in the geoip file?"
+    Check the country code. In your group, open **Geo files** and press the refresh arrow beside **Geoip.dat**.
 
 [Find another routing rule](routing.md)

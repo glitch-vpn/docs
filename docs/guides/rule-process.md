@@ -9,11 +9,11 @@ Stop a game launcher from downloading over your VPN. Start it before opening the
 
 === "Windows"
 
-    <!-- film rule-process-windows 0 2 7 10 -->
+    <!-- film rule-process-windows 0 2 7 9 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Find the program
 
@@ -21,11 +21,11 @@ Stop a game launcher from downloading over your VPN. Start it before opening the
 
     ### Block its connections
 
-    Under **Action**, click **Block**, then **Add**. If connected, click **Reconnect**.
+    Under **Action**, click **Block**, then **Add**.
 
     ### Check the rule
 
-    Look for `GameLauncher.exe`. Glitch matches that filename in any folder. An updater running under a different name needs its own rule.
+    Look for `reject` beside `GameLauncher.exe`. The rule applies to that filename in any folder. An updater with another name needs its own rule.
 
     <!-- /film -->
 

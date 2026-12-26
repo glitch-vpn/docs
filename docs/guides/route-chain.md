@@ -5,19 +5,19 @@ hide:
 
 # Use a chain of servers for one site
 
-Reach a work portal through a nearby server and then a specific exit. The portal sees the last server’s address. Each hop can add delay.
+Choose two different servers from your list. The portal sees the IP address of the last server in the chain.
 
 === "Android"
 
-    <!-- film route-chain 0 2 4 7 10 14 16 -->
+    <!-- film route-chain 0 2 4 7 10 14 15 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Portal domain
 
-    Choose **Add rule**. Leave `domain` selected and enter `portal.example.org`.
+    Choose **Add rule**, keep `domain` and enter your portal’s domain, for example `portal.example.org`.
 
     ### Start a chain
 
@@ -25,7 +25,7 @@ Reach a work portal through a nearby server and then a specific exit. The portal
 
     ### First server
 
-    On line 1 select **Choose a server**. Open *Example VPN* and choose *Germany*. This is the first hop.
+    On line 1 select **Choose a server**. Open *Example VPN* and choose *Germany*.
 
     ### Exit server
 
@@ -33,25 +33,25 @@ Reach a work portal through a nearby server and then a specific exit. The portal
 
     ### Apply the rule
 
-    Select **Add**. If connected, select **Reconnect**.
+    Select **Add**.
 
     ### Check the rule
 
-    Check the chain beside `portal.example.org`: line 1 is the first hop, line 2 the exit. Other sites keep their usual routes.
+    Check the order beside `portal.example.org`. *Germany* should come before *Netherlands*.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film route-chain-windows 0 2 4 7 10 14 16 -->
+    <!-- film route-chain-windows 0 2 4 7 10 14 15 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Portal domain
 
-    Choose **Add rule**. Leave `domain` selected and enter `portal.example.org`.
+    Choose **Add rule**, keep `domain` and enter your portal’s domain, for example `portal.example.org`.
 
     ### Start a chain
 
@@ -59,7 +59,7 @@ Reach a work portal through a nearby server and then a specific exit. The portal
 
     ### First server
 
-    On line 1 select **Change**. Open *Example VPN* and choose *Germany*. This is the first hop.
+    On line 1 select **Change**. Open *Example VPN* and choose *Germany*.
 
     ### Exit server
 
@@ -67,11 +67,11 @@ Reach a work portal through a nearby server and then a specific exit. The portal
 
     ### Apply the rule
 
-    Select **Add**. If connected, select **Reconnect**.
+    Select **Add**.
 
     ### Check the rule
 
-    Check the chain beside `portal.example.org`: line 1 is the first hop, line 2 the exit. Other sites keep their usual routes.
+    Check the order beside `portal.example.org`. *Germany* should come before *Netherlands*.
 
     <!-- /film -->
 
@@ -79,8 +79,8 @@ Reach a work portal through a nearby server and then a specific exit. The portal
     Before **Done**, choose **Add server** and fill line 3. It becomes the exit. Pick distinct servers for every hop. **Auto** is available for a [single target](route-to-server.md) only.
 
 ??? question "What if one server is missing or unsupported?"
-    Glitch blocks matches instead of skipping the hop. Replace the missing or incompatible server, save and reconnect.
+    The site won’t open. Edit the rule, replace the server and choose **Save**.
 
-[Check the outbound in Routing Inspector](inspector.md). To confirm the last hop, open an IP check page covered by this rule and compare its result with the expected exit. The main connection’s IP need not match a site’s chain.
+[Check the route in Routing Inspector](inspector.md).
 
 [Find another routing rule](routing.md)

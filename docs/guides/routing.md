@@ -1,12 +1,15 @@
 # Routing
 
-Start with what you want to change. On a phone or Windows, use **Settings** › **Routing**. If you see groups instead of **Add rule** at the top, turn off **Advanced settings** for the simple lists. Your rules stay saved.
+On a phone or Windows, open **Settings** › **Routing**.
 
-On Android TV you can [block ads and trackers](block-ads.md), [exclude apps](bypass-app.md) or [choose which apps use the VPN](only-selected.md).
+??? question "Groups instead of Add rule at the top?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows. Enabled groups still apply to [the servers you chose](priority.md).
+
+On Android TV you can [choose a DNS server](dns.md), [block ads and trackers](block-ads.md), [exclude apps](bypass-app.md) or [choose which apps use the VPN](only-selected.md).
 
 ## Exceptions and blocks
 
-With **All through VPN**, list exceptions. With **Selected only**, list what should use the VPN. Changing modes changes the default for other traffic.
+With **All through VPN**, list exceptions. With **Selected only**, choose what uses the VPN. If you’re connected, Glitch reconnects automatically after a change.
 
 - [Open a bank website directly](bypass.md)
 - [Keep one browser outside the VPN](bypass-app.md)
@@ -14,8 +17,12 @@ With **All through VPN**, list exceptions. With **Selected only**, list what sho
 - [Use the VPN for a work portal](only-site.md)
 - [Block a distracting site](block-site.md)
 - [Block ads and trackers](block-ads.md)
-- [Connect directly to services in one country](route-country.md)
+- [Bypass the VPN for sites in one country](route-country.md)
 - [Exclude an IP address or network](route-address.md)
+
+## Provider rules
+
+On a phone or Windows, open a group under **Provider rules** to see its entries. Use the switch beside the group to turn it on or off. Under **Priority**, choose **My rules** to check your list first or **Provider rules** to check the provider’s list first. [See which rules apply](priority.md).
 
 ## A different server
 
@@ -24,11 +31,11 @@ With **All through VPN**, list exceptions. With **Selected only**, list what sho
 
 ## Advanced rules { #matchers }
 
-Use **Advanced settings** when you need to specify exactly what a rule matches. For conflicts, see [which rule wins](rules.md).
+Turn on **Advanced settings** to choose what a rule matches. By default, IP rules only match connections made by address. For sites opened by name, choose a domain rule. [Which rule wins?](rules.md)
 
 - [Library and all subdomains · `domain`](rule-domain.md)
 - [One exact catalogue hostname · `full`](rule-full.md)
-- [Names containing a fragment · `keyword`](rules.md)
+- [Block sites by a word in the domain · `keyword`](rules.md)
 - [Numbered trackers · `regexp`](rule-regexp.md)
 - [Domains from a category · `geosite`](rule-geosite.md)
 - [A work network by address range · `ip/cidr`](rule-ip.md)

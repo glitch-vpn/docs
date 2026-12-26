@@ -5,23 +5,23 @@ hide:
 
 # Use the VPN only for the apps you choose
 
-Use the VPN for one browser or TV app. To use it for just one website, [select a site instead](only-site.md).
+Apps you leave out connect directly by default. For just one website, [select the site](only-site.md).
 
 === "Android"
 
-    <!-- film only-selected 0 3 6 8 -->
+    <!-- film only-selected 0 3 6 7 pending -->
 
     ### Routing mode
 
-    Open **Settings** › **Routing** and choose **Selected only**. Unmatched traffic now goes directly.
+    In **Settings** › **Routing**, choose **Selected only**.
 
     ### Pick apps
 
-    Choose **Add rule** › **App**. Tick *Chrome* and keep **Through VPN** selected.
+    Choose **Add rule** › **App**, tick *Chrome* and keep **Through VPN** selected.
 
     ### Save the list
 
-    Choose **Add 1**. The number follows your selection. If connected, select **Reconnect**.
+    Choose **Add 1**.
 
     ### Check the list
 
@@ -29,25 +29,28 @@ Use the VPN for one browser or TV app. To use it for just one website, [select a
 
     <!-- /film -->
 
+    ??? question "Does the rule say “Not supported in Proxy mode”?"
+        In **Settings** › **Connection** › **Connection mode**, choose **VPN**.
+
 === "Windows"
 
-    <!-- film only-selected-windows 0 3 6 8 -->
+    <!-- film only-selected-windows 0 3 6 7 pending -->
 
     ### Routing mode
 
-    Open **Settings** › **Routing** and choose **Selected only**. Unmatched traffic now goes directly.
+    In **Settings** › **Routing**, choose **Selected only**.
 
     ### Pick apps
 
-    Choose **Add rule** › **App**. Tick *Microsoft Edge* and keep **Through VPN** selected.
+    Choose **Add rule** › **App**, tick *Microsoft Edge* and keep **Through VPN** selected.
 
     ### Save the list
 
-    Choose **Add 1**. The number follows your selection. If connected, select **Reconnect**.
+    Choose **Add 1**.
 
     ### Check the list
 
-    Check that *Microsoft Edge* appears under **Through VPN**.
+    Find `msedge.exe` under **Through VPN**.
 
     <!-- /film -->
 
@@ -57,25 +60,28 @@ Use the VPN for one browser or TV app. To use it for just one website, [select a
 
     ### Routing mode
 
-    Open **Settings**, then **Routing**. Under **Routing mode** choose **Selected only**.
+    Open **Settings**, move to **Routing**, press Right and under **Routing mode** choose **Selected only**.
 
     ### Choose apps
 
     Open **Split tunneling**. Tick each app with OK, for example *Chrome*. **Through VPN** is already selected on the left.
 
-    ### Check the count
+    ### Check the list
 
-    Press Back. Check the app count and reconnect if the VPN is running.
+    Check the tick beside *Chrome*, then press Back.
 
     <!-- /film -->
 
+??? question "Can’t find Selected only?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+
 ??? question "How do I switch back?"
-    Choose **All through VPN** and reconnect. Glitch keeps a separate list for each mode.
+    Choose **All through VPN**. The rules stay saved. [Other groups](priority.md) can still affect the route.
 
 ??? question "Can a site rule also affect another Android app?"
-    With apps selected in this mode, Android sends only those apps into the tunnel. A site rule cannot bring in traffic from an unselected app.
+    No. Android sends only the selected apps through the VPN. A [provider’s rules](priority.md) can add apps to the list.
 
 ??? question "Missing Windows program?"
-    Select **Browse…** and choose its `.exe` file.
+    Select **Browse…** and choose its `.exe` file. Glitch matches the filename in any folder.
 
 [Find another routing rule](routing.md)

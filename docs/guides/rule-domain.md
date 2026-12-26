@@ -9,45 +9,45 @@ A university library checks your campus IP. One `domain` rule covers the catalog
 
 === "Android"
 
-    <!-- film rule-domain 0 2 4 7 -->
+    <!-- film rule-domain 0 2 4 6 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by domain
 
-    Choose **Add rule**. Keep `domain` and enter `library.example.org`.
+    Choose **Add rule**, keep `domain` and enter the library’s domain, for example `library.example.org`.
 
     ### Action · Direct
 
-    Under **Action**, choose **Direct**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, choose **Direct**, then select **Add**.
 
     ### Check the rule
 
-    Check that `library.example.org` goes directly. This includes `login.library.example.org` but leaves `mylibrary.example.org` alone.
+    Look for `direct` beside `library.example.org`. The rule covers `login.library.example.org` but leaves `mylibrary.example.org` alone.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-domain-windows 0 2 4 7 -->
+    <!-- film rule-domain-windows 0 2 4 6 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by domain
 
-    Choose **Add rule**. Keep `domain` and enter `library.example.org`.
+    Choose **Add rule**, keep `domain` and enter the library’s domain, for example `library.example.org`.
 
     ### Action · Direct
 
-    Under **Action**, choose **Direct**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, choose **Direct**, then select **Add**.
 
     ### Check the rule
 
-    Check that `library.example.org` goes directly. This includes `login.library.example.org` but leaves `mylibrary.example.org` alone.
+    Look for `direct` beside `library.example.org`. The rule covers `login.library.example.org` but leaves `mylibrary.example.org` alone.
 
     <!-- /film -->
 

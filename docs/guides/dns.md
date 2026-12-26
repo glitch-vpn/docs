@@ -5,24 +5,19 @@ hide:
 
 # DNS server
 
+DNS looks up a site’s IP address by name. With **Automatic**, the default DNS server for sites that use the VPN is `1.1.1.1`.
+
 === "Android"
 
-    <!-- film dns 0 2 3 4 -->
+    <!-- film dns 0 2 3 pending -->
 
     ### Routing
 
-    Open **Settings**. Turn off **Advanced settings** if needed, then open **Routing** and find **DNS server**.
+    Open **Settings** › **Routing** and find **DNS server**.
 
-    ??? question "What does DNS do?"
-        DNS looks up the address for a site name. With **Automatic**, Glitch asks `1.1.1.1` through the VPN.
-
-    ### Choose a resolver
+    ### Choose a server
 
     Pick a server, for example **AdGuard**.
-
-    ### Apply the change
-
-    Select **Reconnect** if the VPN is running. Otherwise the change applies next time you connect.
 
     ### Check the selection
 
@@ -32,23 +27,19 @@ hide:
 
 === "Windows"
 
-    <!-- film dns-windows 0 2 3 4 -->
+    <!-- film dns-windows 0 2 3 pending -->
 
     ### Routing
 
-    Open **Settings** › **General**. Make sure **Advanced settings** is off, then click **Routing**.
+    Open **Settings** › **Routing** and find **DNS server**.
 
     ### Pick a server
 
-    Under **DNS server** choose **AdGuard** or another server.
-
-    ### Apply
-
-    Select **Reconnect** if the VPN is running. Otherwise the change applies next time you connect.
+    Choose **AdGuard** or another server.
 
     ### Check the setting
 
-    The mark stands beside the server you picked.
+    Check the mark beside the server you chose.
 
     <!-- /film -->
 
@@ -66,30 +57,40 @@ hide:
 
     ### Check the setting
 
-    Check the name in the row. Reconnect if the VPN is running.
+    Check the name in the row.
 
     <!-- /film -->
 
+??? question "Can’t find the DNS server list?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+
 ## Other DNS settings
 
-**AdGuard** blocks ads. **Quad9** blocks known malicious sites. Choose **Provider** to use a DNS server supplied by your provider.
+**AdGuard** blocks ads. **Quad9** blocks known malicious sites.
 
-For a different server, select **Custom** and enter an address such as `9.9.9.9`, `9.9.9.9:53`,
-`https://dns.example.com/dns-query`, `tls://dns.example.com` or `quic://dns.example.com`. Only Mihomo supports `tls://`.
+Choose **Provider** to use your provider’s DNS server. The option is greyed out if no provider supplies one. **Instead of the provider** beside **Automatic** means Glitch is using the default DNS server.
+
+For another server, choose **Custom** and enter its address, for example `9.9.9.9`, `9.9.9.9:53` or `https://dns.example.com/dns-query`. Tap or click outside the field to save. On TV, choose **Save**.
+
+??? question "Can I use TLS or QUIC?"
+    Only Mihomo supports addresses like `tls://dns.example.com`. Xray can use `quic://dns.example.com` only for direct lookups.
 
 ## Advanced settings on phones and Windows
 
-With **Advanced settings** on, open **Routing**, choose a rule group and open **DNS**.
-Use **DNS through VPN** for sites that use the tunnel and **DNS bypassing VPN** for sites that bypass it.
-To assign a specific address to a name, use **Custom DNS records**.
+Turn on **Advanced settings** and open **Routing** › **My rules** › **DNS**. **DNS through VPN** shows the address you chose in standard settings, and changes here appear there too.
 
-### Separate the two paths
+### Use different servers for VPN and direct traffic
 
-Enter the VPN resolver in **DNS through VPN** and the resolver reachable directly in **DNS bypassing VPN**, one address per line. Leave each field to save it. In [the server preview](priority.md), check which group supplied each value. They can come from different groups.
+Enter the addresses in **DNS through VPN** and **DNS bypassing VPN**. Separate multiple addresses with commas. Tap or click outside each field to save.
+
+For each field, Glitch uses the first supported value from an active group. [Check which group supplies it](priority.md) for your server.
 
 ### Override one name
 
-In **My rules** › **DNS** › **Custom DNS records** choose **Add record**. Enter the host in the first field and its IP in the second, for example `printer.example.org` and `192.168.1.23`. Use your own values. Leave the field and reconnect. To undo, use **Edit** on the phone, remove the row and reconnect.
+Under **Custom DNS records**, choose **Add record**. Enter the name in the first field and its IP address in the second, for example `printer.example.org` and `192.168.1.23`. Tap or click outside the field to save.
+
+??? question "How do I remove a record?"
+    On your phone, tap **Edit**, then **×**. On Windows, click the bin beside the record.
 
 ??? question "Why doesn’t an IP rule match a domain?"
-    **Enable FakeIp** helps the [Routing Inspector](inspector.md) show names. With **AsIs**, Xray checks IP rules against addresses it already has. In **Domain Strategy**, **IpIfNonMatch** can resolve a name after a failed match and **IpOnDemand** can resolve it when an IP rule needs it. Both can expose DNS queries. Prefer a [domain rule](rule-domain.md) when you know the name. Restore **AsIs** and reconnect after testing.
+    By default, an IP rule matches connections made by address. For a site opened by name, use a [domain rule](rule-domain.md). On Xray, **IpIfNonMatch** under **Domain Strategy** can look up the address if no rule matches the name. This can expose DNS queries.

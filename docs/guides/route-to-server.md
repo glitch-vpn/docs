@@ -9,11 +9,11 @@ Keep your usual server on Home and send a video site and its subdomains through 
 
 === "Android"
 
-    <!-- film route-to-server 0 3 5 9 11 -->
+    <!-- film route-to-server 0 3 5 9 10 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings**, then open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings**, then open **Routing** › **My rules**.
 
     ### Site name
 
@@ -24,25 +24,25 @@ Keep your usual server on Home and send a video site and its subdomains through 
     Under **Action** select **Server**, then **Choose a server**. Choose your provider and a server, here *Example VPN* and *Netherlands*.
 
     ??? question "Can I use Auto?"
-        Yes. Choose **Auto** inside the provider to use its server pool.
+        If the provider has several servers, open the provider and choose **Auto** above the list. Glitch will choose among those servers.
 
     ### Save
 
-    Select **Add**. If the VPN is on, select **Reconnect**.
+    Select **Add**.
 
     ### Check the destination
 
-    Check the server beside the site in your rule. Other traffic still follows its own rules.
+    Check the server beside the domain, for example *Netherlands* beside `video.example.com`.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film route-to-server-windows 0 3 5 9 11 -->
+    <!-- film route-to-server-windows 0 3 5 9 10 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings**, then open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings**, then open **Routing** › **My rules**.
 
     ### Site name
 
@@ -53,19 +53,19 @@ Keep your usual server on Home and send a video site and its subdomains through 
     Under **Action** select **Server**, then **Choose a server**. Choose your provider and a server, here *Example VPN* and *Netherlands*.
 
     ??? question "Can I use Auto?"
-        Yes. Choose **Auto** inside the provider to use its server pool.
+        If the provider has several servers, open the provider and choose **Auto** above the list. Glitch will choose among those servers.
 
     ### Save
 
-    Select **Add**. If the VPN is on, select **Reconnect**.
+    Select **Add**.
 
     ### Check the destination
 
-    Check the server beside the site in your rule. Other traffic still follows its own rules.
+    Check the server beside the domain, for example *Netherlands* beside `video.example.com`.
 
     <!-- /film -->
 
 ??? question "What if the server disappears?"
-    Glitch blocks matching traffic when the target is missing. Edit the rule, choose another server, save and reconnect. You can also assign a server to an address range. Apps and processes have no **Server** action.
+    The site won’t open. Edit the rule, choose another server and select **Save**.
 
 [Find another routing rule](routing.md)

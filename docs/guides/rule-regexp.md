@@ -9,11 +9,11 @@ A site rotates between `track1.example.org` and `track27.example.org`. A regular
 
 === "Android"
 
-    <!-- film rule-regexp 0 2 5 8 -->
+    <!-- film rule-regexp 0 2 5 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by regexp
 
@@ -21,21 +21,21 @@ A site rotates between `track1.example.org` and `track27.example.org`. A regular
 
     ### Action · Block
 
-    Under **Action**, choose **Block**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, choose **Block**, then select **Add**.
 
     ### Check the rule
 
-    Check both ends of the pattern. `track8.example.org` matches. `track.example.org` and `mytrack8.example.org` do not.
+    Look for `reject` beside the pattern. It matches `track8.example.org` but skips `track.example.org` and `mytrack8.example.org`.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-regexp-windows 0 2 5 8 -->
+    <!-- film rule-regexp-windows 0 2 5 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by regexp
 
@@ -43,11 +43,11 @@ A site rotates between `track1.example.org` and `track27.example.org`. A regular
 
     ### Action · Block
 
-    Under **Action**, choose **Block**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, choose **Block**, then select **Add**.
 
     ### Check the rule
 
-    Check both ends of the pattern. `track8.example.org` matches. `track.example.org` and `mytrack8.example.org` do not.
+    Look for `reject` beside the pattern. It matches `track8.example.org` but skips `track.example.org` and `mytrack8.example.org`.
 
     <!-- /film -->
 

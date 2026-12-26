@@ -5,15 +5,15 @@ hide:
 
 # Block a list of domains
 
-Use a category from `Geosite.dat` to block many related names at once. The example uses the list behind [Ads and trackers](block-ads.md).
+Block a category of domains from `Geosite.dat`. This example uses the same list as [Ads and trackers](block-ads.md).
 
 === "Android"
 
-    <!-- film rule-geosite 0 2 5 8 -->
+    <!-- film rule-geosite 0 2 5 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by geosite
 
@@ -21,23 +21,21 @@ Use a category from `Geosite.dat` to block many related names at once. The examp
 
     ### Action · Block
 
-    Under **Action**, choose **Block**. Select **Add**, then **Reconnect** if prompted.
-
-    While the [geo files](profiles.md) download, Glitch connects without this rule. It reconnects automatically when the files are ready.
+    Under **Action**, choose **Block**, then select **Add**.
 
     ### Check the rule
 
-    Check the category spelling and make sure there is no missing-file warning. A site outside this list needs a [separate rule](block-site.md).
+    Look for `reject` beside `category-ads-all`.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-geosite-windows 0 2 5 8 -->
+    <!-- film rule-geosite-windows 0 2 5 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
 
     ### Match by geosite
 
@@ -45,17 +43,15 @@ Use a category from `Geosite.dat` to block many related names at once. The examp
 
     ### Action · Block
 
-    Under **Action**, choose **Block**. Select **Add**, then **Reconnect** if prompted.
-
-    While the [geo files](profiles.md) download, Glitch connects without this rule. It reconnects automatically when the files are ready.
+    Under **Action**, choose **Block**, then select **Add**.
 
     ### Check the rule
 
-    Check the category spelling and make sure there is no missing-file warning. A site outside this list needs a [separate rule](block-site.md).
+    Look for `reject` beside `category-ads-all`.
 
     <!-- /film -->
 
-??? question "Missing a list?"
-    In your group, open **Geo files** and select the refresh icon beside the file you need. If the tag is still missing after the update, check which tags that file contains.
+??? question "Category not found in the geosite file?"
+    Check the spelling, then open **Geo files** in your group and press the refresh arrow beside **Geosite.dat**. If the category is still missing, use one in the file or [block the site separately](block-site.md).
 
 [Find another routing rule](routing.md)

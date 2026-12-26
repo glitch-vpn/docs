@@ -5,49 +5,49 @@ hide:
 
 # Use the VPN for an address range
 
-If only your work network needs the VPN, enter its network prefix. Replace the documentation range with the CIDR your administrator supplied.
+Use the VPN only for connections to IP addresses on your work network. By default, this rule won’t match a site opened by name. To include it, [send its domain through the VPN](only-site.md).
 
 === "Android"
 
-    <!-- film rule-ip 0 3 6 8 -->
+    <!-- film rule-ip 0 3 6 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open. For **Catch All**, choose **direct** only if you want all unmatched traffic to go directly.
+    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**. Set **Catch All** to **direct**. Traffic with no matching rule will bypass the VPN.
 
     ### Match by ip/cidr
 
-    Choose **Add rule**. Select `ip/cidr` and enter `198.51.100.0/24`.
+    Choose **Add rule**, select `ip/cidr` and enter the range your administrator gave you, for example `198.51.100.0/24`.
 
     ### Action · Proxy
 
-    Under **Action**, keep **Proxy**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, keep **Proxy** selected, then select **Add**.
 
     ### Check the rule
 
-    Check the `/24` ending. This covers `198.51.100.0` through `198.51.100.255`. The next network, `198.51.101.0/24`, is outside it.
+    Look for `proxy` beside the range. In this example, `/24` covers `198.51.100.0` to `198.51.100.255`.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-ip-windows 0 3 6 8 -->
+    <!-- film rule-ip-windows 0 3 6 7 pending -->
 
     ### Advanced settings
 
-    Open **Settings**, turn on **Advanced settings** if needed and open **Routing**. Choose **My rules** if another group is open. For **Catch All**, choose **direct** only if you want all unmatched traffic to go directly.
+    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**. Set **Catch All** to **direct**. Traffic with no matching rule will bypass the VPN.
 
     ### Match by ip/cidr
 
-    Choose **Add rule**. Select `ip/cidr` and enter `198.51.100.0/24`.
+    Choose **Add rule**, select `ip/cidr` and enter the range your administrator gave you, for example `198.51.100.0/24`.
 
     ### Action · Proxy
 
-    Under **Action**, keep **Proxy**. Choose **Add**. If connected, select **Reconnect**.
+    Under **Action**, keep **Proxy** selected, then select **Add**.
 
     ### Check the rule
 
-    Check the `/24` ending. This covers `198.51.100.0` through `198.51.100.255`. The next network, `198.51.101.0/24`, is outside it.
+    Look for `proxy` beside the range. In this example, `/24` covers `198.51.100.0` to `198.51.100.255`.
 
     <!-- /film -->
 
