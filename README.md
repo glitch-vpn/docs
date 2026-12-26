@@ -79,3 +79,20 @@ alone rebuild the site. Check the highlighted names, pictures and result in both
 Windows capture uses `tools/guides/windows/prepare.ps1` and `tools/guides/windows/record.py` in a Hyper-V machine.
 `GUIDE_VM`, `GUIDE_VM_USER` and `GUIDE_VM_PASSWORD_FILE` name the machine, its administrator and the password file.
 Restore its checkpoint afterwards. The two-device transfer recorder is `tools/guides/tv.py`.
+
+### The controls beside the words
+
+Where a guide is told in words (in Text only, without a film, with a film that is `pending`, without scripts) each sentence
+has the controls it names under it, drawn out of the app's own widgets. `hooks/steps.json` lists them by hand, step by
+step, one list for both languages. A guide without films has its tabs named as their films would be: `disguise`,
+`disguise-windows`, `disguise-tv`. `hooks/elements.py` explains the entries.
+
+```bash
+GUIDE_APP=<client checkout> python tools/guides/draw_elements.py [phone] [windows] [tv]
+GUIDE_APP=<client checkout> python tools/guides/check.py --elements
+```
+
+The first command runs the client's `test/guides/` walks for the devices named, or for all three, and replaces their
+pictures and `hooks/elements.json`. It needs Flutter and Pillow, and no emulator. If a walk does not find a control,
+the command prints its name and replaces nothing. The check names a control that the text or the client's
+labels no longer have, and a bold word that has no picture and is not listed as needing none.

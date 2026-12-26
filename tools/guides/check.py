@@ -8,6 +8,9 @@ from words import LANGUAGES, translations
 
 GUIDES = pathlib.Path(__file__).parents[2] / 'docs/guides'
 CUES = GUIDES.parents[1] / 'hooks/films'
+sys.path.append(str(CUES.parent))
+from elements import DEVICES, KNOWN, SCHEMES, STEPS, control  # noqa: E402
+
 WAITING = pathlib.Path(__file__).with_name('waiting.txt')
 # Words of Android, Windows and the browser, and the names the app does not translate.
 OTHERS = {
@@ -117,8 +120,92 @@ def media_errors(page, text, language, waiting, used, written):
             yield f'no {picture.name}'
 
 
+# Names a picture shows and the app does not translate: made-up ones, the core's own words and a sign.
+SAMPLES = re.compile(r'example\.com|^Example VPN$|^Netherlands$|^Нидерланды$|^domain$|^⋮$')
+
+
+def told_steps(page):
+    """Each tab of a guide by the name steps.json has for it, with the names each step's own words have in bold and those
+    in italics or as code."""
+    text = page.read_text('utf8')
+    groups = re.findall(r'<!-- film ([-a-z0-9]+) [0-9 ]+?(?: pending)? -->(.*?)<!-- /film -->', text, re.S)
+    if not groups:
+        slug = page.name.split('.')[0]
+        groups = [(slug + {'Android': '', 'Windows': '-windows', 'Android TV': '-tv'}[tab], body) for tab, body in
+                  re.findall(r'^=== "(Android|Windows|Android TV)" *\n(.*?)(?=^\S|\Z)', text, re.M | re.S)]
+    for tab, body in groups:
+        steps = []
+        for step in re.split(r'^ +### +.*\n', body, flags=re.M)[1:]:
+            # A step's own words end where its questions begin.
+            own = re.sub(r'\s+', ' ', re.split(r'^ +\?\?\?', step, flags=re.M)[0])
+            bold = re.findall(r'\*\*(.+?)\*\*', own)
+            steps.append((bold, re.findall(r'(?<!\*)\*([^*]+)\*(?!\*)|`([^`]+)`', re.sub(r'\*\*.+?\*\*', '', own))))
+        yield tab, [(bold, {part for pair in rest for part in pair if part}) for bold, rest in steps]
+
+
+def step_errors(tab, entries, bold, rest, language):
+    """What keeps one step from showing every control it names."""
+    shown_here, excused = set(), set()
+    for entry in entries:
+        if entry.startswith('-'):
+            word = entry[1:].split(' / ')[LANGUAGES.index(language)]
+            excused.add(word)
+            if word not in bold:
+                yield f'«{word}» is said to need no picture, and the text does not name it'
+        elif entry != '@film':
+            device, name, named = control(entry, tab)
+            told = KNOWN.get(device, {}).get(name)
+            if not told:
+                yield f'{device}/{name} is not drawn, run draw_elements.py'
+            elif named:
+                shown_here.add(told[language]['word'])
+                if told[language]['word'] not in rest.union(bold):
+                    yield f'«{told[language]["word"]}» of {device}/{name} is not in the text'
+    for word in dict.fromkeys(bold):
+        if word in shown_here | excused or word in OTHERS[language] and '@film' in entries:
+            continue
+        yield (f'«{word}» is on a screen of the system\'s, and the step has no @film' if word in OTHERS[language] else
+               f'«{word}» has no picture, and steps.json does not say that it needs none')
+
+
+def element_errors():
+    """Holds steps.json and the pictures of the app's controls against the guides' words and the app's labels."""
+    found = set()
+    for page in sorted(GUIDES.glob('*.md')):
+        language = 'ru' if page.name.endswith('.ru.md') else 'en'
+        for tab, steps in told_steps(page):
+            if tab not in STEPS:
+                continue
+            found.add(tab)
+            if len(steps) != len(STEPS[tab]):
+                yield f'{page.name}: {tab} has {len(steps)} steps, steps.json has {len(STEPS[tab])}'
+                continue
+            for number, (entries, (bold, rest)) in enumerate(zip(STEPS[tab], steps), 1):
+                for error in step_errors(tab, entries, bold, rest, language):
+                    yield f'{page.name}: {tab}, step {number}: {error}'
+    for tab in sorted(STEPS.keys() - found):
+        yield f'steps.json: no guide has a tab {tab}'
+    used = {control(entry, tab)[:2] for tab, steps in STEPS.items() for step in steps for entry in step if entry[0] not in '-@'}
+    labels = {language: {text.rstrip('.') for text in shown(translations(language))} for language in LANGUAGES}
+    for device, name in sorted((device, name) for device in DEVICES for name in KNOWN.get(device, {})):
+        if (device, name) not in used:
+            yield f'{device}/{name} is drawn and no step shows it, run draw_elements.py'
+        for language in LANGUAGES:
+            word = KNOWN[device][name][language]['word']
+            if word not in labels[language] and not SAMPLES.search(word):
+                yield f'{device}/{name}: the app no longer says «{word}», run draw_elements.py'
+            for scheme in SCHEMES:
+                picture = GUIDES / 'media/elements' / f'{device}-{name.replace(".", "-")}-{scheme}.{language}.webp'
+                if not picture.is_file():
+                    yield f'no {picture.name}'
+
+
 def main():
-    missing = []
+    if '--elements' in sys.argv:
+        lost = list(element_errors())
+        print('\n'.join(lost) or f'Every control named in {len(STEPS)} tabs has its picture')
+        sys.exit(bool(lost))
+    missing = list(element_errors())
     entries = WAITING.read_text('utf8').split()
     written = {entry[5:] for entry in entries if entry.startswith('text:')}
     waiting = {entry for entry in entries if not entry.startswith('text:')}
