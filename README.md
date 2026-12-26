@@ -49,8 +49,10 @@ Finish with a visible result. Match each recorded label in the instruction, in o
 emphasis for examples and inline code for typed values. For an icon use its name as a title, such as
 `**+**{ title="Add configuration" }`. The same text serves the player, text view and browsers without JavaScript.
 
-For a film awaiting capture, put `pending` after the numbers in the opening marker. The page shows the steps until
-the take is imported. Remove `pending` once both languages are in. For an optional Windows picture use a line like
+For a film awaiting capture, put `pending` after the numbers in the opening marker and name both takes in
+`tools/guides/waiting.txt`, with `retake:` before a take that replaces one. The page shows the steps until the take is
+imported. The import takes each language off the list, and `pending` off both pages with the last of them. For an optional
+Windows picture use a line like
 `<!-- picture tv.windows TV address and code -->` with translated alt text. Supply `tv.windows.en.webp` and
 `tv.windows.ru.webp` in `docs/guides/media/`. The build drops the line if the file is absent.
 

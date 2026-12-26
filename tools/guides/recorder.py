@@ -23,6 +23,8 @@ class Recorder:
         self.pace = 1
         # When the first and the last arrow of the remote on the way to the next press were pressed.
         self.travel = None
+        # Since when and until when nothing moved before the last words.
+        self.still = None
         folder.mkdir(parents=True, exist_ok=True)
 
     def say(self, words, name=''):
@@ -57,6 +59,7 @@ class Recorder:
     # The recorded steps
 
     def begin(self):
+        self.device.said = {}
         self.device.start_recording()
         self.go_at(SLOWED)
 
@@ -104,6 +107,20 @@ class Recorder:
         if stands:
             self.marks[-1]['stands'] = stands
         time.sleep(after * SLOWED)
+
+    def watch(self, seconds):
+        """A wait for what the page does not show, which the film leaves out. The page is read meanwhile, so a notice that
+        comes and goes is among the texts kept."""
+        began, until = self.device.time(), time.time() + seconds
+        while time.time() < until:
+            self.device.elements()
+            time.sleep(0.5)
+        self.still = began - self.ahead, self.device.time() - self.ahead
+
+    def still_connected(self):
+        """After the film: the session came through what was changed."""
+        self.press('navigation.home')
+        self.find('connect.disconnect')
 
     def scroll_to(self, key):
         name = self.name(key)
@@ -213,17 +230,21 @@ class Recorder:
         x, y = self.find(at) if at else (None, None)
         self.mark('end', self.say(words), self.device.time(), x, y, left=left, since=since, pace=led,
                   side=side, clear=clear)
+        if self.still:
+            self.marks[-1]['still'] = self.still
         self.keep_film()
         (self.folder / 'marks.json').write_text(json.dumps(self.marks, ensure_ascii=False, indent=1), 'utf8')
 
     def keep_film(self):
-        """The recording, and beside it what kind of screen it is of."""
+        """The recording, and beside it what kind of screen it is of and what the app said on it."""
         film, began = self.device.stop_recording(self.folder, self.screen or 'screen')
         file = self.folder / 'screens.json'
         screens = json.loads(file.read_text('utf8')) if file.exists() else {}
         screens[self.screen] = dict(
             film=film, began=began - self.ahead, kind=self.device.kind, corner=self.device.corner)
         file.write_text(json.dumps(screens), 'utf8')
+        said = '.'.join(part for part in ('said', self.screen, 'json') if part)
+        (self.folder / said).write_text(json.dumps(list(self.device.said), ensure_ascii=False, indent=1), 'utf8')
 
     def stop(self):
         self.device.stop_recording()
@@ -249,7 +270,7 @@ class Rehearsal(Recorder):
     def rest(self, seconds):
         pass
 
-    press = swipe_up = begin = shot = stop = scroll = scroll_to = keep_film = go_at = go = fill = enter = climb = lambda self, *_, **__: None
+    press = swipe_up = still_connected = watch = begin = shot = stop = scroll = scroll_to = keep_film = go_at = go = fill = enter = climb = lambda self, *_, **__: None
 
     def tap(self, key, words, side=None, clear=None, place=None, **_):
         self.add(words, '' if place else key, side, clear=clear)

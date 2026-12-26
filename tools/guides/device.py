@@ -44,6 +44,8 @@ class Device:
         self.service = None
         self.film = None
         self.asked = 0
+        # Every text the app had on the screen while it was filmed, in the order they came.
+        self.said = {}
 
     # The system
 
@@ -211,7 +213,10 @@ class Device:
         return self.request(method, isolateId=self.isolate, **parameters)
 
     def elements(self):
-        return self.ask('ext.flutter.marionette.interactiveElements').get('result', {}).get('elements', [])
+        found = self.ask('ext.flutter.marionette.interactiveElements').get('result', {}).get('elements', [])
+        if self.film:
+            self.said |= dict.fromkeys(element['text'] for element in found if element.get('text'))
+        return found
 
     def place_in_app(self, text, beside=None, which=-1):
         """The centre, in pixels, of what says exactly [text]; with [beside], of the one on that text's line."""

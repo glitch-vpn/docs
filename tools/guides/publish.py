@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 GUIDES = ROOT / 'docs/guides'
 MEDIA = GUIDES / 'media'
 CUES = ROOT / 'hooks/films'
+WAITING = Path(__file__).with_name('waiting.txt')
+LANGUAGES = ('en', 'ru')
 
 
 def ffmpeg(*args):
@@ -24,6 +26,15 @@ def encode(source, name, language, take, dest):
     args = ['-i', source / filename, '-vf', f'scale={size}:-2:flags=lanczos']
     ffmpeg(*args, '-an', '-c:v', 'libx264', '-threads', '4', '-preset', 'veryfast',
            '-crf', '23', '-pix_fmt', 'yuv420p', '-g', str(take['rate']), '-movflags', '+faststart', dest)
+
+
+def page_of(name, language):
+    page = name.removesuffix('-windows').removesuffix('-tv')
+    return GUIDES / (page + ('.ru' if language == 'ru' else '') + '.md')
+
+
+def marker(name):
+    return rf'<!-- film {re.escape(name)} ([0-9 ]+?)(?: pending)? -->'
 
 
 def publish(source, name, language, cached=False, demo=False):
@@ -42,9 +53,7 @@ def publish(source, name, language, cached=False, demo=False):
         take = json.loads(raw.read_text('utf8'))
         if not cached or not movie.exists():
             encode(source, name, language, take, movie)
-    page = name.removesuffix('-windows').removesuffix('-tv')
-    markdown = (GUIDES / (page + ('.ru' if language == 'ru' else '') + '.md')).read_text('utf8')
-    match = re.search(rf'<!-- film {re.escape(name)} ([0-9 ]+) -->', markdown)
+    match = re.search(marker(name), page_of(name, language).read_text('utf8'))
     if not match:
         raise ValueError(f'No chapter markers for {name} in {language}')
     starts = list(map(int, match[1].split()))
@@ -83,6 +92,29 @@ def publish(source, name, language, cached=False, demo=False):
         data['pair'] = True
         data['preview'] = demo
     (CUES / raw.name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n','utf8')
+    # A take with fewer chapters than the one before leaves that one's last pictures behind.
+    for old in MEDIA.glob(f'{name}-*.{language}.webp'):
+        number = old.name.removeprefix(f'{name}-').split('.')[0]
+        if number.isdigit() and int(number) >= len(starts):
+            old.unlink()
+    if not demo:
+        no_longer_awaited(name, language)
+
+
+def no_longer_awaited(name, language):
+    """Takes the film off the list, and `pending` off its pages once no language of it is awaited."""
+    entries = WAITING.read_text('utf8').splitlines()
+    left = [entry for entry in entries if entry.removeprefix('retake:') != f'{name}.{language}']
+    if left != entries:
+        WAITING.write_text('\n'.join(left) + '\n', 'utf8')
+    if any(entry.removeprefix('retake:') == f'{name}.{other}' for entry in left for other in LANGUAGES):
+        return
+    for other in LANGUAGES:
+        page = page_of(name, other)
+        text = page.read_text('utf8')
+        shown = re.sub(marker(name), rf'<!-- film {name} \1 -->', text)
+        if shown != text:
+            page.write_text(shown, 'utf8')
 
 
 if __name__ == '__main__':

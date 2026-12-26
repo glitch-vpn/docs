@@ -17,7 +17,7 @@ import time
 from compose import take
 from device import end
 from recorder import Recorder, with_words_of
-from scenes import GEO, GERMANY, LINK, PROVIDER
+from scenes import GERMANY, LINK, PROVIDER, TAKES_UP
 from tv import Television, move_in
 from words import LANGUAGES
 
@@ -82,9 +82,7 @@ def block_ads(r):
     open_section(r, 'settings.routing.title', 2)
     r.go('RIGHT', 'DOWN')
     r.ok('settings.routing.adsPreset')
-    r.rest(GEO)
-    r.ok('settings.routing.reconnect')
-    r.rest(5)
+    r.watch(TAKES_UP)
     r.end(DONE, shot=None)
 
 

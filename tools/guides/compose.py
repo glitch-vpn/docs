@@ -105,6 +105,10 @@ def plan(marks, screens):
         at, pace, reading = mark['at'], mark['pace'], mark.get('stands') or STANDS
         if mark['kind'] == 'end':
             shown_from = min(mark['since'] + 0.3, at - reading)
+            if mark.get('still'):
+                first, last = mark['still']
+                add(began, first + 0.5 * pace, number, pace)
+                began = last - 0.1 * pace
             add(began, mark['since'], number, pace)
             add(mark['since'], at, number, 1, shown_from)
             break

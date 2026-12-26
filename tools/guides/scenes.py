@@ -75,9 +75,15 @@ def open_routing(r):
     r.tap('settings.routing.title', TAP)
 
 
-def reconnect(r, words, shot='end'):
-    r.tap('settings.routing.reconnect', TAP, rest=0.5, shot='reconnect')
-    r.end(words, shot=shot)
+# The client takes a change up by itself: two seconds after the last one it reconnects, and says nothing.
+TAKES_UP = 8
+
+
+def settled(r, words):
+    """What is on the page once the client has reconnected with the change, and that the VPN is still there after it."""
+    r.watch(TAKES_UP)
+    r.end(words)
+    r.still_connected()
 
 
 @guide('connect', state=None)
@@ -174,7 +180,7 @@ def bypass(r):
     r.tap('settings.routing.entryKind.site', TAP, shot='kind', side='above')
     r.type('bank.example.com', SITE_ADDRESS)
     r.tap('common.add', TAP, shot='site', closes_keyboard=True)
-    reconnect(r, dict(en='The site now opens without the VPN', ru='Сайт теперь открывается без VPN'))
+    settled(r, dict(en='The site now opens without the VPN', ru='Сайт теперь открывается без VPN'))
 
 
 @guide('only-selected')
@@ -187,7 +193,7 @@ def only_selected(r):
     r.tap('settings.routing.entryKind.app', TAP)
     r.tap('Chrome', dict(en='Tick the app', ru='Отметьте приложение'), rest=2, shot='apps', side='above')
     r.tap(dict(en='Add 1', ru='Добавить 1'), TAP)
-    reconnect(r, dict(en='Only Chrome uses the VPN', ru='VPN работает только в Chrome'))
+    settled(r, dict(en='Only Chrome uses the VPN', ru='VPN работает только в Chrome'))
 
 
 @guide('kill-switch')
@@ -228,7 +234,7 @@ def dns(r):
     r.begin()
     open_routing(r)
     r.tap('AdGuard', dict(en='Pick a DNS server', ru='Выберите DNS-сервер'), rest=1.5)
-    reconnect(r, dict(en='This server now looks up site names', ru='Адреса сайтов теперь ищет этот сервер'))
+    settled(r, dict(en='This server now looks up site names', ru='Адреса сайтов теперь ищет этот сервер'))
 
 
 def add_advanced_rule(r):
@@ -244,11 +250,11 @@ def rules(r):
     r.begin()
     add_advanced_rule(r)
     r.tap('settings.routing.ruleKind.keyword', dict(en='Pick the type', ru='Выберите тип'))
-    r.type('ads', dict(en='Type the value', ru='Введите значение'), field='settings.routing.entityHint')
+    r.type('playtest', dict(en='Type the value', ru='Введите значение'), field='settings.routing.entityHint')
     r.tap('settings.routing.outcome.block', dict(en='Pick the action', ru='Выберите действие'), shot='rule',
           closes_keyboard=True)
     r.tap('common.add', TAP)
-    reconnect(r, dict(en='Addresses with «ads» in them are blocked', ru='Адреса, где есть «ads», заблокированы'))
+    see_rule(r, dict(en='Names with «playtest» in them are blocked', ru='Имена, где есть «playtest», заблокированы'))
 
 
 @guide('route-to-server')
@@ -262,7 +268,7 @@ def route_to_server(r):
     r.tap(PROVIDER, TO_PROVIDER, rest=1.5, shot='route')
     r.tap(NETHERLANDS, TO_SERVER, rest=1.5)
     r.tap('common.add', TAP, shot='rule')
-    reconnect(r, dict(en='This site goes through that server', ru='Этот сайт идёт через выбранный сервер'))
+    see_rule(r, dict(en='This site goes through that server', ru='Этот сайт идёт через выбранный сервер'))
 
 
 @guide('layouts')
@@ -305,18 +311,15 @@ def open_home_style(r):
 # The routing guides. Each starts connected; those of the advanced settings, with these already on.
 
 VALUE = dict(en='Type the value', ru='Введите значение')
-# While a geo database comes down: a reconnect before it is there is refused.
-GEO = 6
 RUSSIA = dict(en='Russia', ru='Россия')
 SAVED = dict(en='The rule is on', ru='Правило работает')
 
 
-def reconnect_to_see(r):
+def see_rule(r, words=SAVED):
     """The saved rule stands behind the bottom bar until the page is moved."""
-    r.tap('settings.routing.reconnect', TAP, rest=0.5)
-    r.rest(3)
+    r.rest(2)
     r.swipe_up()
-    r.end(SAVED)
+    settled(r, words)
 
 
 def standard_rule(r, kind):
@@ -336,7 +339,7 @@ def bypass_app(r):
     open_routing(r)
     standard_rule(r, 'app')
     pick_chrome(r)
-    reconnect(r, SAVED)
+    settled(r, SAVED)
 
 
 @guide('route-address')
@@ -347,7 +350,7 @@ def route_address(r):
     standard_rule(r, 'ip')
     r.type('192.0.2.20', VALUE)
     r.tap('common.add', TAP, closes_keyboard=True)
-    reconnect(r, SAVED)
+    settled(r, SAVED)
 
 
 @guide('block-site')
@@ -359,7 +362,7 @@ def block_site(r):
     r.type('games.example.com', VALUE)
     r.tap('settings.routing.list.block', TAP)
     r.tap('common.add', TAP, closes_keyboard=True)
-    reconnect(r, SAVED)
+    settled(r, SAVED)
 
 
 @guide('route-country')
@@ -370,8 +373,7 @@ def route_country(r):
     standard_rule(r, 'country')
     r.tap(RUSSIA, TAP, rest=1.5)
     r.tap('common.add', TAP)
-    r.rest(GEO)
-    reconnect(r, SAVED)
+    settled(r, SAVED)
 
 
 @guide('block-ads')
@@ -380,8 +382,7 @@ def block_ads(r):
     r.begin()
     open_routing(r)
     r.tap('settings.routing.adsPreset', TURN_ON)
-    r.rest(GEO)
-    reconnect(r, SAVED)
+    settled(r, SAVED)
 
 
 @guide('only-site')
@@ -393,7 +394,7 @@ def only_site(r):
     standard_rule(r, 'site')
     r.type('work.example.com', VALUE)
     r.tap('common.add', TAP, closes_keyboard=True)
-    reconnect(r, SAVED)
+    settled(r, SAVED)
 
 
 def with_advanced_settings(r):
@@ -404,7 +405,7 @@ def with_advanced_settings(r):
 
 
 def advanced_rule(r, kind, value=None, action=None):
-    """A rule from Add to Reconnect: domain and Proxy are chosen in a new one already."""
+    """A rule from Add rule to the list it stands in: domain and Proxy are chosen in a new one already."""
     r.tap('settings.routing.addRule', SCROLL, scroll=True)
     if kind != 'domain':
         r.tap(f'settings.routing.ruleKind.{kind}', TAP)
@@ -413,9 +414,7 @@ def advanced_rule(r, kind, value=None, action=None):
     if action:
         r.tap(f'settings.routing.outcome.{action}', TAP, closes_keyboard=True)
     r.tap('common.add', TAP, closes_keyboard=not action)
-    if kind.startswith('geo'):
-        r.rest(GEO)
-    reconnect_to_see(r)
+    see_rule(r)
 
 
 def advanced_guide(name, kind, value, action=None):
@@ -443,8 +442,7 @@ def rule_full(r):
     r.press('settings.routing.addRule', rest=1.5)
     r.fill('library.example.org', 'settings.routing.entityHint')
     r.press('settings.routing.outcome.direct', rest=1.5)
-    r.press('common.add', rest=2)
-    r.press('settings.routing.reconnect', rest=5)
+    r.press('common.add', rest=TAKES_UP)
     r.device.press_back()
     r.rest(1)
     r.press('navigation.home', rest=2)
@@ -464,7 +462,7 @@ def rule_app(r):
     r.tap('Chrome', TAP, rest=2, closes_keyboard=True)
     r.tap('settings.routing.outcome.direct', TAP)
     r.tap('common.add', TAP)
-    reconnect_to_see(r)
+    see_rule(r)
 
 
 @guide('route-chain')
@@ -483,7 +481,7 @@ def route_chain(r):
         r.tap(server, TO_SERVER, rest=1.5)
     r.tap('common.done', TAP)
     r.tap('common.add', TAP)
-    reconnect_to_see(r)
+    see_rule(r)
 
 
 @guide('rule-ip')

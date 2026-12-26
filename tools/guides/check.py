@@ -49,7 +49,7 @@ def blocks(text, written):
                 raise ValueError(f'{header[2]} needs written steps')
             yield header[2], None
             continue
-        own = list(re.finditer(r'^' + ' '*(level+4) + r'<!-- film ([-a-z0-9]+) ([0-9 ]+) -->\n'
+        own = list(re.finditer(r'^' + ' '*(level+4) + r'<!-- film ([-a-z0-9]+) ([0-9 ]+?)( pending)? -->\n'
                                r'(.*?)^' + ' '*(level+4) + r'<!-- /film -->', body, re.M | re.S))
         if len(own) != 1:
             raise ValueError(f'{header[2]} needs its own film and written steps')
@@ -69,7 +69,7 @@ def media_errors(page, text, language, waiting, used, written):
     for tab, film in groups:
         if film is None:
             continue
-        name, numbers, body = film
+        name, numbers, pending, body = film
         expected = {'Android': slug, 'Windows': slug+'-windows',
                     'Android TV': ('bypass' if slug == 'bypass-app' else slug)+'-tv',
                     'From a phone': 'tv', 'С телефона': 'tv',
@@ -92,6 +92,14 @@ def media_errors(page, text, language, waiting, used, written):
         if stem in waiting and not cues.exists() and not movie.exists():
             used.add(stem)
             continue
+        if pending:
+            # The page shows the steps alone, whatever the film there is does.
+            if 'retake:' + stem in waiting:
+                used.add('retake:' + stem)
+                continue
+            if not any(entry in waiting for other in LANGUAGES
+                       for entry in (f'{name}.{other}', f'retake:{name}.{other}')):
+                yield f'{name}: pending, and no take of it is awaited'
         if not movie.is_file() or not movie.stat().st_size:
             yield f'no {movie.name}'
         if not cues.is_file():

@@ -16,7 +16,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
 from compose import take
 from machine import PowerShell, WindowsMachine
 from recorder import Recorder, with_words_of
-from scenes import GERMANY, NORTH, OFFICE, OWN, SOUTH, NETHERLANDS, PROVIDER, RUSSIA, SECOND_LINK, SITE_ADDRESS, SOUGHT
+from scenes import GERMANY, NORTH, OFFICE, OWN, SOUTH, NETHERLANDS, PROVIDER, RUSSIA, SECOND_LINK, SITE_ADDRESS, SOUGHT, TAKES_UP
 from words import LANGUAGES
 
 CLICK = dict(en='Click {}', ru='Нажмите {}')
@@ -25,8 +25,6 @@ DONE = dict(en='Done', ru='Готово')
 CONNECTED, DISCONNECTED = dict(en='Connected', ru='Подключено'), dict(en='Not connected', ru='Не подключено')
 ADDED = dict(en='What came of each link', ru='Что вышло с каждой ссылкой')
 NEW_NAME = dict(en='Type the name', ru='Введите название')
-# While a geo database comes down: a reconnect before it is there is refused.
-GEO = 12
 EDGE, PROGRAM = 'Microsoft Edge', 'GameLauncher.exe'
 # How wide the window of Home's table is.
 TABLE = 1180
@@ -74,9 +72,9 @@ def open_tab(r, name):
     r.tap('settings.routing.title' if name == 'routing' else f'settings.tab.{name}', CLICK)
 
 
-def reconnect(r):
-    r.tap('settings.routing.reconnect', CLICK)
-    r.rest(4)
+def settled(r):
+    """What is on the page once the client has reconnected with the change by itself."""
+    r.watch(TAKES_UP)
     r.end(DONE, shot=None)
 
 
@@ -136,7 +134,7 @@ def standard_rule(r, kind):
 
 
 def standard_guide(kind, value, action=None, only=False):
-    """A rule of the standard settings, from Home to Reconnect: [value] is typed, or picked when [kind] is a list."""
+    """A rule of the standard settings, from Home to the list it stands in: [value] is typed, or picked when [kind] is a list."""
     def steps(r):
         connected(r)
         r.begin()
@@ -154,9 +152,7 @@ def standard_guide(kind, value, action=None, only=False):
         if action:
             r.tap(f'settings.routing.list.{action}', CLICK)
         r.tap(dict(en='Add 1', ru='Добавить 1') if kind == 'app' else 'common.add', CLICK)
-        if kind == 'country':
-            r.rest(GEO)
-        reconnect(r)
+        settled(r)
     return steps
 
 
@@ -165,8 +161,7 @@ def block_ads(r):
     r.begin()
     open_tab(r, 'routing')
     r.tap('settings.routing.adsPreset', CLICK)
-    r.rest(GEO)
-    reconnect(r)
+    settled(r)
 
 
 def proxy(r):
@@ -184,7 +179,7 @@ def dns(r):
     r.begin()
     open_tab(r, 'routing')
     r.tap('AdGuard', CLICK, rest=1.5)
-    reconnect(r)
+    settled(r)
 
 
 def to_advanced(r):
@@ -209,9 +204,7 @@ def add_rule(r, kind, value, action=None):
     if action:
         r.tap(f'settings.routing.outcome.{action}', CLICK)
     r.tap('common.add', CLICK)
-    if kind.startswith('geo'):
-        r.rest(GEO)
-    reconnect(r)
+    settled(r)
 
 
 def advanced_guide(kind, value, action=None):
@@ -227,7 +220,7 @@ def rules(r):
     connected(r)
     r.begin()
     to_advanced(r)
-    add_rule(r, 'keyword', 'ads', 'block')
+    add_rule(r, 'keyword', 'playtest', 'block')
 
 
 def route_to_server(r):
@@ -241,7 +234,7 @@ def route_to_server(r):
     r.tap(PROVIDER, CLICK, rest=1.5)
     r.tap(NETHERLANDS, CLICK, rest=1.5)
     r.tap('common.add', CLICK)
-    reconnect(r)
+    settled(r)
 
 
 def rule_full(r):
@@ -252,8 +245,7 @@ def rule_full(r):
     r.press('settings.routing.addRule', rest=1.5)
     r.fill('library.example.org', 'settings.routing.entityHint')
     r.press('settings.routing.outcome.direct')
-    r.press('common.add', rest=2)
-    r.press('settings.routing.reconnect', rest=5)
+    r.press('common.add', rest=TAKES_UP)
     r.press('settings.tab.general')
     r.press('navigation.home', rest=2)
     r.begin()
@@ -273,7 +265,7 @@ def rule_process(r):
     r.tap(PROGRAM, CLICK, rest=2)
     r.tap('settings.routing.outcome.block', CLICK)
     r.tap('common.add', CLICK)
-    reconnect(r)
+    settled(r)
 
 
 def route_chain(r):
@@ -291,7 +283,7 @@ def route_chain(r):
         r.tap(server, CLICK, rest=1.5)
     r.tap('common.done', CLICK)
     r.tap('common.add', CLICK)
-    reconnect(r)
+    settled(r)
 
 
 def rule_ip(r):
