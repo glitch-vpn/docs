@@ -147,6 +147,12 @@ body[data-md-color-scheme="slate"] {
 .md-search-result__meta { color: var(--md-default-fg-color) }
 .md-typeset details.question > summary::before,
 .md-typeset details.question > summary::after { background-color: var(--md-code-hl-string-color) }
+/* The theme's green glares on black: the questions take the app's muted one (--accent-bg-green). */
+[data-md-color-scheme="slate"] details.question { border-color: #465643 }
+[data-md-color-scheme="slate"] details.question:focus-within { box-shadow: 0 0 0 .2rem #2e352c80 }
+[data-md-color-scheme="slate"] details.question > summary { background-color: #2e352c }
+[data-md-color-scheme="slate"] details.question > summary::before,
+[data-md-color-scheme="slate"] details.question > summary::after { background-color: #a3b89f }
 
 body :focus-visible, .theme:has(select:focus-visible) {
   outline: 2px solid var(--md-default-fg-color--light) !important;
