@@ -10,9 +10,6 @@ Open [Glitch releases](https://github.com/glitch-vpn/glitch/releases). Expand *A
 ??? question "What does Pre-release mean?"
     It’s a test version. Glitch checks for stable updates only. Download test versions from the releases page.
 
-??? question "Already have Glitch 0.4 on Android?"
-    Install Glitch alongside 0.4. Your sign-in doesn’t carry over. [Add a subscription link and connect](connect.md) before removing 0.4.
-
 === "Android"
 
     <!-- film install 0 2 6 10 -->
