@@ -5,27 +5,25 @@
 ```http
 GET /abc123token HTTP/1.1
 Host: sub.example.com
-User-Agent: Glitch/1.0.0-rc.1 (android)
+User-Agent: Glitch/1.0.0 (android)
 Accept: */*
 x-hwid: e76b4f291d803a5c67f2b9190dc43ea8
 ```
 
 Match `Glitch/` followed by the app version and the platform in parentheses, `android` or `windows`.
-The user can turn off [`x-hwid`](devices.md). Serve the subscription over HTTPS.
+The user can change [`x-hwid`](devices.md) or turn off sharing. Serve the subscription over HTTPS.
 Glitch warns about HTTP and addresses on the user’s network.
 
-In standard settings, Glitch retries a failed direct request through up to three of your servers.
-Accept requests for the subscription, routing profile and geo files from those servers’ addresses.
-Do not limit these requests by IP.
+If the connection fails or breaks during a download, Glitch can retry through up to three
+of your saved servers by default. If your site returns an HTTP error, Glitch skips those retries.
+Allow requests for the subscription, routing profile and geo files from your servers’ IP addresses.
 
 With a saved list, Glitch sends `If-None-Match` for a stored `ETag` and `If-Modified-Since` for
 `Last-Modified`. These headers go only to the initial URL, never to redirect targets or the fallback.
 Return `304` only when the subscription, including its metadata, is unchanged.
 
-Glitch stores the validators from whichever address answers, including the [fallback](responses.md#fallback-url),
-and sends them to the main address on the next request. Derive `ETag` from the content in the
-same way on both hosts. If the hosts number versions independently, one can return `304` for
-a list the user does not have.
+Glitch can send the [fallback](responses.md#fallback-url) server’s validators to the main address.
+Derive `ETag` from the content on both hosts so different lists never share a tag.
 
 ## Body formats
 
@@ -37,53 +35,94 @@ a list the user does not have.
 | Xray JSON | One configuration or a list of configurations with `outbounds` |
 | WireGuard or AmneziaWG `.conf` | One configuration with `[Interface]` and at least one `[Peer]` |
 
-The response body limit is **8 MiB**. The limit for a server link or raw configuration is
-**65,536 UTF-16 code units**. Glitch skips unreadable entries when others work.
+The response body limit is 8 MiB. Each server link or raw WireGuard configuration must fit
+in 65,536 UTF-16 code units. Glitch skips unreadable entries when others work.
 See [responses without usable servers](responses.md#serving-no-servers).
 
 YAML, Xray JSON and a `.conf` can also be sent in base64.
-In a list of links, a `.conf` adds one server and ends at the next link. A `.conf` on its own
+In a list of links, a `.conf` adds one server and ends at the next link or configuration. A `.conf` on its own
 counts as one configuration even with several `[Interface]` sections.
 
 For YAML and Xray JSON, put [metadata](#metadata) in the HTTP headers.
-For YAML, the recognized proxy types are `vless`, `trojan`, `vmess`, `tuic`, `anytls`, `ss`,
-`hysteria2`, `hy2`, `wireguard`, `socks5`, `http`, `mieru` and `ssr`. The last two run on mihomo.
-Glitch ignores `rules` and `proxy-groups`.
 
-Glitch imports each server in `outbounds` under the name in the Xray configuration’s `remarks`.
-These servers run only on xray. Glitch ignores `routing`, `dns` and `inbounds`.
-Glitch does not read sing-box JSON.
+In YAML, use `vless`, `trojan`, `vmess`, `tuic`, `anytls`, `ss`, `hysteria2`, `hy2`,
+`wireguard`, `socks5`, `http`, `mieru` or `ssr`. The last two require mihomo, as do some
+entries with `xhttp-opts`. For VLESS and VMess, put the TLS server name in `servername`.
+
+Glitch does not apply YAML `rules` or `proxy-groups`. Set `dialer-proxy` to the name of
+another proxy in the file. The name must be unique across proxies and groups. A group
+cannot be a relay. Keep WireGuard and HTTP proxies out of `dialer-proxy` chains.
+
+In Xray JSON, name the relay in `streamSettings.sockopt.dialerProxy`. Glitch skips outbounds
+with nonempty `proxySettings`. Relays, `freedom`, `blackhole`, `dns` and `loopback` have no
+separate rows. Glitch names servers after `remarks`, appending each outbound’s `tag`
+when a configuration supplies several servers.
+Glitch ignores `routing`, `dns` and `inbounds`. It does not read sing-box JSON.
+
+Xray outbounds require xray, except standalone Hysteria2 outbounds that Glitch can convert
+to links. In YAML and Xray JSON, limit each chain to 16 hops including the server.
+Allow about 48 KiB of JSON per chain, less for long server names.
 
 ## Supported protocols
 
 | Protocol | Server link | Engines |
 |---|---|---|
-| VLESS | `vless://` | xray, mihomo |
+| VLESS | `vless://` with an explicit port | xray, mihomo |
 | Trojan | `trojan://` | xray, mihomo |
 | Shadowsocks | `ss://` | xray, mihomo |
 | VMess | `vmess://` with base64 JSON or a URI | xray, mihomo |
 | Hysteria2 | `hysteria2://`, `hy2://`. The default port is 443 | xray, mihomo. Port ranges and `mport` require mihomo |
 | TUIC | `tuic://` | mihomo |
 | AnyTLS | `anytls://` | mihomo |
+| mieru | `mieru://` or `mierus://` | mihomo |
 | WireGuard | `wireguard://` or `wg://` with address and parameters, or `awg://` followed by a base64-encoded `.conf` | mihomo |
 | AmneziaWG | Same link formats as WireGuard, with [AmneziaWG settings](#wireguard-and-amneziawg) | mihomo |
 | SOCKS5 | `socks://`, `socks5://`, `socks5h://` | xray, mihomo |
 | HTTP proxy | `http://`, `https://` | xray |
 
-`socks4://`, `socks4a://`, `ssr://` and Hysteria 1 (`hysteria://`) are unsupported.
+Trojan, TUIC and AnyTLS also default to port 443. A `mieru://` link adds one row per server
+in the active profile.
+
+Glitch can list Hysteria 1 servers but cannot connect to them. It skips `socks4://`,
+`socks4a://` and `ssr://` links. For ShadowsocksR, send a YAML `ssr` entry.
+
+### Transports and TLS
+
+Use these transport names in the `type` parameter of a server link. In VMess JSON use `net`.
+
+| Protocol | xray | mihomo |
+|---|---|---|
+| VLESS | `tcp`, `ws`, `grpc`, `httpupgrade`, `xhttp`, `kcp` | `tcp`, `ws`, `grpc`, `httpupgrade`, `xhttp`, `http`, `h2` |
+| VMess | `tcp`, `ws`, `grpc`, `httpupgrade`, `xhttp`, `kcp` | `tcp`, `ws`, `grpc`, `httpupgrade`, `h2` |
+| Trojan | `tcp`, `ws`, `grpc`, `httpupgrade`, `xhttp`, `kcp` | `tcp`, `ws`, `grpc`, `httpupgrade` |
+| Shadowsocks | `tcp`, `ws`, `grpc`, `httpupgrade`, `xhttp`, `kcp` | Plain Shadowsocks or a supported plugin |
+
+VLESS to a public server without TLS, REALITY or VLESS encryption requires mihomo.
+
+With REALITY, xray supports only `tcp`, `grpc` and `xhttp`. On mihomo, use `tcp` or `grpc`
+for Trojan and VLESS. VLESS also supports `xhttp`, `http` and `h2` on mihomo.
+VMess with REALITY requires xray.
+
+Shadowsocks plugins require mihomo. Set `plugin` in a SIP002 link to `simple-obfs`,
+`v2ray-plugin` or `shadow-tls`.
+
+Only mihomo can skip TLS verification with `insecure=1`. To use either engine,
+pin the certificate with `pcs` (`pinSHA256` for Hysteria2) and omit `insecure=1`.
+
+For ECH, supply a base64 ECHConfigList in `ech`. A link that asks a specific DNS resolver
+for the key requires xray. In Russia, filters drop ECH traffic to Cloudflare, so servers
+using the 3x-ui `cloudflare-ech.com+…` preset can fail to answer. For users there, offer
+VLESS over TCP with REALITY instead.
 
 ### Mixing protocols
 
-Selecting one server by hand leaves the others out of the pool. **Auto** balances up to 50 servers
-on one engine. For longer lists it takes the 50 with the best recent ping measurements.
+The user can select a server or choose **Auto**, which by default uses the server with
+the lowest ping from a pool of up to 50 servers on one engine.
 
-In automatic engine mode, Glitch chooses the engine that carries the most servers and prefers xray
-when both carry the whole pool. **Auto** leaves out servers the chosen engine cannot carry.
-The user can still select them by hand. Specific transport settings,
-[named routes](routing.md#route-by-server-name) and the user’s engine choice can affect the result.
-
-Keep HTTP proxies separate from protocols that require mihomo. An HTTP proxy and a WireGuard
-server can each work alone but cannot share one engine. Test the exact links you publish.
+When Glitch chooses the engine, it prefers one that supports the whole pool, favouring xray
+if both do. Otherwise it usually picks the engine that supports more of your servers.
+Servers that need the other engine remain available for manual selection.
+For example, an HTTP proxy and a `wg://` link cannot share a pool.
 
 ### WireGuard and AmneziaWG
 
@@ -91,8 +130,13 @@ server can each work alone but cannot share one engine. Test the exact links you
 wg://0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef@wg.example.com:51820?publickey=abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789&address=10.0.0.2%2F32#Amsterdam
 ```
 
-Use an explicit port and 32-byte keys in base64 or hexadecimal. Supply the client address as
-`address` in a link or `Address` in a `.conf`. Without it, Glitch lists the server but cannot connect.
+WireGuard links, YAML entries and `.conf` files run on mihomo. For xray, use a `wireguard`
+outbound with one peer in Xray JSON. Xray does not carry AmneziaWG.
+
+Use an explicit port and 32-byte keys. In `wg://` and `wireguard://` links, use base64 or
+hexadecimal. In a `.conf`, use standard base64 with padding. Supply the client address as
+`address` in a link or `Address` in a `.conf`. Without it, the server can appear in the list
+but cannot connect. For multiple peers, give each a distinct public key and its own `AllowedIPs`.
 
 | Parameter | Accepted alternatives or default |
 |---|---|
@@ -100,16 +144,25 @@ Use an explicit port and 32-byte keys in base64 or hexadecimal. Supply the clien
 | `publickey` | `peerpublickey`, `pub`, `peerpub` |
 | `presharedkey` | `psk` |
 | `address` | `ip`, `localaddress` |
-| `allowedips` | Defaults to `0.0.0.0/0,::/0` |
+| `allowedips` | For one peer, defaults to `0.0.0.0/0,::/0` |
 | `keepalive`, `mtu` | Optional |
 | `dns` | Accepted and ignored. Set resolvers in the [routing profile](routing.md#dns) |
 | `reserved` | Three comma-separated bytes or their base64 encoding |
 
 A nonempty `jc`, `jmin`, `jmax`, `s1`–`s4`, `h1`–`h4` or `i1`–`i5` identifies an AmneziaWG link.
-In a configuration file, Glitch also recognizes `ITime` in `[Interface]`.
+In a `.conf`, put AmneziaWG settings in `[Interface]` or `[Device]`. Values in `[Device]`
+take precedence. With a nonzero `HeaderProtectionKey`, set each of `S1` through `S4` to at least 12.
+
+Glitch cannot connect if you combine `J1`–`J3` or `ITime` from AmneziaWG 1.5 with any
+of the 3.x settings `HeaderProtectionKey`, `ContentPaddingAddition`,
+`RekeyAfterTime`, `RekeyTimeout`, `RejectAfterTime`, `KeepaliveTimeout`, `MaxHandshakeAttempts`,
+`RandomTrailers` or `DisableCookies`.
 
 To send several configurations, encode each UTF-8 `.conf` separately in URL-safe base64 without
 padding, prepend `awg://` and append an optional `#name`. Put each result on its own line.
+Glitch also reads `amneziawg://` with a base64 configuration and `vpn://` exports containing
+WireGuard or AmneziaWG client configurations. Service activation and full-access keys are
+unsupported.
 
 ### SOCKS5 and HTTP proxies
 
@@ -166,7 +219,7 @@ trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfur
 | `support-url` | HTTP or HTTPS URL for **Support** |
 | `profile-web-page-url` | HTTP or HTTPS URL for **Account** and the first choice for **Renew** |
 | `announce` | [Announcement](#announcements) in plain text or `base64:` form |
-| `routing` | [Routing profile](routing.md), base64 JSON, routing link or `off` |
+| `routing` | [Routing profile](routing.md) as JSON, base64 JSON, a routing link or `off` |
 | `routing-enable` | `0`, `false` or `off` withdraws the profile |
 | `per-app-proxy-mode`, `per-app-proxy-list` | [Android app rules](routing.md#apps-in-and-out-of-the-tunnel) |
 | `new-url` | Complete replacement subscription URL. The user confirms the move |
@@ -175,7 +228,8 @@ trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfur
 
 For the name, Glitch tries `profile-title`, then `subscription-name`, then the filename in
 `Content-Disposition` (`filename*` before `filename`). For the account page, `homepage` is an alias.
-Use `base64:RXhhbXBsZSBWUE4=` for a title that decodes to “Example VPN”.
+For titles and announcements, Glitch reads UTF-8 in headers and `#` lines. For example,
+`base64:RXhhbXBsZSBWUE4=` decodes to “Example VPN”.
 
 Repeat the fields you want to keep on each accepted `200`, `204` or `402` response. Missing traffic, dates,
 support and account URLs, update interval and fallback are cleared.
@@ -210,10 +264,10 @@ For both dates, send Unix seconds. Glitch treats values above `32000000000` as m
 discarding fractional seconds. It ignores nonpositive dates and dates after `2100-01-01 00:00:00 UTC`.
 
 `subscription-userinfo: 0` hides usage and expiry. Add can still show `subscription-refill-date`.
-Glitch shows traffic and dates on Home and sends no expiry notifications. Reaching the limit
-or passing the expiry does not cut off access. Set `profile-web-page-url` to a page where the
-user can renew. **Account** opens that page. For an expired subscription [without servers](responses.md#when-add-finds-no-servers),
-**Renew** on Home and in Add opens the same page or uses `support-url` if there is no account link.
+Glitch shows traffic and dates on Home. It sends no expiry notifications and does not cut off
+access. Set `profile-web-page-url` to your renewal page. For an expired subscription
+[without servers](responses.md#when-add-finds-no-servers), **Renew** opens that page
+or falls back to `support-url`.
 
 ## Announcements
 
@@ -225,8 +279,9 @@ Glitch shows up to 300 UTF-16 code units in the notification centre, including m
 Use `**bold**`, `*italic*` and `[label](https://example.com)`. A link opens after a warning
 showing its address. Bare URLs remain text.
 
-Identical text produces no new announcement. Changing the text adds a new message.
-Earlier messages stay in the notification centre. You cannot take back an announcement.
+Repeating the current text produces no new announcement. Changing the text or sending it again
+after omitting it adds a new message. The notification centre keeps up to 20 announcements
+per provider. You cannot take one back.
 
 Users can disable announcements globally or per subscription. While Glitch is open it can show
 the message in the app. In the background Android can display a system notification.

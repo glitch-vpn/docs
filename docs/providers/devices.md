@@ -6,22 +6,26 @@
 x-hwid: e76b4f291d803a5c67f2b9190dc43ea8
 ```
 
-When Glitch first needs an identifier, it generates a random string of 32 lowercase hex digits.
-It stores the value with the app’s data
-and uses it across subscriptions, including redirects and [fallback requests](responses.md#fallback-url).
-Requests for separate routing profiles and geo files omit it.
+Glitch generates a random ID of 32 lowercase hex digits and stores it with the app’s data.
+It uses the same ID for all subscriptions, redirects and [fallback requests](responses.md#fallback-url).
+Requests for separate routing profiles and geo files omit the header.
 
-**Share HWID with providers** is on by default. When the user turns it off, the header is absent.
-Turning it back on reuses the stored value. Glitch ignores `subscription-always-hwid-enable` and
+**Share HWID with providers** is on by default. Turning it off stops Glitch sending the header
+but keeps the ID. Glitch ignores `subscription-always-hwid-enable` and
 `subscription-alternative-hwid-enabled`.
+
+On a phone or computer, the user can turn on **Advanced settings** in **Settings**, then open
+**Connection** to copy the ID or select **Change HWID** and confirm with **Change**. On Android TV,
+**Settings** › **Connection** shows the ID and lets the user change it. The change applies to
+all subscriptions.
 
 The [User-Agent](subscription.md#the-request-the-client-makes) gives the app version and platform.
 Glitch sends no hardware identifier, device model, OS version or locale.
 
 ## Device limits
 
-To tell a user who is adding a subscription that all slots are taken, return no servers and set
-`x-hwid-max-devices-reached: true`. Include a link where they can free a slot.
+When all slots are taken, return no servers. Send the device-limit header and a link
+where the user can free a slot.
 
 ```http
 HTTP/1.1 403 Forbidden
@@ -30,12 +34,13 @@ profile-web-page-url: https://example.com/devices
 support-url: https://example.com/support
 Content-Type: text/plain; charset=utf-8
 
-Remove a device from your account and try again.
+Remove an old device from your account to free a slot.
 ```
 
-On a phone or computer, Add and Home show **Device limit reached** when there are no servers.
-They offer **Account** or, if there is no account link, **Support**. A `403` keeps any saved servers. To [clear the list](responses.md#serving-no-servers),
-send `204` with `profile-title` as well as the device-limit header.
+On a phone or computer, **Add configuration** and Home show **Device limit reached** when there
+are no servers. They offer **Account** or, if there is no account link, **Support**. A `403` keeps
+any saved servers. To [clear the list](responses.md#serving-no-servers), send `204` with
+`profile-title` as well as the device-limit header.
 
 | Response headers | Device limit detected |
 |---|---|
@@ -50,6 +55,7 @@ See [how Glitch chooses the message](responses.md#when-add-finds-no-servers).
 
 ## Counting devices
 
-Count the identifier within each subscription. Clearing app data or reinstalling with fresh data
-creates a new identifier. Let users release old slots. Decide how to handle requests without
-`x-hwid` separately. If you need a limit on simultaneous connections, enforce it on your servers.
+Count distinct values within each subscription. One device can use several slots if the user
+changes the HWID, clears app data or reinstalls with fresh data. The request gives you no way to
+pair a new value with the old one. Handle requests without `x-hwid` separately.
+Enforce any limit on simultaneous connections on your servers.

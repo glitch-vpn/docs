@@ -39,16 +39,30 @@ Use a path for the subscription. An HTTP or HTTPS address with a login or name t
 glitch://import/trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfurt
 ```
 
-The user can also paste or scan a bare subscription URL or server link. When pasting a message,
-keep one subscription URL per message. With several different subscription URLs, Add shows
-**Only one link is allowed**. Use `glitch://` to
-launch the installed app from a page. Encrypted import links are refused.
-The scheme has no `connect`, `disconnect` or `toggle` command.
+The user can also paste or scan a bare subscription URL or server link. Send one subscription
+URL per message. With several different subscription URLs, **Add configuration** shows
+**Only one link is allowed**.
+
+Use `glitch://` to launch the installed app from a page. The scheme has no `connect`,
+`disconnect` or `toggle` command. Glitch also reads `happ://` and `incy://` imports pasted
+into the app. Encrypted import links are refused.
+
+### A bot button that opens a web page
+
+Put the complete, percent-encoded deep link in one query parameter. When the user pastes
+this HTTPS address into Glitch and selects **Add**, Glitch fetches the subscription
+at `sub.example.com` without opening the web page.
+
+```text
+https://example.com/open?link=glitch%3A%2F%2Fimport%2Fhttps%3A%2F%2Fsub.example.com%2Fabc123token
+```
+
+For users who open the page in a browser, include an [Open in Glitch button](your-users.md#website).
 
 ## The confirmation
 
-The user confirms the import. A parameter cannot skip this step. Finish one import before opening
-another. Glitch can ignore an incoming link while the user is confirming or adding a configuration.
+When a link opens Glitch or the user scans a QR code, Glitch asks for confirmation.
+No link parameter can skip this step. Glitch can ignore a second link until the import finishes.
 
 | Input | What the user can check |
 |---|---|

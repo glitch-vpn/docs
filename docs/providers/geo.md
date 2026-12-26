@@ -23,18 +23,20 @@ Glitch chooses the source separately for `geoip` and `geosite`.
 | URL omitted or [refused](routing.md#addresses-you-name) | The corresponding URL from the user’s enabled default group, if set |
 | Neither supplies a URL | The v2fly files included with Glitch |
 
-**A missing file or tag does not prevent a connection.** Glitch skips the affected rules.
-Traffic follows the remaining rules and then **Catch All**. If you supply a valid URL and the download
-fails, Glitch waits for your file. It never substitutes a different database for it.
+If a file or tag is missing, Glitch connects and skips the affected rules. Traffic follows
+the remaining rules and then **Catch All**. If your download fails, Glitch never substitutes
+another database.
 
-Glitch reconnects automatically when all the files the session is waiting for arrive.
+Glitch can retry a missing file at app startup, on a subscription update or after connecting.
+It applies the rules automatically when the files arrive, reconnecting if needed.
 
 ## Publishing the files
 
-Use a separate URL for each file. Tag names and contents vary between builds. Check each tag against
-the exact file you serve. Use up to 93 ASCII letters, digits, underscores or hyphens for a tag.
+Use a separate URL for each file. Check each tag against the file you serve.
+Use up to 93 ASCII letters, digits, underscores or hyphens for a tag.
 A `geosite` tag can also contain `!` after the first character. In a rule, `@` selects an attribute
-and a leading `!` inverts a `geoip` match. See [rule entries](routing.md#rule-entries).
+and a leading `!` inverts a `geoip` match. Glitch skips unreadable lists and lists that match
+every site or address. See [rule entries](routing.md#rule-entries).
 
 | Limit | Per file |
 |---|---|
@@ -43,23 +45,21 @@ and a leading `!` inverts a `geoip` match. See [rule entries](routing.md#rule-en
 | Waiting for data | 15 seconds |
 | Body download | 30 minutes |
 
-Glitch checks `Content-Length` and also counts the bytes received. For a file over the limit,
-the user can see **The geo database is too large to download**.
-
 Glitch downloads the whole file and keeps the lists needed by enabled rules. A new rule that needs
 a list missing from the saved copy can trigger another full download. To reduce mobile data use,
 publish just the lists your profile needs.
 
 ## Updates and cache validators
 
-Glitch checks your files when an enabled group needs them. While the app is running, it also
-checks them on subscription refreshes, including `304` responses. Android background refreshes
-update servers and rules but skip geo files. A disabled group alone triggers no geo downloads.
-Network settings and recent failed attempts can delay a check.
+Glitch checks files needed by enabled groups on subscription updates, including `304` responses.
+Android background updates skip geo files. After a failed download, including an HTTP error
+such as `404`, Glitch can pause background checks of that URL for an hour.
+An unreadable file can delay checks for 12 hours.
 
-When rules use the included files, Glitch checks for updates about every 30 days for `geoip`
-and every 7 days for `geosite`. After a failed background update of an included file, Glitch
-waits at least a day before another automatic attempt.
+When enabled rules use the included files, Glitch checks for updates about every 30 days for
+`geoip` and every 7 days for `geosite`. It rejects an update that would remove a category
+an enabled rule uses. After a failed background download, Glitch waits at least a day
+before another automatic attempt.
 
 Give each file an `ETag` or `Last-Modified` and return `304 Not Modified` when it is unchanged.
 
