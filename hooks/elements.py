@@ -4,7 +4,7 @@ steps.json says by hand which controls stand at which step, one list for both la
 of its film, or by the name its film would have: connect, connect-windows, connect-tv. elements.json, written by
 tools/guides/draw_elements.py, says what each control is called and how large it is.
 
-A step's list follows the order of its words:
+A step's list follows the order of its words, or of the screen where the two languages name two controls the other way round:
   start.paste            the control whose name the step has in bold, in italics or as code
   phone/send.connect     the same, on another device than the tab's own
   ~add.address           a control the text does not name; it goes with the sentence of the one after it
@@ -98,11 +98,15 @@ def place(text, tab, step, language):
             if not named:
                 continue
             word = re.escape(escape(told['word'], quote=False))
-            match = re.compile(rf'<(strong|em|code)[^>]*>{word}</\1>').search(text, at)
-            if not match:
+            taken = {start for start, *_ in placed}
+            matches = [match for match in re.finditer(rf'<(strong|em|code)[^>]*>{word}</\1>', text)
+                       if match.start() not in taken]
+            if not matches:
                 raise ValueError(f'{tab}.{language}, step {step+1}: «{told["word"]}» of {device}/{name} is not in the text')
+            # A language may name two controls the other way round: the list's order is the screen's then.
+            match = next((match for match in matches if match.start() >= at), matches[0])
             placed += [(match.start(), *one) for one in waiting]
-            waiting, at = [], match.end()
+            waiting, at = [], max(at, match.end())
     placed += [(at-1 if at else WORDS.search(text).start(1), *one) for one in waiting]
     if system:
         # After the last name that is none of the app's.
