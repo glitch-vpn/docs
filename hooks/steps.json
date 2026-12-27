@@ -129,6 +129,28 @@
   ["dns.adguard"],
   ["~dns.mark"]
  ],
+ "route-address": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.address", "wizard.address", "wizard.bypass", "wizard.add"],
+  ["standard.addressBypass"]
+ ],
+ "route-address-windows": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.address", "wizard.address", "wizard.bypass", "wizard.add"],
+  ["standard.addressBypass"]
+ ],
+ "route-country": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.country", "wizard.country", "wizard.bypass"],
+  ["wizard.add"],
+  ["standard.countryBypass"]
+ ],
+ "route-country-windows": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.country", "wizard.country", "wizard.bypass"],
+  ["wizard.add"],
+  ["standard.countryBypass"]
+ ],
  "route-to-server": [
   ["nav.settings", "settings.advanced", "settings.routing", "routing.myRules"],
   ["routing.addRule", "rule.domain", "rule.value"],

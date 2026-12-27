@@ -220,6 +220,26 @@
     "word": "Подключено"
    }
   },
+  "kind.address": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "IP address"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "IP-адрес"
+   }
+  },
   "kind.app": {
    "en": {
     "shape": "bare",
@@ -236,6 +256,24 @@
      48.0
     ],
     "word": "Приложение"
+   }
+  },
+  "kind.country": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Country"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Страна"
    }
   },
   "kind.site": {
@@ -558,6 +596,24 @@
     "word": "Добавить правило"
    }
   },
+  "standard.addressBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
   "standard.ads": {
    "en": {
     "shape": "own",
@@ -694,6 +750,24 @@
      88.0
     ],
     "word": "Блокировка"
+   }
+  },
+  "standard.countryBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "В обход VPN"
    }
   },
   "standard.gamesBlocked": {
@@ -934,6 +1008,24 @@
     "word": "Добавить 1"
    }
   },
+  "wizard.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "192.0.2.20"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "192.0.2.20"
+   }
+  },
   "wizard.app": {
    "en": {
     "shape": "bare",
@@ -1058,6 +1150,24 @@
      32.0
     ],
     "word": "В обход VPN"
+   }
+  },
+  "wizard.country": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Russia"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Россия"
    }
   },
   "wizard.games": {
@@ -1764,6 +1874,24 @@
     "word": "Включить"
    }
   },
+  "kind.address": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "IP address"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "IP-адрес"
+   }
+  },
   "kind.app": {
    "en": {
     "shape": "bare",
@@ -1780,6 +1908,24 @@
      40.0
     ],
     "word": "Приложение"
+   }
+  },
+  "kind.country": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Country"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Страна"
    }
   },
   "kind.site": {
@@ -2122,6 +2268,24 @@
     "word": "Добавить правило"
    }
   },
+  "standard.addressBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
   "standard.ads": {
    "en": {
     "shape": "own",
@@ -2258,6 +2422,24 @@
      80.0
     ],
     "word": "Блокировка"
+   }
+  },
+  "standard.countryBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "В обход VPN"
    }
   },
   "standard.gamesBlocked": {
@@ -2492,6 +2674,24 @@
     "word": "Добавить 1"
    }
   },
+  "wizard.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "192.0.2.20"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "192.0.2.20"
+   }
+  },
   "wizard.app": {
    "en": {
     "shape": "bare",
@@ -2620,6 +2820,24 @@
      28.0
     ],
     "word": "В обход VPN"
+   }
+  },
+  "wizard.country": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Russia"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Россия"
    }
   },
   "wizard.games": {
