@@ -31,6 +31,60 @@
   ["killSwitch.keep"],
   ["settings.connection"]
  ],
+ "bypass": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.site", "wizard.bank", "wizard.bypass", "wizard.add"],
+  ["standard.bankBypass"]
+ ],
+ "bypass-windows": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.site", "wizard.bank", "wizard.bypass", "wizard.add"],
+  ["standard.bankBypass"]
+ ],
+ "bypass-tv": [
+  ["nav.settings", "settings.routing", "routing.all", "routing.split"],
+  ["split.app", "split.bypass"],
+  ["split.app"]
+ ],
+ "bypass-app": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.app", "wizard.app", "wizard.bypassApp"],
+  ["wizard.addOne"],
+  ["standard.appBypass"]
+ ],
+ "bypass-app-windows": [
+  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["kind.app", "wizard.app", "wizard.bypassApp"],
+  ["wizard.addOne"],
+  ["standard.appBypass"]
+ ],
+ "block-site": [
+  ["nav.settings", "settings.routing", "standard.addRule"],
+  ["kind.site", "wizard.games"],
+  ["wizard.block", "wizard.add"],
+  ["standard.gamesBlocked"]
+ ],
+ "block-site-windows": [
+  ["nav.settings", "settings.routing", "standard.addRule"],
+  ["kind.site", "wizard.games"],
+  ["wizard.block", "wizard.add"],
+  ["standard.gamesBlocked"]
+ ],
+ "block-ads": [
+  ["nav.settings", "settings.routing", "standard.block"],
+  ["standard.ads"],
+  ["~standard.adsOn"]
+ ],
+ "block-ads-windows": [
+  ["nav.settings", "settings.routing", "standard.block"],
+  ["standard.ads"],
+  ["~standard.adsOn"]
+ ],
+ "block-ads-tv": [
+  ["nav.settings", "settings.routing"],
+  ["routing.ads"],
+  ["~routing.adsOn"]
+ ],
  "route-to-server": [
   ["nav.settings", "settings.advanced", "settings.routing", "routing.myRules"],
   ["routing.addRule", "rule.domain", "rule.value"],

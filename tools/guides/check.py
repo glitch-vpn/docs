@@ -129,7 +129,8 @@ def media_errors(page, text, language, waiting, used, written):
 
 
 # Names a picture shows and the app does not translate: made-up ones, the core's own words and a sign.
-SAMPLES = re.compile(r'example\.com|^Example VPN$|^Netherlands$|^Нидерланды$|^domain$|^⋮$')
+SAMPLES = re.compile(r'example\.com|^Example VPN$|^Netherlands$|^Нидерланды$|^domain$|^⋮$'
+                     r'|^192\.0\.2\.|^Russia$|^Россия$|^Chrome$|^Microsoft Edge$|^AdGuard$|^(Add|Добавить) 1$')
 
 
 def told_steps(page):

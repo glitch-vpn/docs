@@ -166,6 +166,42 @@
     "word": "Подключено"
    }
   },
+  "kind.app": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "App"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Приложение"
+   }
+  },
+  "kind.site": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Site"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Сайт"
+   }
+  },
   "nav.settings": {
    "en": {
     "corner": 28.0,
@@ -450,6 +486,162 @@
     "word": "Маршрутизация"
    }
   },
+  "standard.addRule": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add rule"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить правило"
+   }
+  },
+  "standard.ads": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Ads and trackers"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Реклама и трекеры"
+   }
+  },
+  "standard.adsOn": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Ads and trackers"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Реклама и трекеры"
+   }
+  },
+  "standard.all": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "All through VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Всё через VPN"
+   }
+  },
+  "standard.appBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "standard.bankBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "standard.block": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "standard.gamesBlocked": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     136.0
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     136.0
+    ],
+    "word": "Блокировка"
+   }
+  },
   "start.button": {
    "en": {
     "shape": "own",
@@ -581,9 +773,367 @@
     ],
     "word": "Нидерланды"
    }
+  },
+  "wizard.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "wizard.addOne": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add 1"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить 1"
+   }
+  },
+  "wizard.app": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Chrome"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Chrome"
+   }
+  },
+  "wizard.bank": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "bank.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "bank.example.com"
+   }
+  },
+  "wizard.block": {
+   "en": {
+    "part": [
+     164.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     164.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "wizard.bypass": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "wizard.bypassApp": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "wizard.games": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "games.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "games.example.com"
+   }
   }
  },
  "tv": {
+  "nav.settings": {
+   "en": {
+    "corner": 16.0,
+    "end": "head",
+    "part": [
+     109.0,
+     5.0,
+     101.7,
+     30.0
+    ],
+    "shape": "own",
+    "size": [
+     215.7,
+     40.0
+    ],
+    "word": "Settings"
+   },
+   "ru": {
+    "corner": 16.0,
+    "end": "head",
+    "part": [
+     109.0,
+     5.0,
+     118.1,
+     30.0
+    ],
+    "shape": "own",
+    "size": [
+     232.3,
+     40.0
+    ],
+    "word": "Настройки"
+   }
+  },
+  "routing.ads": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "Ads and trackers"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "Реклама и трекеры"
+   }
+  },
+  "routing.adsOn": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "Ads and trackers"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "Реклама и трекеры"
+   }
+  },
+  "routing.all": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "All through VPN"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Всё через VPN"
+   }
+  },
+  "routing.split": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Split tunneling"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Раздельное туннелирование"
+   }
+  },
+  "settings.routing": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     244.0,
+     40.0
+    ],
+    "word": "Routing"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     244.0,
+     40.0
+    ],
+    "word": "Маршрутизация"
+   }
+  },
+  "split.app": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Chrome"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Chrome"
+   }
+  },
+  "split.bypass": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     253.7,
+     49.7
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     253.7,
+     49.7
+    ],
+    "word": "В обход VPN"
+   }
+  },
   "tv.connected": {
    "en": {
     "end": "foot",
@@ -840,6 +1390,42 @@
      38.0
     ],
     "word": "Включить"
+   }
+  },
+  "kind.app": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "App"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Приложение"
+   }
+  },
+  "kind.site": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Site"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Сайт"
    }
   },
   "nav.settings": {
@@ -1146,6 +1732,162 @@
     "word": "Маршрутизация"
    }
   },
+  "standard.addRule": {
+   "en": {
+    "shape": "own",
+    "size": [
+     105.0,
+     32.0
+    ],
+    "word": "Add rule"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     182.0,
+     32.0
+    ],
+    "word": "Добавить правило"
+   }
+  },
+  "standard.ads": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Ads and trackers"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Реклама и трекеры"
+   }
+  },
+  "standard.adsOn": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Ads and trackers"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Реклама и трекеры"
+   }
+  },
+  "standard.all": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     128.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "All through VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     128.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     266.7,
+     32.0
+    ],
+    "word": "Всё через VPN"
+   }
+  },
+  "standard.appBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "standard.bankBypass": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "standard.block": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "standard.gamesBlocked": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     120.0
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     120.0
+    ],
+    "word": "Блокировка"
+   }
+  },
   "start.button": {
    "en": {
     "shape": "own",
@@ -1270,6 +2012,194 @@
      48.0
     ],
     "word": "Нидерланды"
+   }
+  },
+  "wizard.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "wizard.addOne": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Add 1"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Добавить 1"
+   }
+  },
+  "wizard.app": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     48.0
+    ],
+    "word": "Microsoft Edge"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     288.0,
+     48.0
+    ],
+    "word": "Microsoft Edge"
+   }
+  },
+  "wizard.bank": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "bank.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "bank.example.com"
+   }
+  },
+  "wizard.block": {
+   "en": {
+    "end": "foot",
+    "part": [
+     144.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     144.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "wizard.bypass": {
+   "en": {
+    "end": "foot",
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "wizard.bypassApp": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Bypass VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "В обход VPN"
+   }
+  },
+  "wizard.games": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "games.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "games.example.com"
    }
   }
  }
