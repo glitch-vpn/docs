@@ -85,6 +85,50 @@
   ["routing.ads"],
   ["~routing.adsOn"]
  ],
+ "only-selected": [
+  ["nav.settings", "settings.routing", "standard.selected"],
+  ["standard.addRule", "kind.app", "wizard.app", "wizard.throughApp"],
+  ["wizard.addOne"],
+  ["standard.appThrough"]
+ ],
+ "only-selected-windows": [
+  ["nav.settings", "settings.routing", "standard.selected"],
+  ["standard.addRule", "kind.app", "wizard.app", "wizard.throughApp"],
+  ["wizard.addOne"],
+  ["standard.appThrough"]
+ ],
+ "only-selected-tv": [
+  ["nav.settings", "settings.routing", "routing.mode", "mode.selected"],
+  ["routing.split", "split.app", "split.through"],
+  ["split.app"]
+ ],
+ "only-site": [
+  ["nav.settings", "settings.routing", "standard.selected"],
+  ["standard.addRule", "kind.site", "wizard.work"],
+  ["wizard.through", "wizard.add"],
+  ["standard.workThrough"]
+ ],
+ "only-site-windows": [
+  ["nav.settings", "settings.routing", "standard.selected"],
+  ["standard.addRule", "kind.site", "wizard.work"],
+  ["wizard.through", "wizard.add"],
+  ["standard.workThrough"]
+ ],
+ "dns-tv": [
+  ["nav.settings", "settings.routing"],
+  ["routing.dns", "dns.adguard"],
+  ["~routing.dnsChosen"]
+ ],
+ "dns": [
+  ["nav.settings", "settings.routing", "dns.server"],
+  ["dns.adguard"],
+  ["-DNS server / DNS-сервер", "~dns.mark"]
+ ],
+ "dns-windows": [
+  ["nav.settings", "settings.routing", "dns.server"],
+  ["dns.adguard"],
+  ["~dns.mark"]
+ ],
  "route-to-server": [
   ["nav.settings", "settings.advanced", "settings.routing", "routing.myRules"],
   ["routing.addRule", "rule.domain", "rule.value"],

@@ -112,6 +112,60 @@
     "word": "Продолжить"
    }
   },
+  "dns.adguard": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "AdGuard"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "AdGuard"
+   }
+  },
+  "dns.mark": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "AdGuard"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "AdGuard"
+   }
+  },
+  "dns.server": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "DNS server"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "DNS-сервер"
+   }
+  },
   "home.connect": {
    "en": {
     "shape": "own",
@@ -588,6 +642,24 @@
     "word": "В обход VPN"
    }
   },
+  "standard.appThrough": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Через VPN"
+   }
+  },
   "standard.bankBypass": {
    "en": {
     "shape": "row",
@@ -640,6 +712,54 @@
      136.0
     ],
     "word": "Блокировка"
+   }
+  },
+  "standard.selected": {
+   "en": {
+    "part": [
+     164.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Selected only"
+   },
+   "ru": {
+    "part": [
+     164.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Только выбранное"
+   }
+  },
+  "standard.workThrough": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     88.0
+    ],
+    "word": "Через VPN"
    }
   },
   "start.button": {
@@ -957,9 +1077,127 @@
     ],
     "word": "games.example.com"
    }
+  },
+  "wizard.through": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Через VPN"
+   }
+  },
+  "wizard.throughApp": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     164.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Через VPN"
+   }
+  },
+  "wizard.work": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "work.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "work.example.com"
+   }
   }
  },
  "tv": {
+  "dns.adguard": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "AdGuard"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "AdGuard"
+   }
+  },
+  "mode.selected": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "Selected only"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     40.0
+    ],
+    "word": "Только выбранное"
+   }
+  },
   "nav.settings": {
    "en": {
     "corner": 16.0,
@@ -1054,6 +1292,66 @@
     "word": "Всё через VPN"
    }
   },
+  "routing.dns": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "DNS server"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "DNS-сервер"
+   }
+  },
+  "routing.dnsChosen": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "DNS server"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "DNS-сервер"
+   }
+  },
+  "routing.mode": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Routing mode"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Режим маршрутизации"
+   }
+  },
   "routing.split": {
    "en": {
     "end": "head",
@@ -1132,6 +1430,26 @@
      49.7
     ],
     "word": "В обход VPN"
+   }
+  },
+  "split.through": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     253.7,
+     49.7
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     253.7,
+     49.7
+    ],
+    "word": "Через VPN"
    }
   },
   "tv.connected": {
@@ -1318,6 +1636,60 @@
      28.0
     ],
     "word": "VPN"
+   }
+  },
+  "dns.adguard": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "AdGuard"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "AdGuard"
+   }
+  },
+  "dns.mark": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "AdGuard"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "AdGuard"
+   }
+  },
+  "dns.server": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "DNS server"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "DNS-сервер"
    }
   },
   "home.connect": {
@@ -1834,6 +2206,24 @@
     "word": "В обход VPN"
    }
   },
+  "standard.appThrough": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Через VPN"
+   }
+  },
   "standard.bankBypass": {
    "en": {
     "shape": "row",
@@ -1886,6 +2276,54 @@
      120.0
     ],
     "word": "Блокировка"
+   }
+  },
+  "standard.selected": {
+   "en": {
+    "part": [
+     128.0,
+     0.0,
+     128.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "Selected only"
+   },
+   "ru": {
+    "part": [
+     128.0,
+     0.0,
+     138.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     266.7,
+     32.0
+    ],
+    "word": "Только выбранное"
+   }
+  },
+  "standard.workThrough": {
+   "en": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     368.0,
+     80.0
+    ],
+    "word": "Через VPN"
    }
   },
   "start.button": {
@@ -2200,6 +2638,86 @@
      32.0
     ],
     "word": "games.example.com"
+   }
+  },
+  "wizard.through": {
+   "en": {
+    "end": "foot",
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Через VPN"
+   }
+  },
+  "wizard.throughApp": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Through VPN"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     144.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     28.0
+    ],
+    "word": "Через VPN"
+   }
+  },
+  "wizard.work": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "work.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "work.example.com"
    }
   }
  }
