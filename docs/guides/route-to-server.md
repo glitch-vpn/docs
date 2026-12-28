@@ -5,67 +5,69 @@ hide:
 
 # Choose a server for one site
 
-Keep your usual server on Home and send a video site and its subdomains through a different server. For two or three servers in sequence, [build a chain](route-chain.md).
+You can use a different server for a video site and its subdomains without changing the server on your home screen. To go through two or three servers in a row, [set up a chain](route-chain.md).
 
 === "Android"
 
-    <!-- film route-to-server 0 3 5 9 10 pending -->
+    <!-- film route-to-server -->
 
-    ### Advanced settings
+    ### Open your rules
 
-    In **Settings**, turn on **Advanced settings**, then open **Routing** › **My rules**.
+    In **Settings**, turn on **Advanced settings**. Open **Routing**, tap **My rules** and scroll down to **Rules**.
 
-    ### Site name
+    ### Enter the site’s domain
 
-    Select **Add rule**. Leave the type as `domain` and enter the site’s name, for example `video.example.com`.
+    Tap **Add rule**. Leave the type set to `domain` and enter the site’s domain, such as `video.example.com`.
 
-    ### Destination
+    ### Choose a server
 
-    Under **Action** select **Server**, then **Choose a server**. Choose your provider and a server, here *Example VPN* and *Netherlands*.
+    Under **Action**, select **Server**, then tap **Choose a server**. Open your provider’s list and pick a server. Here we chose *Example VPN* and *Netherlands*.
 
-    ??? question "Can I use Auto?"
-        If the provider has several servers, open the provider and choose **Auto** above the list. Glitch will choose among those servers.
+    ??? question "Can Glitch pick the server for me?"
+        Yes, if your provider has more than one server. Open the provider’s list and select **Auto** at the top. If you don’t see it, clear the search field.
 
-    ### Save
+    ### Save the rule
 
-    Select **Add**.
+    Tap **Add**.
 
-    ### Check the destination
+    ### Check the server name
 
-    Check the server beside the domain, for example *Netherlands* beside `video.example.com`.
+    Look for the server name next to the domain in the table. In this example, you’ll see *Netherlands* next to `video.example.com`.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film route-to-server-windows 0 3 5 9 10 pending -->
+    <!-- film route-to-server-windows -->
 
-    ### Advanced settings
+    ### Open your rules
 
-    In **Settings** › **General**, turn on **Advanced settings**, then open **Routing** › **My rules**.
+    In **Settings** › **General**, turn on **Advanced settings**. Open **Routing** and select **My rules**.
 
-    ### Site name
+    ### Enter the site’s domain
 
-    Select **Add rule**. Leave the type as `domain` and enter the site’s name, for example `video.example.com`.
+    Click **Add rule**. Leave the type set to `domain` and enter the site’s domain, such as `video.example.com`.
 
-    ### Destination
+    ### Choose a server
 
-    Under **Action** select **Server**, then **Choose a server**. Choose your provider and a server, here *Example VPN* and *Netherlands*.
+    Under **Action**, select **Server**, then click **Choose a server**. Open your provider’s list and pick a server. Here we chose *Example VPN* and *Netherlands*.
 
-    ??? question "Can I use Auto?"
-        If the provider has several servers, open the provider and choose **Auto** above the list. Glitch will choose among those servers.
+    ??? question "Can Glitch pick the server for me?"
+        Yes, if your provider has more than one server. Open the provider’s list and select **Auto** at the top. If you don’t see it, clear the search field.
 
-    ### Save
+    ### Save the rule
 
-    Select **Add**.
+    Click **Add**.
 
-    ### Check the destination
+    ### Check the server name
 
-    Check the server beside the domain, for example *Netherlands* beside `video.example.com`.
+    Look for the server name next to the domain in the table. In this example, you’ll see *Netherlands* next to `video.example.com`.
 
     <!-- /film -->
 
-??? question "What if the server disappears?"
-    The site won’t open. Edit the rule, choose another server and select **Save**.
+??? question "What does “Server not found, traffic blocked” mean?"
+    The server in the rule is no longer on your list. Glitch blocks connections to the site until you choose another server. On Android, tap the rule. On Windows, click the pencil next to it. Select the server name, choose a replacement and select **Save**.
 
-[Find another routing rule](routing.md)
+[Check the route in Routing Inspector](inspector.md)
+
+[Other routing rules](routing.md)

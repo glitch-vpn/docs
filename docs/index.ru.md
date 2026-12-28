@@ -7,13 +7,13 @@ Glitch — это VPN-клиент. Добавьте ссылку на подп�
 
 ## Инструкции
 
-- [Установить или обновить Glitch](guides/install.md)
-- [Добавить подписку и подключиться](guides/connect.md)
-- [Мои серверы](guides/own-servers.md)
-- [Сменить сервер, Авто и пинг](guides/change-server.md)
-- [Не подключается или не открываются сайты](guides/not-working.md)
-- [Выбрать сайты и приложения для VPN](guides/routing.md)
-- [Раздать VPN с компьютера на телевизор или приставку по Wi-Fi](guides/hotspot.md)
+- [Как установить или обновить Glitch](guides/install.md)
+- [Как подключиться к VPN по ссылке](guides/connect.md)
+- [Как добавить и изменить свои серверы](guides/own-servers.md)
+- [Как сменить сервер](guides/change-server.md)
+- [VPN не подключается или сайты не открываются](guides/not-working.md)
+- [Маршрутизация](guides/routing.md) — какие сайты и приложения используют VPN
+- [Раздать VPN по Wi-Fi с компьютера на Windows](guides/hotspot.md) — например, на телевизор или приставку
 - [Все инструкции](guides/index.md)
 
 ## Куда подключается приложение

@@ -28,10 +28,10 @@ served under `/ru/`. A bold word in a guide is a button or a line of the app, ex
 ### Writing a guide
 
 Keep each device in its own Markdown tab. Put a film marker before the first step and a closing marker after the last.
-For example, this group starts at actions 0 and 2 in `change-server.en.json`.
+The key links the headings to their illustrated steps and scenes. For example, the Android tab starts like this.
 
 ```md
-    <!-- film change-server 0 2 -->
+    <!-- film change-server -->
 
     ### Server list
 
@@ -41,6 +41,10 @@ For example, this group starts at actions 0 and 2 in `change-server.en.json`.
 
     Tap the server you want, such as *Germany*.
 
+    ### Check the connection
+
+    Look for the name below the button. When connected, the button says **DISCONNECT**.
+
     <!-- /film -->
 ```
 
@@ -49,52 +53,59 @@ Finish with a visible result. Match each recorded label in the instruction, in o
 emphasis for examples and inline code for typed values. For an icon use its name as a title, such as
 `**+**{ title="Add configuration" }`. The same text serves the player, text view and browsers without JavaScript.
 
-For a film awaiting capture, put `pending` after the numbers in the opening marker and name both takes in
-`tools/guides/waiting.txt`, with `retake:` before a take that replaces one. The page shows the steps until the take is
-imported. The import takes each language off the list, and `pending` off both pages with the last of them. For an optional
-Windows picture use a line like
-`<!-- picture tv.windows TV address and code -->` with translated alt text. Supply `tv.windows.en.webp` and
-`tv.windows.ru.webp` in `docs/guides/media/`. The build drops the line if the file is absent.
+Write for someone holding the device. Give the step a goal, then say where to start and what the reader should see.
+If a choice is already selected, explain what keeping it does. Replace “if needed” with the detail that tells the
+reader whether they need to act.
 
-### Recording and publishing
+Read each question on its own. Answer it before linking elsewhere. For an error, keep the exact message and give
+the next action that works on that screen. If the reader should wait, say what will change.
 
-Use a made-up provider and a profile APK of `tool/qa/main_marionette.dart`. The phone recorder uses an emulator.
-Set `GUIDE_APP` to the client checkout, `GUIDE_WORK` to a scratch directory and `ANDROID_HOME` to the Android SDK.
-Install FFmpeg and put both ffmpeg and ffprobe on PATH. Run these from the documentation root.
+Write each language from its own screenshots. Keep labels exact and let the sentence around them follow the language.
+Read the built guide at phone width, one instruction and its picture at a time. Check the full screen and the video too.
+If the reader has to compare two results, make sure they can find both.
+
+### Illustrated guides
+
+Use one marker per device, for example `<!-- film connect -->`, and close it with `<!-- /film -->`.
+A key can be shared across pages, such as `bypass-tv`. The reader uses the same
+`hooks/scenes.json` for keyboard navigation, still images and video chapters.
+For each heading put the widget IDs in `hooks/steps.json` in reading order. Both languages use the
+same list. See `hooks/elements.py` for syntax. Add the shots and actions to `sequence` in
+`tools/guides/studio.py`. Prefix a shot with `phone/` or `windows/` to show the other device beside the TV.
+Both transfer tabs start at the first-run QR code. Use `--guide tv` for both capture passes.
+Check the matching address and code, the sender name after connecting, the masked link,
+the server count and the final provider tile. Compare country headings with the server
+names in both languages. The capture harness checks the Flutter locale for every control.
+
+Repeat `--guide` to share a capture between routing pages. The standard and advanced
+walks have separate settings screens. Check the selected routing mode, the rule in
+the final list and, for chains, the order of both servers. In `studio.py` a shot prefixed
+with `?` is a still only. Use `!` in `steps.json` and a `view` comment in both translations
+for an example outside the tabs, as in `route-address`.
+
+In guide captures the app reads `guideInstalledVersion` from the test harness. Keep the
+offered `sampleVersion` newer. When checking About, inspect both engine versions and
+the update button after scrolling. Compare the diagnostic checks on both devices with
+the app's default address list.
+
+Use the checked-out client's prepared Flutter project, a fresh working directory per batch,
+Python with Pillow and FFmpeg with libx264. Set GUIDE_APP, HEAVY (the shared Flutter queue),
+and WORK. The default filter captures the published storyboards. Pass `--guide` to select a page, or `--name` for a Flutter test pattern.
+To refresh the connection guide on all devices, run
 
 ```bash
-pip install websocket-client pillow cryptography
-bash tools/guides/emulator.sh phone &
-python tools/guides/record.py <app.apk>
-python tools/guides/publish.py "$GUIDE_WORK/../takes" connect.en connect.ru
+python tools/guides/screen_walk.py "$GUIDE_APP" "$WORK" --guide connect
+python tools/guides/screen_walk.py "$GUIDE_APP" "$WORK" --guide connect --compact
+python tools/guides/studio.py "$WORK" connect connect-windows connect-tv --elements
+python tools/guides/studio.py "$WORK" connect connect-windows connect-tv
 python tools/guides/check.py
-mkdocs build --strict
+python tools/guides/check.py --elements
+python tools/guides/check_studio.py
+python -m mkdocs build --strict
 ```
 
-Omit the take names to import all JSON files in that directory. Before importing, compare each chapter start with
-its zero-based step in the take. The result counts as a step. Windows and TV names end in `-windows` and `-tv`.
-The transfer guide uses `tv`, with `tv.phone.en.mp4` and `tv.tv.en.mp4` on the clock in `tv.en.json`, likewise for Russian.
-The importer produces one seekable MP4 per language and device, WebP pictures per chapter and timing data in
-`hooks/films/`. Keep those outputs together. If regrouping an unchanged take use `--reuse-video`. For wording
-alone rebuild the site. Check the highlighted names, pictures and result in both languages before publishing.
-
-Windows capture uses `tools/guides/windows/prepare.ps1` and `tools/guides/windows/record.py` in a Hyper-V machine.
-`GUIDE_VM`, `GUIDE_VM_USER` and `GUIDE_VM_PASSWORD_FILE` name the machine, its administrator and the password file.
-Restore its checkpoint afterwards. The two-device transfer recorder is `tools/guides/tv.py`.
-
-### The controls beside the words
-
-Where a guide is told in words (in Text only, without a film, with a film that is `pending`, without scripts) each sentence
-has the controls it names under it, drawn out of the app's own widgets. `hooks/steps.json` lists them by hand, step by
-step, one list for both languages. A guide without films has its tabs named as their films would be: `disguise`,
-`disguise-windows`, `disguise-tv`. `hooks/elements.py` explains the entries.
-
-```bash
-GUIDE_APP=<client checkout> python tools/guides/draw_elements.py [phone] [windows] [tv]
-GUIDE_APP=<client checkout> python tools/guides/check.py --elements
-```
-
-The first command runs the client's `test/guides/` walks for the devices named, or for all three, and replaces their
-pictures and `hooks/elements.json`. It needs Flutter and Pillow, and no emulator. If a walk does not find a control,
-the command prints its name and replaces nothing. The check names a control that the text or the client's
-labels no longer have, and a bold word that has no picture and is not listed as needing none.
+Before cutting Windows or TV controls, repeat the capture with `--compact` for the narrow
+windows and unfocused rows used by the storyboard. Discard temporary frames after checking
+the results. Verify each label, pointer, version and final state in both palettes and both
+languages. For transfers, check the address, code and document on both devices. System
+dialogs and other apps stay in the instructions. The widget tests use sample data.

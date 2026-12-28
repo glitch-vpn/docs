@@ -5,63 +5,78 @@ hide:
 
 # Kill switch: no internet without the VPN
 
-If the VPN disconnects, the kill switch blocks internet access until the VPN connects again.
+If the VPN disconnects, the kill switch blocks internet access. You can get back online by reconnecting to the VPN or turning off the kill switch.
 
 === "Android"
 
-    <!-- film kill-switch 0 3 5 7 -->
+    <!-- film kill-switch -->
 
-    ### Android VPN settings
+    ### Open Android’s VPN settings
 
-    [Connect once](connect.md) so Android lists Glitch. In **Settings** open **Connection** and tap **Kill switch**.
+    In Glitch, open **Settings** › **Connection** and tap **Kill switch**. If Glitch asks for VPN access, approve the request.
+
+    ??? question "What if Kill switch is missing?"
+        Under **Connection mode**, select **VPN**, then tap **Kill switch**.
+
+    ??? question "How do I grant VPN access?"
+        Tap **Continue** in Glitch. Check that Android’s prompt names Glitch, then approve it.
 
     ### Keep the VPN on
 
-    Tap the **Settings** gear beside Glitch. Turn on **Always-on VPN**.
+    Tap the **Settings** gear next to Glitch and turn on **Always-on VPN**. The names may vary slightly on your phone.
 
-    ### Block other connections
+    ### Block connections outside the VPN
 
     Turn on **Block connections without VPN** and confirm with **Turn on**.
 
-    ??? question "What about excluded apps?"
-        Apps [outside the VPN](bypass.md) lose internet access while the block is on.
+    ??? question "Can apps I excluded still get online?"
+        No. Android blocks internet access for [excluded apps](bypass-app.md) even when the VPN is connected.
 
-    ### Check the switch
+    ### Check both switches
 
-    Check both switches. To restore access without the VPN, turn off **Block connections without VPN** on this screen. Names vary by phone.
+    Both switches should be on. To allow internet access without the VPN again, turn off **Block connections without VPN** here.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film kill-switch-windows 0 2 4 5 -->
+    <!-- film kill-switch-windows -->
 
-    ### Connection settings
+    ### Select VPN mode
 
-    Use the [installed version](install.md). The portable ZIP has no kill switch. Open **Settings** › **Connection** and select **VPN**. In either proxy mode the switch appears only if it’s already on.
+    You’ll need to [install Glitch](install.md) to turn on the kill switch. The portable ZIP doesn’t offer this option. Open **Settings** › **Connection** and select **VPN**. In either proxy mode, the switch only appears if it’s already on.
 
-    ### Enable the block
+    ### Turn on the kill switch
 
     Switch on **Kill switch** and click **Turn on**. This also enables **Launch at sign-in**.
 
-    ### Confirm in time
+    ### Confirm the block
 
-    Click **Keep** before the countdown ends. If you lose access, let the countdown finish to undo the change.
+    Click **Keep** within 15 seconds to keep the block in place.
 
-    ### Restore access
+    ??? question "What if I change my mind during the countdown?"
+        Click **Turn off** or let the countdown finish. Glitch will turn the block off.
 
-    The switch stays on after you disconnect, close Glitch or restart Windows. Turn it off in **Connection**.
+    ### Restore internet access without the VPN
 
-    ??? question "Internet blocked at sign-in?"
-        Click the *Kill switch is blocking the internet* notification to connect. If no server is selected, Glitch opens so you can [choose one](change-server.md).
+    The block stays in place when you disconnect, quit Glitch or restart Windows. To remove it, go back to **Connection** and turn the switch off.
 
-    ??? question "What if Glitch won’t open?"
+    ??? question "Why am I offline when I sign in?"
+        Glitch can start without connecting. Click the *Kill switch is blocking the internet* notification to connect. If you haven’t selected a server, Glitch opens so you can [choose one](change-server.md). To connect automatically at sign-in, go to **Settings** › **General** and turn on **Connect on launch**.
+
+    ??? question "How do I turn it off if Glitch won’t open?"
         In the Windows Start menu, run *Turn off Glitch kill switch*. Approve the administrator prompt to remove the block.
 
     <!-- /film -->
 
 ## Download a subscription on Windows { #download }
 
-If you see **Download blocked by Kill switch**, connect to a saved VPN server and repeat the download. If you need the subscription to connect, check the address and click **Allow**. Glitch downloads it once without the VPN, regardless of your [download settings](downloads.md). The site sees your IP address. Over HTTP, others on the network can read the link. Check any new address before clicking **Allow** again.
+If you see **Download blocked by Kill switch** and already have a saved server, connect to it in VPN mode and retry the download.
 
-The block stays on. Update subscriptions one at a time. If the only button is **Kill switch**, it opens the switch in **Connection**.
+If you need this subscription to connect, you can let Glitch download it once without the VPN. The site will see your IP address. If the link starts with `http://`, others on the network can also read the link.
+
+Check that the domain above the button matches the domain in your provider’s link. If you trust the site, click **Allow**. If the site redirects you to a different domain, port or protocol, Glitch will ask again. Check the new address before allowing it. <!-- view kill-switch-windows killSwitch.download -->
+
+Glitch downloads the subscription directly, regardless of your [download settings](downloads.md). The kill switch stays on. Update subscriptions one at a time. Glitch won’t offer **Allow** when you update several at once.
+
+If you see **Kill switch** instead of **Allow**, you’ll need to turn off the block to download without a VPN. While it’s off, all apps can connect directly to the internet. Click **Kill switch**, turn it off under **Connection** and retry the download. Turn the kill switch back on as soon as the download finishes.

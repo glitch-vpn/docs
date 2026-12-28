@@ -76,14 +76,312 @@
     "word": "Вставить"
    }
   },
-  "connection.killSwitch": {
+  "advanced.connection": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Connection"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Подключение"
+   }
+  },
+  "advanced.routing": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Routing"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Маршрутизация"
+   }
+  },
+  "all.list": {
+   "en": {
+    "part": [
+     8.0,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     39.0,
+     39.0
+    ],
+    "word": "Update all"
+   },
+   "ru": {
+    "part": [
+     8.0,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     39.0,
+     39.0
+    ],
+    "word": "Обновить все"
+   }
+  },
+  "all.tablet": {
+   "en": {
+    "shape": "own",
+    "size": [
+     123.7,
+     40.0
+    ],
+    "word": "Update all"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     153.7,
+     40.0
+    ],
+    "word": "Обновить все"
+   }
+  },
+  "announcements.enabled": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "announcements.muted": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "applies.all": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "All servers"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Все серверы"
+   }
+  },
+  "applies.selected": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Selected servers"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Выбранные серверы"
+   }
+  },
+  "applies.ticks": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     316.0,
+     120.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     316.0,
+     120.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "centre.clearAll": {
+   "en": {
+    "part": [
+     4.0,
+     52.0,
+     191.5,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     199.7,
+     104.0
+    ],
+    "word": "Clear all"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     52.0,
+     228.9,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     237.0,
+     104.0
+    ],
+    "word": "Очистить все"
+   }
+  },
+  "centre.filter": {
+   "en": {
+    "shape": "own",
+    "size": [
+     200.0,
+     40.0
+    ],
+    "word": "All providers"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     200.0,
+     40.0
+    ],
+    "word": "Все провайдеры"
+   }
+  },
+  "centre.menu": {
+   "en": {
+    "part": [
+     308.6,
+     16.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     339.7,
+     56.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "part": [
+     308.6,
+     16.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     339.7,
+     56.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "centre.provider": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "changed.camera": {
+   "en": {
+    "shape": "own",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Easy Cam"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Easy Cam"
+   }
+  },
+  "connection.engine": {
    "en": {
     "shape": "row",
     "size": [
      328.0,
      56.0
     ],
-    "word": "Kill switch"
+    "word": "Engine"
    },
    "ru": {
     "shape": "row",
@@ -91,7 +389,157 @@
      328.0,
      56.0
     ],
+    "word": "Движок"
+   }
+  },
+  "connection.fingerprint": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "TLS fingerprint"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "TLS-отпечаток"
+   }
+  },
+  "connection.ipv6": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Disable IPv6"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Отключить IPv6"
+   }
+  },
+  "connection.killSwitch": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     76.0
+    ],
     "word": "Kill switch"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     76.0
+    ],
+    "word": "Kill switch"
+   }
+  },
+  "connection.local": {
+   "en": {
+    "part": [
+     164.0,
+     48.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     92.0
+    ],
+    "word": "Proxy"
+   },
+   "ru": {
+    "part": [
+     164.0,
+     48.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     92.0
+    ],
+    "word": "Прокси"
+   }
+  },
+  "connection.udp": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Disable UDP"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Отключить UDP"
+   }
+  },
+  "connection.updates": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Download updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Загрузка обновлений"
+   }
+  },
+  "connection.vpn": {
+   "en": {
+    "part": [
+     12.0,
+     48.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     92.0
+    ],
+    "word": "VPN"
+   },
+   "ru": {
+    "part": [
+     12.0,
+     48.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     92.0
+    ],
+    "word": "VPN"
    }
   },
   "consent.continue": {
@@ -112,6 +560,154 @@
     "word": "Продолжить"
    }
   },
+  "delete.delete": {
+   "en": {
+    "shape": "own",
+    "size": [
+     136.0,
+     42.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     136.0,
+     42.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "diagnostics.run": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     46.0
+    ],
+    "word": "Run"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     46.0
+    ],
+    "word": "Запустить"
+   }
+  },
+  "disguise.camera": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Easy Cam"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Easy Cam"
+   }
+  },
+  "disguise.glitch": {
+   "en": {
+    "shape": "own",
+    "size": [
+     32.0,
+     52.0
+    ],
+    "word": "Glitch"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     32.0,
+     52.0
+    ],
+    "word": "Glitch"
+   }
+  },
+  "disguise.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "disguise.switch": {
+   "en": {
+    "shape": "own",
+    "size": [
+     140.0,
+     46.0
+    ],
+    "word": "Switch"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     140.0,
+     46.0
+    ],
+    "word": "Переключить"
+   }
+  },
+  "disguise.weather": {
+   "en": {
+    "shape": "own",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Fast Weather"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Fast Weather"
+   }
+  },
+  "dns.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     113.3,
+     32.0
+    ],
+    "word": "Add record"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     154.3,
+     32.0
+    ],
+    "word": "Добавить запись"
+   }
+  },
   "dns.adguard": {
    "en": {
     "shape": "bare",
@@ -128,6 +724,62 @@
      48.0
     ],
     "word": "AdGuard"
+   }
+  },
+  "dns.fields": {
+   "en": {
+    "shape": "row",
+    "size": [
+     220.0,
+     174.0
+    ],
+    "word": "DNS through VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     220.0,
+     174.0
+    ],
+    "word": "DNS через VPN"
+   }
+  },
+  "dns.group": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "DNS"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "DNS"
+   }
+  },
+  "dns.hosts": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     210.0,
+     130.7
+    ],
+    "word": "Custom DNS records"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     210.0,
+     130.7
+    ],
+    "word": "Свои DNS-записи"
    }
   },
   "dns.mark": {
@@ -166,6 +818,396 @@
     "word": "DNS-сервер"
    }
   },
+  "downloads.connection": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Connection"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Подключение"
+   }
+  },
+  "downloads.proxy": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Download updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Загрузка обновлений"
+   }
+  },
+  "downloads.server": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Download updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Загрузка обновлений"
+   }
+  },
+  "edit.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     96.0,
+     40.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     123.0,
+     40.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "edit.save": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Save"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Сохранить"
+   }
+  },
+  "engine.auto": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "engine.missing": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Not in this build"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Нет в этой сборке"
+   }
+  },
+  "fingerprint.server": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "From the server"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "От сервера"
+   }
+  },
+  "geo.refresh": {
+   "en": {
+    "part": [
+     296.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Geosite.dat"
+   },
+   "ru": {
+    "part": [
+     296.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Geosite.dat"
+   }
+  },
+  "group.appliesTo": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Applies to"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Применяется к"
+   }
+  },
+  "group.menu": {
+   "en": {
+    "part": [
+     304.0,
+     8.0,
+     32.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     48.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "part": [
+     304.0,
+     8.0,
+     32.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     48.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "group.move": {
+   "en": {
+    "part": [
+     8.0,
+     72.0,
+     328.0,
+     56.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     136.0
+    ],
+    "word": "Work"
+   },
+   "ru": {
+    "part": [
+     8.0,
+     72.0,
+     328.0,
+     56.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     136.0
+    ],
+    "word": "Работа"
+   }
+  },
+  "group.moved": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     136.0
+    ],
+    "word": "Work"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     136.0
+    ],
+    "word": "Работа"
+   }
+  },
+  "groups.default": {
+   "en": {
+    "part": [
+     255.4,
+     8.0,
+     56.6,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     320.0,
+     48.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "part": [
+     255.4,
+     8.0,
+     56.6,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     320.0,
+     48.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "groups.mine": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "My rules"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Мои правила"
+   }
+  },
+  "groups.routing": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Routing"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Маршрутизация"
+   }
+  },
+  "home.auto": {
+   "en": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "home.bell": {
+   "en": {
+    "end": "head",
+    "part": [
+     316.6,
+     16.1,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     360.0,
+     56.0
+    ],
+    "word": "Notifications"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     316.6,
+     16.1,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     360.0,
+     56.0
+    ],
+    "word": "Уведомления"
+   }
+  },
   "home.connect": {
    "en": {
     "shape": "own",
@@ -202,6 +1244,42 @@
     "word": "ОТКЛЮЧИТЬ"
    }
   },
+  "home.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "home.switching": {
+   "en": {
+    "shape": "row",
+    "size": [
+     126.3,
+     32.3
+    ],
+    "word": "Switching"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     159.7,
+     32.3
+    ],
+    "word": "Переключение"
+   }
+  },
   "home.timer": {
    "en": {
     "shape": "row",
@@ -218,6 +1296,318 @@
      32.3
     ],
     "word": "Подключено"
+   }
+  },
+  "info.card": {
+   "en": {
+    "shape": "own",
+    "size": [
+     210.0,
+     220.0
+    ],
+    "word": "Country"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     210.0,
+     220.0
+    ],
+    "word": "Страна"
+   }
+  },
+  "info.inspector": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Routing Inspector"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Инспектор маршрутов"
+   }
+  },
+  "info.logs": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Logs"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Логи"
+   }
+  },
+  "info.tablet": {
+   "en": {
+    "shape": "own",
+    "size": [
+     204.7,
+     220.0
+    ],
+    "word": "IPv4"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     204.7,
+     220.0
+    ],
+    "word": "IPv4"
+   }
+  },
+  "inspector.clear": {
+   "en": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     80.0,
+     32.0
+    ],
+    "word": "Clear"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     80.0,
+     32.0
+    ],
+    "word": "Очистить"
+   }
+  },
+  "inspector.match": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "video.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "video.example.com"
+   }
+  },
+  "inspector.search": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Search hosts"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Поиск по хостам"
+   }
+  },
+  "inspector.share": {
+   "en": {
+    "end": "head",
+    "part": [
+     48.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     80.0,
+     32.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     48.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     80.0,
+     32.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "inspector.share.hide": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Hide app names"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Скрыть имена приложений"
+   }
+  },
+  "inspector.share.share": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "inspector.start": {
+   "en": {
+    "shape": "own",
+    "size": [
+     115.0,
+     32.0
+    ],
+    "word": "Start recording"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     114.7,
+     32.0
+    ],
+    "word": "Начать запись"
+   }
+  },
+  "inspector.stop": {
+   "en": {
+    "shape": "own",
+    "size": [
+     51.7,
+     32.0
+    ],
+    "word": "Stop"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     96.7,
+     32.0
+    ],
+    "word": "Остановить"
+   }
+  },
+  "inspector.tabs": {
+   "en": {
+    "part": [
+     164.0,
+     0.0,
+     82.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "part": [
+     164.0,
+     0.0,
+     82.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "interface.disguise": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     148.0
+    ],
+    "word": "Disguise as app"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     148.0
+    ],
+    "word": "Маскировка под приложение"
+   }
+  },
+  "killSwitch.continue": {
+   "en": {
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Continue"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     334.0,
+     46.0
+    ],
+    "word": "Продолжить"
    }
   },
   "kind.address": {
@@ -294,6 +1684,524 @@
     "word": "Сайт"
    }
   },
+  "layout.change": {
+   "en": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "list.play": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     56.0,
+     56.0
+    ],
+    "word": "Connect"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     56.0,
+     56.0
+    ],
+    "word": "Подключиться"
+   }
+  },
+  "list.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Netherlands"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Нидерланды"
+   }
+  },
+  "list.settings": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     169.3,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     225.3,
+     56.0
+    ],
+    "word": "Settings"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     186.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     242.3,
+     56.0
+    ],
+    "word": "Настройки"
+   }
+  },
+  "list.stop": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     56.0,
+     56.0
+    ],
+    "word": "Disconnect"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     56.0,
+     56.0
+    ],
+    "word": "Отключиться"
+   }
+  },
+  "logs.clear": {
+   "en": {
+    "end": "head",
+    "part": [
+     48.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Clear"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     48.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Очистить"
+   }
+  },
+  "logs.clearSearch": {
+   "en": {
+    "part": [
+     299.5,
+     7.5,
+     17.0,
+     17.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "×"
+   },
+   "ru": {
+    "part": [
+     299.5,
+     7.5,
+     17.0,
+     17.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "×"
+   }
+  },
+  "logs.info": {
+   "en": {
+    "part": [
+     208.0,
+     8.0,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     280.0,
+     48.0
+    ],
+    "word": "Info"
+   },
+   "ru": {
+    "part": [
+     207.8,
+     8.0,
+     64.1,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     280.0,
+     48.0
+    ],
+    "word": "Info"
+   }
+  },
+  "logs.match": {
+   "en": {
+    "shape": "flush",
+    "size": [
+     360.0,
+     48.0
+    ],
+    "word": "shop"
+   },
+   "ru": {
+    "shape": "flush",
+    "size": [
+     360.0,
+     48.0
+    ],
+    "word": "shop"
+   }
+  },
+  "logs.message": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "shop"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "shop"
+   }
+  },
+  "logs.off": {
+   "en": {
+    "part": [
+     79.9,
+     8.0,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     152.0,
+     48.0
+    ],
+    "word": "Off"
+   },
+   "ru": {
+    "part": [
+     79.5,
+     8.0,
+     64.1,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     151.7,
+     48.0
+    ],
+    "word": "Выкл"
+   }
+  },
+  "logs.pause": {
+   "en": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Pause"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Пауза"
+   }
+  },
+  "logs.resume": {
+   "en": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Resume"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     0.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Продолжить"
+   }
+  },
+  "logs.search": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Search logs"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Поиск по логам"
+   }
+  },
+  "logs.share": {
+   "en": {
+    "end": "head",
+    "part": [
+     96.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     96.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     128.0,
+     32.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "menu.export": {
+   "en": {
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     56.0
+    ],
+    "word": "Export"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     56.0
+    ],
+    "word": "Экспорт"
+   }
+  },
+  "nav.home": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     8.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     242.0,
+     56.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     8.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     258.3,
+     56.0
+    ],
+    "word": "Главная"
+   }
+  },
+  "nav.info": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     109.3,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     225.3,
+     56.0
+    ],
+    "word": "Info"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     126.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     242.3,
+     56.0
+    ],
+    "word": "Инфо"
+   }
+  },
+  "nav.listHome": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     8.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     242.0,
+     56.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     8.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     258.3,
+     56.0
+    ],
+    "word": "Главная"
+   }
+  },
   "nav.settings": {
    "en": {
     "corner": 28.0,
@@ -326,6 +2234,42 @@
      56.0
     ],
     "word": "Настройки"
+   }
+  },
+  "notices.announcements": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Announcements"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Объявления"
+   }
+  },
+  "notices.manual": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "App updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Обновления приложения"
    }
   },
   "notifications.continue": {
@@ -366,6 +2310,1426 @@
     "word": "Не сейчас"
    }
   },
+  "notifications.system": {
+   "en": {
+    "part": [
+     0.0,
+     80.3,
+     328.0,
+     48.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     128.3
+    ],
+    "word": "Announcements"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     80.3,
+     328.0,
+     48.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     128.3
+    ],
+    "word": "Объявления"
+   }
+  },
+  "own.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "own.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Address"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Адрес"
+   }
+  },
+  "own.code": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Code"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Код"
+   }
+  },
+  "own.confirm": {
+   "en": {
+    "shape": "own",
+    "size": [
+     136.0,
+     42.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     136.0,
+     42.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "own.connect": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Connect"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Подключиться"
+   }
+  },
+  "own.delete": {
+   "en": {
+    "part": [
+     2.6,
+     186.9,
+     110.1,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     115.3,
+     220.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "part": [
+     2.6,
+     186.9,
+     137.4,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     142.7,
+     220.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "own.edit": {
+   "en": {
+    "part": [
+     2.6,
+     94.7,
+     110.1,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     115.3,
+     220.0
+    ],
+    "word": "Edit config"
+   },
+   "ru": {
+    "part": [
+     2.6,
+     94.7,
+     137.4,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     142.7,
+     220.0
+    ],
+    "word": "Изменить конфиг"
+   }
+  },
+  "own.links": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     132.0
+    ],
+    "word": "My own servers"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     152.0
+    ],
+    "word": "Мои серверы"
+   }
+  },
+  "own.name": {
+   "en": {
+    "shape": "own",
+    "size": [
+     276.0,
+     32.0
+    ],
+    "word": "Office"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     276.0,
+     32.0
+    ],
+    "word": "Офис"
+   }
+  },
+  "own.open": {
+   "en": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "own.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     276.0,
+     40.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     276.0,
+     40.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "own.plus": {
+   "en": {
+    "end": "head",
+    "part": [
+     220.6,
+     16.1,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     360.0,
+     56.0
+    ],
+    "word": "+"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     220.6,
+     16.1,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     360.0,
+     56.0
+    ],
+    "word": "+"
+   }
+  },
+  "own.rename": {
+   "en": {
+    "part": [
+     2.6,
+     64.0,
+     110.1,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     115.3,
+     220.0
+    ],
+    "word": "Rename"
+   },
+   "ru": {
+    "part": [
+     2.6,
+     64.0,
+     137.4,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     142.7,
+     220.0
+    ],
+    "word": "Переименовать"
+   }
+  },
+  "own.row.delete": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "South"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Юг"
+   }
+  },
+  "own.row.edit": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Office"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Офис"
+   }
+  },
+  "own.row.rename": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "North"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Север"
+   }
+  },
+  "own.row.send": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "West"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Запад"
+   }
+  },
+  "own.send": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Send"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Отправить"
+   }
+  },
+  "own.sendToTv": {
+   "en": {
+    "part": [
+     2.6,
+     156.2,
+     110.1,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     115.3,
+     220.0
+    ],
+    "word": "Send to TV"
+   },
+   "ru": {
+    "part": [
+     2.6,
+     156.2,
+     137.4,
+     30.7
+    ],
+    "shape": "own",
+    "size": [
+     142.7,
+     220.0
+    ],
+    "word": "Отправить на ТВ"
+   }
+  },
+  "own.source": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "My own servers"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Мои серверы"
+   }
+  },
+  "picker.app": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Chrome"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Chrome"
+   }
+  },
+  "preview.dns": {
+   "en": {
+    "shape": "row",
+    "size": [
+     344.0,
+     116.0
+    ],
+    "word": "DNS"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     344.0,
+     148.0
+    ],
+    "word": "DNS"
+   }
+  },
+  "preview.else": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     344.0,
+     36.0
+    ],
+    "word": "Everything else"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     344.0,
+     36.0
+    ],
+    "word": "Всё остальное"
+   }
+  },
+  "preview.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Netherlands"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Нидерланды"
+   }
+  },
+  "profile.again": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "New group"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Новая группа"
+   }
+  },
+  "profile.applies": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Applies to"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Применяется к"
+   }
+  },
+  "profile.copied": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Office"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Офис"
+   }
+  },
+  "profile.copy": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Copy rules from another group"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Копировать правила из другой группы"
+   }
+  },
+  "profile.copy.create": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Create"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Создать"
+   }
+  },
+  "profile.copy.name": {
+   "en": {
+    "part": [
+     0.0,
+     23.0,
+     328.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Name"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     23.0,
+     328.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Название"
+   }
+  },
+  "profile.file": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Import from file"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Импорт из файла"
+   }
+  },
+  "profile.file.create": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Create"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Создать"
+   }
+  },
+  "profile.file.name": {
+   "en": {
+    "part": [
+     0.0,
+     23.0,
+     328.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Name"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     23.0,
+     328.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Название"
+   }
+  },
+  "profile.files": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     124.0
+    ],
+    "word": "Geo files"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     124.0
+    ],
+    "word": "Geo-файлы"
+   }
+  },
+  "profile.geo": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Geo files"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Geo-файлы"
+   }
+  },
+  "profile.imported": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Дом"
+   }
+  },
+  "profile.link": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Import from link"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Импорт по ссылке"
+   }
+  },
+  "profile.refresh": {
+   "en": {
+    "part": [
+     296.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Geosite.dat"
+   },
+   "ru": {
+    "part": [
+     296.0,
+     0.0,
+     32.0,
+     32.0
+    ],
+    "shape": "bare",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Geosite.dat"
+   }
+  },
+  "profile.source": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "My rules"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     40.0
+    ],
+    "word": "Мои правила"
+   }
+  },
+  "provider.delete": {
+   "en": {
+    "part": [
+     4.0,
+     100.0,
+     152.0,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     152.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     100.0,
+     170.6,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     178.7,
+     152.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "providers.own": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "My own servers"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Мои серверы"
+   }
+  },
+  "providers.provider": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "proxy.copyUrl": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Copy as URL"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Скопировать как URL"
+   }
+  },
+  "proxy.home": {
+   "en": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     8.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     242.0,
+     56.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "foot",
+    "part": [
+     8.0,
+     8.0,
+     48.0,
+     40.0
+    ],
+    "shape": "own",
+    "size": [
+     258.3,
+     56.0
+    ],
+    "word": "Главная"
+   }
+  },
+  "proxy.port": {
+   "en": {
+    "shape": "own",
+    "size": [
+     96.0,
+     32.0
+    ],
+    "word": "10808"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     96.0,
+     32.0
+    ],
+    "word": "10808"
+   }
+  },
+  "proxy.portResult": {
+   "en": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10809"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10809"
+   }
+  },
+  "proxy.running": {
+   "en": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10808"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10808"
+   }
+  },
+  "proxy.start": {
+   "en": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "CONNECT"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "ПОДКЛЮЧИТЬ"
+   }
+  },
+  "receive.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Address"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Адрес"
+   }
+  },
+  "receive.code": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Code"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     55.0
+    ],
+    "word": "Код"
+   }
+  },
+  "receive.connect": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Connect"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Подключиться"
+   }
+  },
+  "receive.share": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "report.share": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     161.0,
+     46.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     161.0,
+     46.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "request.rule": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     20.0
+    ],
+    "word": "Rule"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     20.0
+    ],
+    "word": "Правило"
+   }
+  },
+  "restored.camera": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Easy Cam"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Easy Cam"
+   }
+  },
+  "restored.glitch": {
+   "en": {
+    "shape": "own",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Glitch"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     96.0,
+     72.0
+    ],
+    "word": "Glitch"
+   }
+  },
+  "restored.switch": {
+   "en": {
+    "shape": "own",
+    "size": [
+     140.0,
+     46.0
+    ],
+    "word": "Switch"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     140.0,
+     46.0
+    ],
+    "word": "Переключить"
+   }
+  },
+  "route.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "route.chain": {
+   "en": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Chain"
+   },
+   "ru": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "Цепочка"
+   }
+  },
+  "route.done": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "route.line1": {
+   "en": {
+    "part": [
+     28.0,
+     8.0,
+     276.0,
+     56.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     72.0
+    ],
+    "word": "Choose a server"
+   },
+   "ru": {
+    "part": [
+     28.0,
+     8.0,
+     276.0,
+     56.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     72.0
+    ],
+    "word": "Выберите сервер"
+   }
+  },
+  "route.line2": {
+   "en": {
+    "part": [
+     28.0,
+     8.0,
+     276.0,
+     56.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     72.0
+    ],
+    "word": "Choose a server"
+   },
+   "ru": {
+    "part": [
+     28.0,
+     8.0,
+     276.0,
+     56.0
+    ],
+    "shape": "row",
+    "size": [
+     344.0,
+     72.0
+    ],
+    "word": "Выберите сервер"
+   }
+  },
+  "route.provider1": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "route.provider2": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "route.server1": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "route.server2": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Netherlands"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Нидерланды"
+   }
+  },
   "routing.addRule": {
    "en": {
     "shape": "own",
@@ -382,6 +3746,174 @@
      40.0
     ],
     "word": "Добавить правило"
+   }
+  },
+  "routing.adsList": {
+   "en": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "reject"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "reject"
+   }
+  },
+  "routing.app": {
+   "en": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "direct"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "direct"
+   }
+  },
+  "routing.catalog": {
+   "en": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "routing.catchAllDirect": {
+   "en": {
+    "part": [
+     199.1,
+     8.0,
+     56.3,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     320.0,
+     48.0
+    ],
+    "word": "direct"
+   },
+   "ru": {
+    "part": [
+     199.1,
+     8.0,
+     56.3,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     320.0,
+     48.0
+    ],
+    "word": "direct"
+   }
+  },
+  "routing.catchAllProxy": {
+   "en": {
+    "part": [
+     255.4,
+     8.0,
+     56.6,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     320.0,
+     48.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "part": [
+     255.4,
+     8.0,
+     56.6,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     320.0,
+     48.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "routing.chainRule": {
+   "en": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
+    "word": "portal.example.org"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
+    "word": "portal.example.org"
+   }
+  },
+  "routing.germany": {
+   "en": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "direct"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "direct"
+   }
+  },
+  "routing.library": {
+   "en": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "direct"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "direct"
    }
   },
   "routing.myRules": {
@@ -402,14 +3934,50 @@
     "word": "Мои правила"
    }
   },
-  "routing.rule": {
+  "routing.newGroup": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "New group"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Новая группа"
+   }
+  },
+  "routing.pattern": {
+   "en": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
+    "word": "reject"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
+    "word": "reject"
+   }
+  },
+  "routing.playtest": {
    "en": {
     "shape": "own",
     "size": [
      348.0,
      40.0
     ],
-    "word": "video.example.com"
+    "word": "reject"
    },
    "ru": {
     "shape": "own",
@@ -417,7 +3985,79 @@
      348.0,
      40.0
     ],
+    "word": "reject"
+   }
+  },
+  "routing.preview": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "See what applies to a server"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Что применяется к серверу"
+   }
+  },
+  "routing.range": {
+   "en": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     348.0,
+     40.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "routing.rule": {
+   "en": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
     "word": "video.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     380.0,
+     40.0
+    ],
+    "word": "video.example.com"
+   }
+  },
+  "routing.section": {
+   "en": {
+    "shape": "own",
+    "size": [
+     40.0,
+     8.3
+    ],
+    "word": "Rules"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     59.7,
+     8.3
+    ],
+    "word": "Правила"
    }
   },
   "rule.add": {
@@ -440,6 +4080,234 @@
     "word": "Добавить"
    }
   },
+  "rule.adsList": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "category-ads-all"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "category-ads-all"
+   }
+  },
+  "rule.adsList.action": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     52.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     102.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "rule.adsList.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.adsList.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     83.3,
+     40.0
+    ],
+    "word": "geosite"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     83.3,
+     40.0
+    ],
+    "word": "geosite"
+   }
+  },
+  "rule.app": {
+   "en": {
+    "shape": "own",
+    "size": [
+     58.0,
+     40.0
+    ],
+    "word": "app"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     58.0,
+     40.0
+    ],
+    "word": "app"
+   }
+  },
+  "rule.app.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.catalog": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "catalog.library.example.org"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "catalog.library.example.org"
+   }
+  },
+  "rule.catalog.action": {
+   "en": {
+    "part": [
+     109.1,
+     23.3,
+     56.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Proxy"
+   },
+   "ru": {
+    "part": [
+     192.3,
+     24.0,
+     67.3,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Прокси"
+   }
+  },
+  "rule.catalog.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.catalog.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     53.0,
+     40.0
+    ],
+    "word": "full"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     53.0,
+     40.0
+    ],
+    "word": "full"
+   }
+  },
+  "rule.choose": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     42.0
+    ],
+    "word": "Choose apps"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     42.0
+    ],
+    "word": "Выбор приложений"
+   }
+  },
   "rule.chooseServer": {
    "en": {
     "shape": "own",
@@ -458,6 +4326,36 @@
     "word": "Выберите сервер"
    }
   },
+  "rule.directApp": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     56.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     113.3,
+     55.3
+    ],
+    "word": "Direct"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     89.7,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     157.0,
+     56.0
+    ],
+    "word": "Напрямую"
+   }
+  },
   "rule.domain": {
    "en": {
     "shape": "own",
@@ -474,6 +4372,436 @@
      40.0
     ],
     "word": "domain"
+   }
+  },
+  "rule.germany": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "de"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "de"
+   }
+  },
+  "rule.germany.action": {
+   "en": {
+    "part": [
+     52.6,
+     23.3,
+     56.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Direct"
+   },
+   "ru": {
+    "part": [
+     102.6,
+     24.0,
+     89.7,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Напрямую"
+   }
+  },
+  "rule.germany.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.germany.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     69.3,
+     40.0
+    ],
+    "word": "geoip"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     69.3,
+     40.0
+    ],
+    "word": "geoip"
+   }
+  },
+  "rule.library": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "library.example.org"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "library.example.org"
+   }
+  },
+  "rule.library.action": {
+   "en": {
+    "part": [
+     52.6,
+     23.3,
+     56.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Direct"
+   },
+   "ru": {
+    "part": [
+     102.6,
+     24.0,
+     89.7,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Напрямую"
+   }
+  },
+  "rule.library.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.pattern": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "^track[0-9]+\\.example\\.org$"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "^track[0-9]+\\.example\\.org$"
+   }
+  },
+  "rule.pattern.action": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     52.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     102.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "rule.pattern.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.pattern.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     81.3,
+     40.0
+    ],
+    "word": "regexp"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     81.3,
+     40.0
+    ],
+    "word": "regexp"
+   }
+  },
+  "rule.playtest": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "playtest"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "playtest"
+   }
+  },
+  "rule.playtest.action": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     52.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     102.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "rule.playtest.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.playtest.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     92.3,
+     40.0
+    ],
+    "word": "keyword"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     92.3,
+     40.0
+    ],
+    "word": "keyword"
+   }
+  },
+  "rule.portal": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "portal.example.org"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "portal.example.org"
+   }
+  },
+  "rule.range": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "198.51.100.0/24"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "198.51.100.0/24"
+   }
+  },
+  "rule.range.action": {
+   "en": {
+    "part": [
+     109.1,
+     23.3,
+     56.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Proxy"
+   },
+   "ru": {
+    "part": [
+     192.3,
+     24.0,
+     67.3,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     326.0,
+     56.0
+    ],
+    "word": "Прокси"
+   }
+  },
+  "rule.range.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.range.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     76.3,
+     40.0
+    ],
+    "word": "ip/cidr"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     76.3,
+     40.0
+    ],
+    "word": "ip/cidr"
    }
   },
   "rule.server": {
@@ -524,6 +4852,100 @@
     "word": "video.example.com"
    }
   },
+  "send.connect": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Connect"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Подключиться"
+   }
+  },
+  "send.send": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Send"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Отправить"
+   }
+  },
+  "send.subscription": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "servers.auto": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "servers.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Германия"
+   }
+  },
   "settings.advanced": {
    "en": {
     "shape": "row",
@@ -540,6 +4962,36 @@
      72.0
     ],
     "word": "Расширенные настройки"
+   }
+  },
+  "settings.checkNow": {
+   "en": {
+    "part": [
+     229.3,
+     36.3,
+     86.7,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     80.3
+    ],
+    "word": "Check now"
+   },
+   "ru": {
+    "part": [
+     225.9,
+     36.3,
+     90.1,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     328.0,
+     80.3
+    ],
+    "word": "Проверить"
    }
   },
   "settings.connection": {
@@ -560,6 +5012,90 @@
     "word": "Подключение"
    }
   },
+  "settings.diagnostics": {
+   "en": {
+    "part": [
+     182.8,
+     8.0,
+     133.2,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Collect diagnostics"
+   },
+   "ru": {
+    "part": [
+     160.6,
+     8.0,
+     155.4,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Собрать диагностику"
+   }
+  },
+  "settings.interface": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Interface"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Интерфейс"
+   }
+  },
+  "settings.notifications": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Notifications"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Уведомления"
+   }
+  },
+  "settings.receive": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Receive from TV"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Получить с ТВ"
+   }
+  },
   "settings.routing": {
    "en": {
     "shape": "row",
@@ -576,6 +5112,94 @@
      48.0
     ],
     "word": "Маршрутизация"
+   }
+  },
+  "settings.whatsNew": {
+   "en": {
+    "part": [
+     224.4,
+     12.0,
+     91.6,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "What's new"
+   },
+   "ru": {
+    "part": [
+     225.3,
+     12.0,
+     90.7,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Что нового"
+   }
+  },
+  "share.copy": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Copy"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Копировать"
+   }
+  },
+  "share.hide": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Hide app names"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Скрыть имена приложений"
+   }
+  },
+  "share.share": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     158.0,
+     40.0
+    ],
+    "word": "Поделиться"
    }
   },
   "standard.addRule": {
@@ -930,6 +5554,478 @@
     "word": "Стандартный"
    }
   },
+  "startup.access": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "VPN access"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Доступ к VPN"
+   }
+  },
+  "startup.allowed": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Allowed"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Разрешён"
+   }
+  },
+  "startup.battery": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Battery usage"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Использование батареи"
+   }
+  },
+  "startup.launch": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Connect on launch"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Подключать при запуске"
+   }
+  },
+  "startup.start": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Start automatically"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Запускать автоматически"
+   }
+  },
+  "startup.status": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "VPN status"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Статус VPN"
+   }
+  },
+  "startup.unrestricted": {
+   "en": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Unrestricted"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Без ограничений"
+   }
+  },
+  "style.button": {
+   "en": {
+    "part": [
+     12.0,
+     48.0,
+     96.0,
+     128.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     188.0
+    ],
+    "word": "Button"
+   },
+   "ru": {
+    "part": [
+     12.0,
+     48.0,
+     96.0,
+     128.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     188.0
+    ],
+    "word": "Кнопка"
+   }
+  },
+  "style.list": {
+   "en": {
+    "part": [
+     116.0,
+     48.0,
+     96.0,
+     128.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     188.0
+    ],
+    "word": "List"
+   },
+   "ru": {
+    "part": [
+     116.0,
+     48.0,
+     96.0,
+     128.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     188.0
+    ],
+    "word": "Список"
+   }
+  },
+  "sub.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "sub.all": {
+   "en": {
+    "part": [
+     260.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     291.7,
+     40.0
+    ],
+    "word": "Choose a provider"
+   },
+   "ru": {
+    "part": [
+     260.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     291.7,
+     40.0
+    ],
+    "word": "Выбор провайдера"
+   }
+  },
+  "sub.done": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     40.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "sub.link": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "https://plus.example.com/list/8d2K"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     52.0
+    ],
+    "word": "https://plus.example.com/list/8d2K"
+   }
+  },
+  "sub.menu": {
+   "en": {
+    "end": "foot",
+    "part": [
+     16.6,
+     16.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     16.6,
+     16.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "sub.open": {
+   "en": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     340.0,
+     56.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "sub.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     276.0,
+     40.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     276.0,
+     40.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "sub.plus": {
+   "en": {
+    "end": "head",
+    "part": [
+     220.6,
+     16.1,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     360.0,
+     56.0
+    ],
+    "word": "+"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     220.6,
+     16.1,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     360.0,
+     56.0
+    ],
+    "word": "+"
+   }
+  },
+  "sub.provider": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "sub.stamp": {
+   "en": {
+    "part": [
+     55.5,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     139.0,
+     67.7
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "part": [
+     58.4,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     142.0,
+     67.7
+    ],
+    "word": "Обновить"
+   }
+  },
+  "sub.update": {
+   "en": {
+    "part": [
+     55.7,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     139.3,
+     67.7
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "part": [
+     58.7,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     142.3,
+     67.7
+    ],
+    "word": "Обновить"
+   }
+  },
+  "target.auto": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Авто"
+   }
+  },
   "target.provider": {
    "en": {
     "end": "foot",
@@ -966,6 +6062,274 @@
      56.0
     ],
     "word": "Нидерланды"
+   }
+  },
+  "tls.details": {
+   "en": {
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     152.0
+    ],
+    "word": "Details"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     4.0,
+     170.6,
+     48.0
+    ],
+    "shape": "own",
+    "size": [
+     178.7,
+     152.0
+    ],
+    "word": "Подробнее"
+   }
+  },
+  "tls.menu": {
+   "en": {
+    "end": "foot",
+    "part": [
+     16.6,
+     16.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     16.6,
+     16.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "tls.override": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     304.0,
+     52.7
+    ],
+    "word": "From the settings"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     304.0,
+     52.3
+    ],
+    "word": "Из настроек"
+   }
+  },
+  "update.install": {
+   "en": {
+    "shape": "own",
+    "size": [
+     134.0,
+     40.0
+    ],
+    "word": "Install"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     134.0,
+     40.0
+    ],
+    "word": "Установить"
+   }
+  },
+  "update.settings": {
+   "en": {
+    "shape": "own",
+    "size": [
+     134.0,
+     40.0
+    ],
+    "word": "Open settings"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     280.0,
+     40.0
+    ],
+    "word": "Открыть настройки"
+   }
+  },
+  "update.update": {
+   "en": {
+    "shape": "own",
+    "size": [
+     134.0,
+     40.0
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     134.0,
+     40.0
+    ],
+    "word": "Обновить"
+   }
+  },
+  "updates.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     276.0,
+     70.7
+    ],
+    "word": "socks5://proxy.example.org:1080"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     276.0,
+     70.7
+    ],
+    "word": "socks5://proxy.example.org:1080"
+   }
+  },
+  "updates.auto": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "updates.choose": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     276.0,
+     56.0
+    ],
+    "word": "Choose a server"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     276.0,
+     56.0
+    ],
+    "word": "Выберите сервер"
+   }
+  },
+  "updates.germany": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "updates.provider": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     328.0,
+     56.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "updates.proxy": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Through my proxy"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Через свой прокси"
+   }
+  },
+  "updates.server": {
+   "en": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Through a server"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "bare",
+    "size": [
+     328.0,
+     48.0
+    ],
+    "word": "Через сервер"
    }
   },
   "wizard.add": {
@@ -1188,6 +6552,24 @@
     "word": "games.example.com"
    }
   },
+  "wizard.network": {
+   "en": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "192.0.2.0/24"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     328.0,
+     32.0
+    ],
+    "word": "192.0.2.0/24"
+   }
+  },
   "wizard.through": {
    "en": {
     "part": [
@@ -1268,13 +6650,345 @@
   }
  },
  "tv": {
-  "dns.adguard": {
+  "about.check": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Check for updates"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Проверить обновления"
+   }
+  },
+  "about.diagnostics": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Collect diagnostics"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Собрать диагностику"
+   }
+  },
+  "add.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     36.3
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     36.3
+    ],
+    "word": "Добавить"
+   }
+  },
+  "add.file": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Import from file"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Импорт из файла"
+   }
+  },
+  "add.receive": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Receive from phone or computer"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Получить с телефона или компьютера"
+   }
+  },
+  "add.type": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Type a link"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Ввести ссылку"
+   }
+  },
+  "all.tv": {
+   "en": {
+    "end": "head",
+    "part": [
+     335.6,
+     6.4,
+     40.0,
+     40.0
+    ],
+    "shape": "row",
+    "size": [
+     382.0,
+     52.7
+    ],
+    "word": "Update all"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     335.6,
+     6.4,
+     40.0,
+     40.0
+    ],
+    "shape": "row",
+    "size": [
+     382.0,
+     52.7
+    ],
+    "word": "Обновить все"
+   }
+  },
+  "announcements.enabled": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "announcements.muted": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "centre.filter": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Provider"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Провайдер"
+   }
+  },
+  "centre.provider": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "centre.settings": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Notification settings"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Настройки уведомлений"
+   }
+  },
+  "connection.fingerprint": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "TLS fingerprint"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "TLS-отпечаток"
+   }
+  },
+  "delete.delete": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     174.0,
+     36.3
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     174.0,
+     36.3
+    ],
+    "word": "Удалить"
+   }
+  },
+  "details.update": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     101.3,
+     36.3
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     121.7,
+     36.3
+    ],
+    "word": "Обновить"
+   }
+  },
+  "diagnostics.run": {
    "en": {
     "end": "foot",
     "shape": "own",
     "size": [
      423.3,
-     40.0
+     38.3
+    ],
+    "word": "Run"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     423.3,
+     38.3
+    ],
+    "word": "Запустить"
+   }
+  },
+  "dns.adguard": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
     ],
     "word": "AdGuard"
    },
@@ -1282,10 +6996,426 @@
     "end": "foot",
     "shape": "own",
     "size": [
-     423.3,
-     40.0
+     427.3,
+     44.3
     ],
     "word": "AdGuard"
+   }
+  },
+  "empty.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     152.7,
+     38.3
+    ],
+    "word": "Add configuration"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     211.3,
+     38.3
+    ],
+    "word": "Добавить конфигурацию"
+   }
+  },
+  "fingerprint.server": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "From the server"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "От сервера"
+   }
+  },
+  "home.add": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     76.3,
+     76.3
+    ],
+    "word": "+"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     76.3,
+     76.3
+    ],
+    "word": "+"
+   }
+  },
+  "home.own": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     176.3,
+     76.3
+    ],
+    "word": "My own servers"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     176.3,
+     76.3
+    ],
+    "word": "Мои серверы"
+   }
+  },
+  "home.provider": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     176.3,
+     76.3
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     176.3,
+     76.3
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "home.server": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     103.3,
+     167.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     107.0,
+     167.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "info.card": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     329.0,
+     275.3
+    ],
+    "word": "Country"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     329.0,
+     275.3
+    ],
+    "word": "Страна"
+   }
+  },
+  "info.inspector": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Routing Inspector"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Инспектор маршрутов"
+   }
+  },
+  "info.logs": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Logs"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Логи"
+   }
+  },
+  "inspector.all": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     72.0,
+     32.0
+    ],
+    "word": "All"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     72.0,
+     32.0
+    ],
+    "word": "Все"
+   }
+  },
+  "inspector.send": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     87.0,
+     36.3
+    ],
+    "word": "Send"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     129.7,
+     36.3
+    ],
+    "word": "Отправить"
+   }
+  },
+  "inspector.start": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     134.3,
+     36.3
+    ],
+    "word": "Start recording"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     133.7,
+     36.3
+    ],
+    "word": "Начать запись"
+   }
+  },
+  "inspector.stop": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     60.3,
+     36.3
+    ],
+    "word": "Stop"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     112.7,
+     36.3
+    ],
+    "word": "Остановить"
+   }
+  },
+  "inspector.tabs": {
+   "en": {
+    "end": "head",
+    "part": [
+     144.0,
+     0.0,
+     72.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     144.0,
+     0.0,
+     72.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "interface.button": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Connect button"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Кнопка подключения"
+   }
+  },
+  "logs.info": {
+   "en": {
+    "end": "head",
+    "part": [
+     206.3,
+     6.4,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     276.7,
+     44.7
+    ],
+    "word": "Info"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     205.9,
+     6.4,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     276.7,
+     44.7
+    ],
+    "word": "Info"
+   }
+  },
+  "logs.match": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     695.3,
+     36.3
+    ],
+    "word": "shop"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     695.3,
+     36.3
+    ],
+    "word": "shop"
+   }
+  },
+  "logs.off": {
+   "en": {
+    "end": "head",
+    "part": [
+     78.3,
+     6.4,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     148.7,
+     44.7
+    ],
+    "word": "Off"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     77.9,
+     6.4,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     148.7,
+     44.7
+    ],
+    "word": "Выкл"
+   }
+  },
+  "logs.send": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     87.0,
+     36.3
+    ],
+    "word": "Send"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     129.7,
+     36.3
+    ],
+    "word": "Отправить"
    }
   },
   "mode.selected": {
@@ -1308,9 +7438,43 @@
     "word": "Только выбранное"
    }
   },
+  "nav.info": {
+   "en": {
+    "corner": 22.400000000000002,
+    "end": "head",
+    "part": [
+     57.0,
+     5.0,
+     76.8,
+     30.0
+    ],
+    "shape": "own",
+    "size": [
+     191.0,
+     40.0
+    ],
+    "word": "Info"
+   },
+   "ru": {
+    "corner": 22.400000000000002,
+    "end": "head",
+    "part": [
+     57.0,
+     5.0,
+     84.5,
+     30.0
+    ],
+    "shape": "own",
+    "size": [
+     198.7,
+     40.0
+    ],
+    "word": "Инфо"
+   }
+  },
   "nav.settings": {
    "en": {
-    "corner": 16.0,
+    "corner": 22.400000000000002,
     "end": "head",
     "part": [
      109.0,
@@ -1326,7 +7490,7 @@
     "word": "Settings"
    },
    "ru": {
-    "corner": 16.0,
+    "corner": 22.400000000000002,
     "end": "head",
     "part": [
      109.0,
@@ -1340,6 +7504,386 @@
      40.0
     ],
     "word": "Настройки"
+   }
+  },
+  "notices.announcements": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Announcements"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Объявления"
+   }
+  },
+  "notices.manual": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "App updates"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Обновления приложения"
+   }
+  },
+  "own.confirm": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     174.0,
+     36.3
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     174.0,
+     36.3
+    ],
+    "word": "Удалить"
+   }
+  },
+  "own.delete": {
+   "en": {
+    "end": "head",
+    "part": [
+     4.0,
+     100.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     136.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     4.0,
+     100.0,
+     178.4,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     186.3,
+     136.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "own.edit": {
+   "en": {
+    "end": "foot",
+    "part": [
+     4.0,
+     36.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     136.0
+    ],
+    "word": "Edit config"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     4.0,
+     36.0,
+     178.4,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     186.3,
+     136.0
+    ],
+    "word": "Изменить конфиг"
+   }
+  },
+  "own.rename": {
+   "en": {
+    "end": "foot",
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     136.0
+    ],
+    "word": "Rename"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     4.0,
+     4.0,
+     178.4,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     186.3,
+     136.0
+    ],
+    "word": "Переименовать"
+   }
+  },
+  "own.renamed": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Office"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Офис"
+   }
+  },
+  "own.save": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     256.3,
+     38.3
+    ],
+    "word": "Save"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     256.3,
+     38.3
+    ],
+    "word": "Сохранить"
+   }
+  },
+  "own.server": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "North"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Север"
+   }
+  },
+  "own.south": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "South"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Юг"
+   }
+  },
+  "provider.delete": {
+   "en": {
+    "end": "head",
+    "part": [
+     4.0,
+     36.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     72.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     4.0,
+     36.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     72.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "provider.details": {
+   "en": {
+    "end": "head",
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     72.0
+    ],
+    "word": "Details"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     72.0
+    ],
+    "word": "Подробнее"
+   }
+  },
+  "replace.code": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     233.3,
+     52.7
+    ],
+    "word": "Address"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     219.7,
+     52.7
+    ],
+    "word": "Адрес"
+   }
+  },
+  "replace.save": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     86.0,
+     36.3
+    ],
+    "word": "Save"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     128.7,
+     36.3
+    ],
+    "word": "Сохранить"
+   }
+  },
+  "report.send": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     88.7,
+     38.3
+    ],
+    "word": "Send"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     131.7,
+     38.3
+    ],
+    "word": "Отправить"
+   }
+  },
+  "request.rule": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     120.0,
+     64.7
+    ],
+    "word": "Rule"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     120.0,
+     64.7
+    ],
+    "word": "Правило"
    }
   },
   "routing.ads": {
@@ -1407,8 +7951,8 @@
     "end": "head",
     "shape": "own",
     "size": [
-     423.3,
-     48.0
+     427.3,
+     52.3
     ],
     "word": "DNS server"
    },
@@ -1416,8 +7960,8 @@
     "end": "head",
     "shape": "own",
     "size": [
-     423.3,
-     48.0
+     427.3,
+     52.3
     ],
     "word": "DNS-сервер"
    }
@@ -1427,8 +7971,8 @@
     "end": "head",
     "shape": "own",
     "size": [
-     423.3,
-     48.0
+     427.3,
+     52.3
     ],
     "word": "DNS server"
    },
@@ -1436,8 +7980,8 @@
     "end": "head",
     "shape": "own",
     "size": [
-     423.3,
-     48.0
+     427.3,
+     52.3
     ],
     "word": "DNS-сервер"
    }
@@ -1482,6 +8026,126 @@
     "word": "Раздельное туннелирование"
    }
   },
+  "send.hide": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     439.3,
+     44.3
+    ],
+    "word": "Hide app names"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     439.3,
+     44.3
+    ],
+    "word": "Скрыть имена приложений"
+   }
+  },
+  "servers.auto": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     325.3,
+     44.3
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     325.3,
+     44.3
+    ],
+    "word": "Авто"
+   }
+  },
+  "servers.server": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     371.3,
+     52.3
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     371.3,
+     52.3
+    ],
+    "word": "Германия"
+   }
+  },
+  "settings.about": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "About"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "О приложении"
+   }
+  },
+  "settings.connection": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Connection"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Подключение"
+   }
+  },
+  "settings.notifications": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Notifications"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     248.3,
+     44.3
+    ],
+    "word": "Уведомления"
+   }
+  },
   "settings.routing": {
    "en": {
     "end": "foot",
@@ -1503,6 +8167,26 @@
    }
   },
   "split.app": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Chrome"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     423.3,
+     48.0
+    ],
+    "word": "Chrome"
+   }
+  },
+  "split.before": {
    "en": {
     "end": "head",
     "shape": "row",
@@ -1562,6 +8246,166 @@
     "word": "Через VPN"
    }
   },
+  "startup.access": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     399.3,
+     52.3
+    ],
+    "word": "VPN access"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     399.3,
+     52.3
+    ],
+    "word": "Доступ к VPN"
+   }
+  },
+  "startup.allowed": {
+   "en": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     404.7,
+     57.7
+    ],
+    "word": "Allowed"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     404.7,
+     57.7
+    ],
+    "word": "Разрешён"
+   }
+  },
+  "startup.both": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     436.0,
+     104.7
+    ],
+    "word": "Start automatically"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     436.0,
+     104.7
+    ],
+    "word": "Запускать автоматически"
+   }
+  },
+  "startup.launch": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Connect on launch"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     44.3
+    ],
+    "word": "Подключать при запуске"
+   }
+  },
+  "startup.start": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Start automatically"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     427.3,
+     52.3
+    ],
+    "word": "Запускать автоматически"
+   }
+  },
+  "sub.tile": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     176.3,
+     76.3
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     176.3,
+     76.3
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "tv.add": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     78.7,
+     36.3
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     122.0,
+     36.3
+    ],
+    "word": "Добавить"
+   }
+  },
+  "tv.arrived": {
+   "en": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     122.3,
+     179.0
+    ],
+    "word": "Not connected"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "row",
+    "size": [
+     122.3,
+     179.0
+    ],
+    "word": "Не подключено"
+   }
+  },
   "tv.connected": {
    "en": {
     "end": "foot",
@@ -1602,6 +8446,26 @@
     "word": "Продолжить"
    }
   },
+  "tv.done": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     86.3,
+     36.3
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     100.7,
+     36.3
+    ],
+    "word": "Готово"
+   }
+  },
   "tv.notConnected": {
    "en": {
     "end": "foot",
@@ -1621,9 +8485,219 @@
     ],
     "word": "Не подключено"
    }
+  },
+  "tv.other": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     132.0,
+     36.3
+    ],
+    "word": "Other ways"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     168.3,
+     36.3
+    ],
+    "word": "Другие способы"
+   }
+  },
+  "tv.qr": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     175.3,
+     247.7
+    ],
+    "word": "QR code"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     164.3,
+     249.3
+    ],
+    "word": "QR-код"
+   }
+  },
+  "tv.summary": {
+   "en": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     253.7,
+     117.7
+    ],
+    "word": "Subscription added"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     253.7,
+     117.7
+    ],
+    "word": "Подписка добавлена"
+   }
+  },
+  "update.install": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     72.0,
+     36.3
+    ],
+    "word": "Install"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     111.7,
+     36.3
+    ],
+    "word": "Установить"
+   }
+  },
+  "update.settings": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     124.7,
+     36.3
+    ],
+    "word": "Open settings"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     171.3,
+     36.3
+    ],
+    "word": "Открыть настройки"
+   }
+  },
+  "update.update": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     77.3,
+     36.3
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     97.7,
+     36.3
+    ],
+    "word": "Обновить"
+   }
   }
  },
  "windows": {
+  "about.checkNow": {
+   "en": {
+    "part": [
+     546.8,
+     8.0,
+     97.2,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Check now"
+   },
+   "ru": {
+    "part": [
+     542.8,
+     8.0,
+     101.2,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Проверить"
+   }
+  },
+  "about.diagnostics": {
+   "en": {
+    "part": [
+     188.7,
+     4.0,
+     151.3,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Collect diagnostics"
+   },
+   "ru": {
+    "part": [
+     162.7,
+     4.0,
+     177.3,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Собрать диагностику"
+   }
+  },
+  "about.whatsNew": {
+   "en": {
+    "part": [
+     541.1,
+     8.0,
+     102.9,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "What's new"
+   },
+   "ru": {
+    "part": [
+     542.1,
+     8.0,
+     101.9,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Что нового"
+   }
+  },
   "add.add": {
    "en": {
     "end": "foot",
@@ -1700,11 +8774,383 @@
     "word": "Вставить"
    }
   },
+  "advanced.connection": {
+   "en": {
+    "end": "head",
+    "part": [
+     100.4,
+     0.0,
+     123.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     413.7,
+     32.0
+    ],
+    "word": "Connection"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     96.5,
+     0.0,
+     145.9,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     561.7,
+     32.0
+    ],
+    "word": "Подключение"
+   }
+  },
+  "advanced.engine": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     43.0,
+     20.0
+    ],
+    "word": "Engine"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     51.0,
+     20.0
+    ],
+    "word": "Движок"
+   }
+  },
+  "advanced.routing": {
+   "en": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     100.7,
+     32.0
+    ],
+    "word": "Routing"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     166.0,
+     32.0
+    ],
+    "word": "Маршрутизация"
+   }
+  },
+  "all.list": {
+   "en": {
+    "part": [
+     370.6,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     401.7,
+     39.0
+    ],
+    "word": "Update all"
+   },
+   "ru": {
+    "part": [
+     370.6,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     401.7,
+     39.0
+    ],
+    "word": "Обновить все"
+   }
+  },
+  "all.table": {
+   "en": {
+    "end": "head",
+    "part": [
+     578.6,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     609.7,
+     39.0
+    ],
+    "word": "Update all"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     578.6,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     609.7,
+     39.0
+    ],
+    "word": "Обновить все"
+   }
+  },
+  "announcements.enabled": {
+   "en": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "announcements.muted": {
+   "en": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "applies.all": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "All servers"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Все серверы"
+   }
+  },
+  "applies.selected": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Selected servers"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Выбранные серверы"
+   }
+  },
+  "applies.ticks": {
+   "en": {
+    "shape": "row",
+    "size": [
+     492.0,
+     96.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     492.0,
+     96.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "centre.clearAll": {
+   "en": {
+    "part": [
+     4.0,
+     36.0,
+     191.5,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     199.7,
+     72.0
+    ],
+    "word": "Clear all"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     36.0,
+     228.9,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     237.0,
+     72.0
+    ],
+    "word": "Очистить все"
+   }
+  },
+  "centre.filter": {
+   "en": {
+    "shape": "own",
+    "size": [
+     200.0,
+     32.0
+    ],
+    "word": "All providers"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     200.0,
+     32.0
+    ],
+    "word": "Все провайдеры"
+   }
+  },
+  "centre.menu": {
+   "en": {
+    "part": [
+     484.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     515.7,
+     48.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "part": [
+     484.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     515.7,
+     48.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "centre.provider": {
+   "en": {
+    "shape": "own",
+    "size": [
+     192.0,
+     32.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     192.0,
+     32.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "connection.fingerprint": {
+   "en": {
+    "shape": "own",
+    "size": [
+     200.0,
+     32.0
+    ],
+    "word": "TLS fingerprint"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     200.0,
+     32.0
+    ],
+    "word": "TLS-отпечаток"
+   }
+  },
+  "connection.hotspot": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Wi-Fi hotspot"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Точка доступа Wi-Fi"
+   }
+  },
+  "connection.ipv6": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Disable IPv6"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Отключить IPv6"
+   }
+  },
   "connection.killSwitch": {
    "en": {
     "shape": "row",
     "size": [
-     352.0,
+     656.0,
      48.0
     ],
     "word": "Kill switch"
@@ -1712,10 +9158,106 @@
    "ru": {
     "shape": "row",
     "size": [
-     352.0,
+     656.0,
      48.0
     ],
     "word": "Kill switch"
+   }
+  },
+  "connection.local": {
+   "en": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     283.3,
+     28.0
+    ],
+    "word": "Proxy"
+   },
+   "ru": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     315.7,
+     28.0
+    ],
+    "word": "Прокси"
+   }
+  },
+  "connection.systemProxy": {
+   "en": {
+    "part": [
+     176.0,
+     0.0,
+     107.2,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     283.3,
+     28.0
+    ],
+    "word": "System proxy"
+   },
+   "ru": {
+    "part": [
+     176.0,
+     0.0,
+     139.6,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     315.7,
+     28.0
+    ],
+    "word": "Системный прокси"
+   }
+  },
+  "connection.udp": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Disable UDP"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Отключить UDP"
+   }
+  },
+  "connection.updates": {
+   "en": {
+    "shape": "row",
+    "size": [
+     352.0,
+     68.0
+    ],
+    "word": "Download updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     352.0,
+     68.0
+    ],
+    "word": "Загрузка обновлений"
    }
   },
   "connection.vpn": {
@@ -1748,6 +9290,62 @@
     "word": "VPN"
    }
   },
+  "delete.delete": {
+   "en": {
+    "shape": "own",
+    "size": [
+     172.0,
+     34.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     172.0,
+     34.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "diagnostics.run": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     288.0,
+     38.0
+    ],
+    "word": "Run"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     288.0,
+     38.0
+    ],
+    "word": "Запустить"
+   }
+  },
+  "dns.add": {
+   "en": {
+    "shape": "own",
+    "size": [
+     105.3,
+     24.0
+    ],
+    "word": "Add record"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     146.3,
+     24.0
+    ],
+    "word": "Добавить запись"
+   }
+  },
   "dns.adguard": {
    "en": {
     "shape": "bare",
@@ -1764,6 +9362,60 @@
      40.0
     ],
     "word": "AdGuard"
+   }
+  },
+  "dns.fields": {
+   "en": {
+    "shape": "row",
+    "size": [
+     332.7,
+     153.7
+    ],
+    "word": "DNS through VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     332.7,
+     153.7
+    ],
+    "word": "DNS через VPN"
+   }
+  },
+  "dns.group": {
+   "en": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "DNS"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "DNS"
+   }
+  },
+  "dns.hosts": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     164.0
+    ],
+    "word": "Custom DNS records"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     164.0
+    ],
+    "word": "Свои DNS-записи"
    }
   },
   "dns.mark": {
@@ -1802,6 +9454,434 @@
     "word": "DNS-сервер"
    }
   },
+  "downloads.connection": {
+   "en": {
+    "end": "head",
+    "part": [
+     100.4,
+     0.0,
+     123.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     413.7,
+     32.0
+    ],
+    "word": "Connection"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     96.5,
+     0.0,
+     145.9,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     561.7,
+     32.0
+    ],
+    "word": "Подключение"
+   }
+  },
+  "downloads.proxy": {
+   "en": {
+    "shape": "row",
+    "size": [
+     352.0,
+     68.0
+    ],
+    "word": "Download updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     352.0,
+     68.0
+    ],
+    "word": "Загрузка обновлений"
+   }
+  },
+  "downloads.server": {
+   "en": {
+    "shape": "row",
+    "size": [
+     352.0,
+     68.0
+    ],
+    "word": "Download updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     352.0,
+     68.0
+    ],
+    "word": "Загрузка обновлений"
+   }
+  },
+  "edit.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     88.0,
+     32.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     115.0,
+     32.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "edit.save": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "Save"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "Сохранить"
+   }
+  },
+  "engine.auto": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     264.3,
+     28.0
+    ],
+    "word": "AUTO"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     264.3,
+     28.0
+    ],
+    "word": "АВТО"
+   }
+  },
+  "fingerprint.server": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     192.0,
+     32.0
+    ],
+    "word": "From the server"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     192.0,
+     32.0
+    ],
+    "word": "От сервера"
+   }
+  },
+  "general.theme": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     42.0
+    ],
+    "word": "App theme"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     42.0
+    ],
+    "word": "Тема приложения"
+   }
+  },
+  "geo.refresh": {
+   "en": {
+    "part": [
+     476.0,
+     0.0,
+     28.0,
+     28.0
+    ],
+    "shape": "bare",
+    "size": [
+     504.0,
+     28.0
+    ],
+    "word": "Geosite.dat"
+   },
+   "ru": {
+    "part": [
+     476.0,
+     0.0,
+     28.0,
+     28.0
+    ],
+    "shape": "bare",
+    "size": [
+     504.0,
+     28.0
+    ],
+    "word": "Geosite.dat"
+   }
+  },
+  "group.appliesTo": {
+   "en": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "Applies to"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "Применяется к"
+   }
+  },
+  "group.menu": {
+   "en": {
+    "part": [
+     343.0,
+     8.0,
+     32.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     383.0,
+     48.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "part": [
+     343.0,
+     8.0,
+     32.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     383.0,
+     48.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "group.move": {
+   "en": {
+    "part": [
+     12.0,
+     68.0,
+     24.0,
+     24.0
+    ],
+    "shape": "row",
+    "size": [
+     272.0,
+     112.0
+    ],
+    "word": "Work"
+   },
+   "ru": {
+    "part": [
+     12.0,
+     68.0,
+     24.0,
+     24.0
+    ],
+    "shape": "row",
+    "size": [
+     272.0,
+     112.0
+    ],
+    "word": "Работа"
+   }
+  },
+  "group.moved": {
+   "en": {
+    "shape": "row",
+    "size": [
+     272.0,
+     112.0
+    ],
+    "word": "Work"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     272.0,
+     112.0
+    ],
+    "word": "Работа"
+   }
+  },
+  "groups.default": {
+   "en": {
+    "part": [
+     183.4,
+     8.0,
+     56.6,
+     28.0
+    ],
+    "shape": "row",
+    "size": [
+     248.0,
+     44.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "part": [
+     183.4,
+     8.0,
+     56.6,
+     28.0
+    ],
+    "shape": "row",
+    "size": [
+     248.0,
+     44.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "groups.mine": {
+   "en": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "My rules"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "Мои правила"
+   }
+  },
+  "groups.routing": {
+   "en": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     100.7,
+     32.0
+    ],
+    "word": "Routing"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     166.0,
+     32.0
+    ],
+    "word": "Маршрутизация"
+   }
+  },
+  "home.bell": {
+   "en": {
+    "end": "head",
+    "part": [
+     602.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     744.0,
+     40.0
+    ],
+    "word": "Notifications"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     602.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     744.0,
+     40.0
+    ],
+    "word": "Уведомления"
+   }
+  },
+  "home.change": {
+   "en": {
+    "part": [
+     274.7,
+     12.0,
+     74.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     361.0,
+     56.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     264.7,
+     12.0,
+     84.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     361.0,
+     56.0
+    ],
+    "word": "Сменить"
+   }
+  },
   "home.connect": {
    "en": {
     "shape": "own",
@@ -1838,6 +9918,654 @@
     "word": "ОТКЛЮЧИТЬ"
    }
   },
+  "home.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     361.0,
+     56.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     361.0,
+     56.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "home.switching": {
+   "en": {
+    "shape": "row",
+    "size": [
+     68.0,
+     32.0
+    ],
+    "word": "Switching"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     101.3,
+     32.0
+    ],
+    "word": "Переключение"
+   }
+  },
+  "hotspot.band": {
+   "en": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     264.0,
+     28.0
+    ],
+    "word": "2.4 GHz"
+   },
+   "ru": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     264.0,
+     28.0
+    ],
+    "word": "2,4 ГГц"
+   }
+  },
+  "hotspot.block": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Block connections without VPN"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Блокировать подключения без VPN"
+   }
+  },
+  "hotspot.blocked": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     153.0,
+     56.0
+    ],
+    "word": "Running without internet"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     151.3,
+     56.0
+    ],
+    "word": "Работает без интернета"
+   }
+  },
+  "hotspot.close": {
+   "en": {
+    "end": "head",
+    "part": [
+     486.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     517.7,
+     40.0
+    ],
+    "word": "Share Wi-Fi"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     486.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     517.7,
+     40.0
+    ],
+    "word": "Поделиться Wi-Fi"
+   }
+  },
+  "hotspot.devices": {
+   "en": {
+    "shape": "row",
+    "size": [
+     631.0,
+     68.0
+    ],
+    "word": "Devices"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     628.7,
+     68.0
+    ],
+    "word": "Устройства"
+   }
+  },
+  "hotspot.direct": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     131.0,
+     56.0
+    ],
+    "word": "Running without VPN"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     144.3,
+     56.0
+    ],
+    "word": "Работает без VPN"
+   }
+  },
+  "hotspot.final": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     45.0,
+     16.0
+    ],
+    "word": "Running"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     49.7,
+     9.7
+    ],
+    "word": "Работает"
+   }
+  },
+  "hotspot.home": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Главная"
+   }
+  },
+  "hotspot.icon": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     104.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     200.0
+    ],
+    "word": "Wi-Fi hotspot"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     104.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     200.0
+    ],
+    "word": "Точка доступа Wi-Fi"
+   }
+  },
+  "hotspot.password": {
+   "en": {
+    "shape": "own",
+    "size": [
+     322.7,
+     261.0
+    ],
+    "word": "Password"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     322.7,
+     261.0
+    ],
+    "word": "Пароль"
+   }
+  },
+  "hotspot.running": {
+   "en": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     101.3,
+     56.0
+    ],
+    "word": "Running"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "row",
+    "size": [
+     144.3,
+     56.0
+    ],
+    "word": "Работает"
+   }
+  },
+  "hotspot.share": {
+   "en": {
+    "shape": "own",
+    "size": [
+     123.7,
+     32.0
+    ],
+    "word": "Share Wi-Fi"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     167.3,
+     32.0
+    ],
+    "word": "Поделиться Wi-Fi"
+   }
+  },
+  "info.inspector": {
+   "en": {
+    "part": [
+     81.6,
+     0.0,
+     172.8,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     254.7,
+     32.0
+    ],
+    "word": "Routing Inspector"
+   },
+   "ru": {
+    "part": [
+     81.5,
+     0.0,
+     209.7,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     291.3,
+     32.0
+    ],
+    "word": "Инспектор маршрутов"
+   }
+  },
+  "info.logs": {
+   "en": {
+    "part": [
+     0.0,
+     0.0,
+     81.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     254.7,
+     32.0
+    ],
+    "word": "Logs"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     0.0,
+     81.5,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     291.3,
+     32.0
+    ],
+    "word": "Логи"
+   }
+  },
+  "info.strip": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     688.0,
+     54.3
+    ],
+    "word": "IPv4"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     688.0,
+     54.3
+    ],
+    "word": "IPv4"
+   }
+  },
+  "info.wide": {
+   "en": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     1124.0,
+     30.3
+    ],
+    "word": "IPv6"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "own",
+    "size": [
+     1124.0,
+     30.3
+    ],
+    "word": "IPv6"
+   }
+  },
+  "inspector.clear": {
+   "en": {
+    "part": [
+     -0.7,
+     -5.0,
+     34.2,
+     20.0
+    ],
+    "shape": "own",
+    "size": [
+     33.3,
+     10.0
+    ],
+    "word": "Clear"
+   },
+   "ru": {
+    "part": [
+     -6.7,
+     -5.7,
+     28.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     14.3,
+     16.0
+    ],
+    "word": "Очистить"
+   }
+  },
+  "inspector.match": {
+   "en": {
+    "shape": "own",
+    "size": [
+     656.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     656.0,
+     32.0
+    ],
+    "word": "video.example.com"
+   }
+  },
+  "inspector.search": {
+   "en": {
+    "shape": "own",
+    "size": [
+     656.0,
+     32.0
+    ],
+    "word": "Search hosts"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     656.0,
+     32.0
+    ],
+    "word": "Поиск по хостам"
+   }
+  },
+  "inspector.share": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     28.0,
+     28.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     28.0,
+     28.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "inspector.share.hide": {
+   "en": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Hide app names"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Скрыть имена приложений"
+   }
+  },
+  "inspector.share.share": {
+   "en": {
+    "shape": "own",
+    "size": [
+     246.0,
+     32.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     246.0,
+     32.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "inspector.start": {
+   "en": {
+    "shape": "own",
+    "size": [
+     130.3,
+     32.0
+    ],
+    "word": "Start recording"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     129.7,
+     32.0
+    ],
+    "word": "Начать запись"
+   }
+  },
+  "inspector.stop": {
+   "en": {
+    "shape": "own",
+    "size": [
+     56.3,
+     32.0
+    ],
+    "word": "Stop"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     108.7,
+     32.0
+    ],
+    "word": "Остановить"
+   }
+  },
+  "inspector.tabs": {
+   "en": {
+    "part": [
+     144.0,
+     0.0,
+     72.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "part": [
+     144.0,
+     0.0,
+     72.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "killSwitch.cancel": {
+   "en": {
+    "shape": "own",
+    "size": [
+     170.0,
+     32.0
+    ],
+    "word": "Turn off"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     170.0,
+     32.0
+    ],
+    "word": "Выключить"
+   }
+  },
+  "killSwitch.download": {
+   "en": {
+    "end": "head",
+    "part": [
+     301.3,
+     17.0,
+     46.6,
+     24.0
+    ],
+    "shape": "own",
+    "size": [
+     392.0,
+     58.0
+    ],
+    "word": "Allow"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     279.3,
+     17.0,
+     84.9,
+     24.0
+    ],
+    "shape": "own",
+    "size": [
+     408.3,
+     58.0
+    ],
+    "word": "Разрешить"
+   }
+  },
   "killSwitch.keep": {
    "en": {
     "shape": "own",
@@ -1854,6 +10582,42 @@
      38.0
     ],
     "word": "Оставить"
+   }
+  },
+  "killSwitch.on": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Kill switch"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     48.0
+    ],
+    "word": "Kill switch"
+   }
+  },
+  "killSwitch.signIn": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Launch at sign-in"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Запускать при входе в систему"
    }
   },
   "killSwitch.turnOn": {
@@ -1946,6 +10710,484 @@
     "word": "Сайт"
    }
   },
+  "layout.change": {
+   "en": {
+    "part": [
+     274.7,
+     12.0,
+     74.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     361.0,
+     56.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     264.7,
+     12.0,
+     84.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     361.0,
+     56.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "layout.close": {
+   "en": {
+    "end": "head",
+    "part": [
+     486.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     517.7,
+     40.0
+    ],
+    "word": "×"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     486.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     517.7,
+     40.0
+    ],
+    "word": "×"
+   }
+  },
+  "list.play": {
+   "en": {
+    "corner": 28.0,
+    "end": "head",
+    "shape": "own",
+    "size": [
+     48.0,
+     48.0
+    ],
+    "word": "Connect"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "head",
+    "shape": "own",
+    "size": [
+     48.0,
+     48.0
+    ],
+    "word": "Подключиться"
+   }
+  },
+  "list.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     464.0,
+     48.0
+    ],
+    "word": "Netherlands"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     464.0,
+     48.0
+    ],
+    "word": "Нидерланды"
+   }
+  },
+  "list.stop": {
+   "en": {
+    "corner": 28.0,
+    "end": "head",
+    "shape": "own",
+    "size": [
+     48.0,
+     48.0
+    ],
+    "word": "Disconnect"
+   },
+   "ru": {
+    "corner": 28.0,
+    "end": "head",
+    "shape": "own",
+    "size": [
+     48.0,
+     48.0
+    ],
+    "word": "Отключиться"
+   }
+  },
+  "logs.clear": {
+   "en": {
+    "part": [
+     36.0,
+     6.0,
+     34.2,
+     20.0
+    ],
+    "shape": "own",
+    "size": [
+     82.3,
+     32.0
+    ],
+    "word": "Clear"
+   },
+   "ru": {
+    "part": [
+     36.0,
+     6.0,
+     68.2,
+     20.0
+    ],
+    "shape": "own",
+    "size": [
+     116.3,
+     32.0
+    ],
+    "word": "Очистить"
+   }
+  },
+  "logs.clearSearch": {
+   "en": {
+    "part": [
+     105.4,
+     7.5,
+     17.0,
+     17.0
+    ],
+    "shape": "own",
+    "size": [
+     134.0,
+     32.0
+    ],
+    "word": "×"
+   },
+   "ru": {
+    "part": [
+     411.3,
+     7.5,
+     17.0,
+     17.0
+    ],
+    "shape": "own",
+    "size": [
+     440.0,
+     32.0
+    ],
+    "word": "×"
+   }
+  },
+  "logs.info": {
+   "en": {
+    "part": [
+     207.9,
+     8.0,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     280.0,
+     48.0
+    ],
+    "word": "Info"
+   },
+   "ru": {
+    "part": [
+     207.5,
+     8.0,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     279.7,
+     48.0
+    ],
+    "word": "Info"
+   }
+  },
+  "logs.match": {
+   "en": {
+    "shape": "own",
+    "size": [
+     656.0,
+     32.0
+    ],
+    "word": "shop"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     656.0,
+     32.0
+    ],
+    "word": "shop"
+   }
+  },
+  "logs.message": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     20.0
+    ],
+    "word": "shop"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     20.0
+    ],
+    "word": "shop"
+   }
+  },
+  "logs.off": {
+   "en": {
+    "part": [
+     79.9,
+     8.0,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     152.0,
+     48.0
+    ],
+    "word": "Off"
+   },
+   "ru": {
+    "part": [
+     79.5,
+     8.0,
+     64.0,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     151.7,
+     48.0
+    ],
+    "word": "Выкл"
+   }
+  },
+  "logs.pause": {
+   "en": {
+    "shape": "own",
+    "size": [
+     14.0,
+     16.0
+    ],
+    "word": "Pause"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     14.0,
+     16.0
+    ],
+    "word": "Пауза"
+   }
+  },
+  "logs.resume": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     28.0,
+     28.0
+    ],
+    "word": "Resume"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     28.0,
+     28.0
+    ],
+    "word": "Продолжить"
+   }
+  },
+  "logs.search": {
+   "en": {
+    "shape": "own",
+    "size": [
+     134.0,
+     32.0
+    ],
+    "word": "Search logs"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     440.0,
+     32.0
+    ],
+    "word": "Поиск по логам"
+   }
+  },
+  "logs.share": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     28.0,
+     28.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     28.0,
+     28.0
+    ],
+    "word": "Поделиться"
+   }
+  },
+  "menu.export": {
+   "en": {
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     40.0
+    ],
+    "word": "Export"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     40.0
+    ],
+    "word": "Экспорт"
+   }
+  },
+  "nav.home": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Главная"
+   }
+  },
+  "nav.info": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     56.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Info"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     56.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Инфо"
+   }
+  },
+  "nav.listHome": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Главная"
+   }
+  },
   "nav.settings": {
    "en": {
     "end": "head",
@@ -1978,11 +11220,1247 @@
     "word": "Настройки"
    }
   },
+  "notices.announcements": {
+   "en": {
+    "end": "foot",
+    "part": [
+     0.0,
+     64.3,
+     656.0,
+     48.0
+    ],
+    "shape": "own headed",
+    "size": [
+     656.0,
+     112.3
+    ],
+    "word": "Announcements"
+   },
+   "ru": {
+    "end": "foot",
+    "part": [
+     0.0,
+     64.3,
+     656.0,
+     48.0
+    ],
+    "shape": "own headed",
+    "size": [
+     656.0,
+     112.3
+    ],
+    "word": "Объявления"
+   }
+  },
+  "notices.manual": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "App updates"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Обновления приложения"
+   }
+  },
+  "own.add": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "own.confirm": {
+   "en": {
+    "shape": "own",
+    "size": [
+     172.0,
+     34.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     172.0,
+     34.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "own.delete": {
+   "en": {
+    "part": [
+     2.6,
+     125.4,
+     110.1,
+     20.5
+    ],
+    "shape": "own",
+    "size": [
+     115.3,
+     148.3
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "part": [
+     2.6,
+     125.4,
+     137.4,
+     20.5
+    ],
+    "shape": "own",
+    "size": [
+     142.7,
+     148.3
+    ],
+    "word": "Удалить"
+   }
+  },
+  "own.edit": {
+   "en": {
+    "part": [
+     2.6,
+     64.0,
+     110.1,
+     20.5
+    ],
+    "shape": "own",
+    "size": [
+     115.3,
+     148.3
+    ],
+    "word": "Edit config"
+   },
+   "ru": {
+    "part": [
+     2.6,
+     64.0,
+     137.4,
+     20.5
+    ],
+    "shape": "own",
+    "size": [
+     142.7,
+     148.3
+    ],
+    "word": "Изменить конфиг"
+   }
+  },
+  "own.links": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     132.0
+    ],
+    "word": "My own servers"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     152.0
+    ],
+    "word": "Мои серверы"
+   }
+  },
+  "own.name": {
+   "en": {
+    "shape": "own",
+    "size": [
+     300.0,
+     32.0
+    ],
+    "word": "Office"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     300.0,
+     32.0
+    ],
+    "word": "Офис"
+   }
+  },
+  "own.open": {
+   "en": {
+    "part": [
+     265.7,
+     12.0,
+     74.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     352.0,
+     56.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     255.7,
+     12.0,
+     84.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     352.0,
+     56.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "own.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     88.0,
+     32.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     115.0,
+     32.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "own.plus": {
+   "en": {
+    "end": "head",
+    "part": [
+     262.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     440.0,
+     40.0
+    ],
+    "word": "+"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     262.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     440.0,
+     40.0
+    ],
+    "word": "+"
+   }
+  },
+  "own.rename": {
+   "en": {
+    "part": [
+     2.6,
+     43.5,
+     110.1,
+     20.5
+    ],
+    "shape": "own",
+    "size": [
+     115.3,
+     148.3
+    ],
+    "word": "Rename"
+   },
+   "ru": {
+    "part": [
+     2.6,
+     43.5,
+     137.4,
+     20.5
+    ],
+    "shape": "own",
+    "size": [
+     142.7,
+     148.3
+    ],
+    "word": "Переименовать"
+   }
+  },
+  "own.row.delete": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "South"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Юг"
+   }
+  },
+  "own.row.edit": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Office"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Офис"
+   }
+  },
+  "own.row.rename": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "North"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Север"
+   }
+  },
+  "picker.app": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "GameLauncher.exe"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "GameLauncher.exe"
+   }
+  },
+  "picker.running": {
+   "en": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Running"
+   },
+   "ru": {
+    "part": [
+     120.3,
+     0.0,
+     103.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Запущенные"
+   }
+  },
+  "preview.dns": {
+   "en": {
+    "shape": "row",
+    "size": [
+     520.0,
+     116.0
+    ],
+    "word": "DNS"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     520.0,
+     116.0
+    ],
+    "word": "DNS"
+   }
+  },
+  "preview.else": {
+   "en": {
+    "shape": "row",
+    "size": [
+     520.0,
+     36.0
+    ],
+    "word": "Everything else"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     520.0,
+     36.0
+    ],
+    "word": "Всё остальное"
+   }
+  },
+  "preview.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     56.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     56.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "profile.again": {
+   "en": {
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "New group"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "Новая группа"
+   }
+  },
+  "profile.applies": {
+   "en": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "Applies to"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "Применяется к"
+   }
+  },
+  "profile.copied": {
+   "en": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "Office"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "Офис"
+   }
+  },
+  "profile.copy": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Copy rules from another group"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Копировать правила из другой группы"
+   }
+  },
+  "profile.copy.create": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     504.0,
+     32.0
+    ],
+    "word": "Create"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     504.0,
+     32.0
+    ],
+    "word": "Создать"
+   }
+  },
+  "profile.copy.name": {
+   "en": {
+    "part": [
+     0.0,
+     23.0,
+     504.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     504.0,
+     55.0
+    ],
+    "word": "Name"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     23.0,
+     504.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     504.0,
+     55.0
+    ],
+    "word": "Название"
+   }
+  },
+  "profile.file": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Import from file"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Импорт из файла"
+   }
+  },
+  "profile.file.create": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     504.0,
+     32.0
+    ],
+    "word": "Create"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     504.0,
+     32.0
+    ],
+    "word": "Создать"
+   }
+  },
+  "profile.file.name": {
+   "en": {
+    "part": [
+     0.0,
+     23.0,
+     504.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     504.0,
+     55.0
+    ],
+    "word": "Name"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     23.0,
+     504.0,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     504.0,
+     55.0
+    ],
+    "word": "Название"
+   }
+  },
+  "profile.files": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     100.0
+    ],
+    "word": "Geo files"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     100.0
+    ],
+    "word": "Geo-файлы"
+   }
+  },
+  "profile.geo": {
+   "en": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "Geo files"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     367.0,
+     40.0
+    ],
+    "word": "Geo-файлы"
+   }
+  },
+  "profile.imported": {
+   "en": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     256.0,
+     48.0
+    ],
+    "word": "Дом"
+   }
+  },
+  "profile.link": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Import from link"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Импорт по ссылке"
+   }
+  },
+  "profile.refresh": {
+   "en": {
+    "part": [
+     476.0,
+     0.0,
+     28.0,
+     28.0
+    ],
+    "shape": "bare",
+    "size": [
+     504.0,
+     28.0
+    ],
+    "word": "Geosite.dat"
+   },
+   "ru": {
+    "part": [
+     476.0,
+     0.0,
+     28.0,
+     28.0
+    ],
+    "shape": "bare",
+    "size": [
+     504.0,
+     28.0
+    ],
+    "word": "Geosite.dat"
+   }
+  },
+  "profile.source": {
+   "en": {
+    "shape": "own",
+    "size": [
+     464.0,
+     32.0
+    ],
+    "word": "My rules"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     464.0,
+     32.0
+    ],
+    "word": "Мои правила"
+   }
+  },
+  "provider.delete": {
+   "en": {
+    "part": [
+     4.0,
+     68.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     104.0
+    ],
+    "word": "Delete"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     68.0,
+     170.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     178.7,
+     104.0
+    ],
+    "word": "Удалить"
+   }
+  },
+  "providers.own": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "My own servers"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Мои серверы"
+   }
+  },
+  "providers.provider": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "proxy.copyUrl": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     32.0
+    ],
+    "word": "Copy as URL"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     32.0
+    ],
+    "word": "Скопировать как URL"
+   }
+  },
+  "proxy.home": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Home"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     8.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Главная"
+   }
+  },
+  "proxy.port": {
+   "en": {
+    "shape": "own",
+    "size": [
+     96.0,
+     32.0
+    ],
+    "word": "10808"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     96.0,
+     32.0
+    ],
+    "word": "10808"
+   }
+  },
+  "proxy.portResult": {
+   "en": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10809"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10809"
+   }
+  },
+  "proxy.running": {
+   "en": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10808"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10808"
+   }
+  },
+  "proxy.start": {
+   "en": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "CONNECT"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     138.3,
+     157.3
+    ],
+    "word": "ПОДКЛЮЧИТЬ"
+   }
+  },
+  "proxy.system": {
+   "en": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10808"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     106.3,
+     8.7
+    ],
+    "word": "127.0.0.1:10808"
+   }
+  },
+  "record.close": {
+   "en": {
+    "end": "head",
+    "part": [
+     478.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "bare",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "×"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     478.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "bare",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "×"
+   }
+  },
+  "report.save": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     141.0,
+     38.0
+    ],
+    "word": "Save"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     141.0,
+     38.0
+    ],
+    "word": "Сохранить"
+   }
+  },
+  "request.rule": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     20.0
+    ],
+    "word": "Rule"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     504.0,
+     20.0
+    ],
+    "word": "Правило"
+   }
+  },
+  "route.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "route.chain": {
+   "en": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     312.0,
+     28.0
+    ],
+    "word": "Chain"
+   },
+   "ru": {
+    "part": [
+     88.0,
+     0.0,
+     88.0,
+     28.0
+    ],
+    "shape": "own",
+    "size": [
+     312.0,
+     28.0
+    ],
+    "word": "Цепочка"
+   }
+  },
+  "route.done": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "route.line1": {
+   "en": {
+    "part": [
+     213.7,
+     26.0,
+     50.3,
+     20.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     72.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     203.7,
+     26.0,
+     60.3,
+     20.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     72.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "route.line2": {
+   "en": {
+    "part": [
+     213.7,
+     26.0,
+     50.3,
+     20.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     72.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     203.7,
+     26.0,
+     60.3,
+     20.0
+    ],
+    "shape": "row",
+    "size": [
+     328.0,
+     72.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "route.provider1": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "route.provider2": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "route.server1": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "route.server2": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Netherlands"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Нидерланды"
+   }
+  },
   "routing.addRule": {
    "en": {
     "shape": "own",
     "size": [
-     319.0,
+     367.0,
      32.0
     ],
     "word": "Add rule"
@@ -1990,10 +12468,130 @@
    "ru": {
     "shape": "own",
     "size": [
-     319.0,
+     367.0,
      32.0
     ],
     "word": "Добавить правило"
+   }
+  },
+  "routing.adsList": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   }
+  },
+  "routing.catalog": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "proxy"
+   }
+  },
+  "routing.catchAllDirect": {
+   "en": {
+    "part": [
+     127.1,
+     8.0,
+     56.3,
+     28.0
+    ],
+    "shape": "row",
+    "size": [
+     248.0,
+     44.0
+    ],
+    "word": "direct"
+   },
+   "ru": {
+    "part": [
+     127.1,
+     8.0,
+     56.3,
+     28.0
+    ],
+    "shape": "row",
+    "size": [
+     248.0,
+     44.0
+    ],
+    "word": "direct"
+   }
+  },
+  "routing.chainRule": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     52.0
+    ],
+    "word": "portal.example.org"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     52.0
+    ],
+    "word": "portal.example.org"
+   }
+  },
+  "routing.germany": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "direct"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "direct"
+   }
+  },
+  "routing.library": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "direct"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "direct"
    }
   },
   "routing.myRules": {
@@ -2014,20 +12612,128 @@
     "word": "Мои правила"
    }
   },
+  "routing.newGroup": {
+   "en": {
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "New group"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "Новая группа"
+   }
+  },
+  "routing.pattern": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   }
+  },
+  "routing.playtest": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   }
+  },
+  "routing.preview": {
+   "en": {
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "See what applies to a server"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     256.0,
+     32.0
+    ],
+    "word": "Что применяется к серверу"
+   }
+  },
+  "routing.process": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "reject"
+   }
+  },
+  "routing.range": {
+   "en": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "proxy"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     279.0,
+     40.0
+    ],
+    "word": "proxy"
+   }
+  },
   "routing.rule": {
    "en": {
     "shape": "row",
     "size": [
-     383.0,
-     32.0
+     279.0,
+     40.0
     ],
     "word": "video.example.com"
    },
    "ru": {
     "shape": "row",
     "size": [
-     383.0,
-     32.0
+     279.0,
+     40.0
     ],
     "word": "video.example.com"
    }
@@ -2037,7 +12743,7 @@
     "end": "foot",
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      32.0
     ],
     "word": "Add"
@@ -2046,17 +12752,237 @@
     "end": "foot",
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      32.0
     ],
     "word": "Добавить"
+   }
+  },
+  "rule.adsList": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "category-ads-all"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "category-ads-all"
+   }
+  },
+  "rule.adsList.action": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     52.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     155.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     312.0,
+     89.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "rule.adsList.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.adsList.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     75.3,
+     32.0
+    ],
+    "word": "geosite"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     75.3,
+     32.0
+    ],
+    "word": "geosite"
+   }
+  },
+  "rule.blockProcess": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     52.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     166.0,
+     55.3
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     102.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     259.7,
+     56.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "rule.catalog": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "catalog.library.example.org"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "catalog.library.example.org"
+   }
+  },
+  "rule.catalog.action": {
+   "en": {
+    "part": [
+     109.1,
+     23.3,
+     56.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Proxy"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     57.0,
+     155.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     312.0,
+     89.0
+    ],
+    "word": "Прокси"
+   }
+  },
+  "rule.catalog.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.catalog.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     45.0,
+     32.0
+    ],
+    "word": "full"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     45.0,
+     32.0
+    ],
+    "word": "full"
+   }
+  },
+  "rule.choose": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     34.0
+    ],
+    "word": "Choose processes"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     34.0
+    ],
+    "word": "Выбор процессов"
    }
   },
   "rule.chooseServer": {
    "en": {
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      42.0
     ],
     "word": "Choose a server"
@@ -2064,7 +12990,7 @@
    "ru": {
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      42.0
     ],
     "word": "Выберите сервер"
@@ -2088,6 +13014,474 @@
     "word": "domain"
    }
   },
+  "rule.germany": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "de"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "de"
+   }
+  },
+  "rule.germany.action": {
+   "en": {
+    "part": [
+     52.6,
+     23.3,
+     56.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Direct"
+   },
+   "ru": {
+    "part": [
+     156.5,
+     24.0,
+     155.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     312.0,
+     89.0
+    ],
+    "word": "Напрямую"
+   }
+  },
+  "rule.germany.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.germany.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     61.3,
+     32.0
+    ],
+    "word": "geoip"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     61.3,
+     32.0
+    ],
+    "word": "geoip"
+   }
+  },
+  "rule.library": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "library.example.org"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "library.example.org"
+   }
+  },
+  "rule.library.action": {
+   "en": {
+    "part": [
+     52.6,
+     23.3,
+     56.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Direct"
+   },
+   "ru": {
+    "part": [
+     156.5,
+     24.0,
+     155.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     312.0,
+     89.0
+    ],
+    "word": "Напрямую"
+   }
+  },
+  "rule.library.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.pattern": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "^track[0-9]+\\.example\\.org$"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "^track[0-9]+\\.example\\.org$"
+   }
+  },
+  "rule.pattern.action": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     52.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     155.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     312.0,
+     89.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "rule.pattern.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.pattern.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     73.3,
+     32.0
+    ],
+    "word": "regexp"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     73.3,
+     32.0
+    ],
+    "word": "regexp"
+   }
+  },
+  "rule.playtest": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "playtest"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "playtest"
+   }
+  },
+  "rule.playtest.action": {
+   "en": {
+    "part": [
+     0.0,
+     23.3,
+     52.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Block"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     24.0,
+     155.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     312.0,
+     89.0
+    ],
+    "word": "Блокировка"
+   }
+  },
+  "rule.playtest.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.playtest.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     84.3,
+     32.0
+    ],
+    "word": "keyword"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     84.3,
+     32.0
+    ],
+    "word": "keyword"
+   }
+  },
+  "rule.portal": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "portal.example.org"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "portal.example.org"
+   }
+  },
+  "rule.process": {
+   "en": {
+    "shape": "own",
+    "size": [
+     80.3,
+     32.0
+    ],
+    "word": "process"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     80.3,
+     32.0
+    ],
+    "word": "process"
+   }
+  },
+  "rule.process.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.range": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "198.51.100.0/24"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "198.51.100.0/24"
+   }
+  },
+  "rule.range.action": {
+   "en": {
+    "part": [
+     109.1,
+     23.3,
+     56.6,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     229.0,
+     55.3
+    ],
+    "word": "Proxy"
+   },
+   "ru": {
+    "part": [
+     0.0,
+     57.0,
+     155.5,
+     32.0
+    ],
+    "shape": "own headed",
+    "size": [
+     312.0,
+     89.0
+    ],
+    "word": "Прокси"
+   }
+  },
+  "rule.range.add": {
+   "en": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "end": "foot",
+    "shape": "own",
+    "size": [
+     312.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "rule.range.type": {
+   "en": {
+    "shape": "own",
+    "size": [
+     68.3,
+     32.0
+    ],
+    "word": "ip/cidr"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     68.3,
+     32.0
+    ],
+    "word": "ip/cidr"
+   }
+  },
   "rule.server": {
    "en": {
     "part": [
@@ -2105,15 +13499,15 @@
    },
    "ru": {
     "part": [
-     259.6,
-     24.0,
-     66.1,
+     156.5,
+     57.0,
+     155.5,
      32.0
     ],
     "shape": "own headed",
     "size": [
-     326.0,
-     56.0
+     312.0,
+     89.0
     ],
     "word": "Сервер"
    }
@@ -2122,7 +13516,7 @@
    "en": {
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      32.0
     ],
     "word": "video.example.com"
@@ -2130,10 +13524,240 @@
    "ru": {
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      32.0
     ],
     "word": "video.example.com"
+   }
+  },
+  "send.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     55.0
+    ],
+    "word": "Address"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     55.0
+    ],
+    "word": "Адрес"
+   }
+  },
+  "send.code": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     55.0
+    ],
+    "word": "Code"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     55.0
+    ],
+    "word": "Код"
+   }
+  },
+  "send.command": {
+   "en": {
+    "part": [
+     4.0,
+     36.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     104.0
+    ],
+    "word": "Send to TV"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     36.0,
+     170.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     178.7,
+     104.0
+    ],
+    "word": "Отправить на ТВ"
+   }
+  },
+  "send.connect": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Connect"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Подключиться"
+   }
+  },
+  "send.menu": {
+   "en": {
+    "part": [
+     16.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     48.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "part": [
+     16.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     48.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "send.open": {
+   "en": {
+    "part": [
+     201.7,
+     12.0,
+     74.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     56.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     191.7,
+     12.0,
+     84.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     288.0,
+     56.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "send.send": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Send"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "Отправить"
+   }
+  },
+  "servers.auto": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "servers.server": {
+   "en": {
+    "shape": "own",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "settings.about": {
+   "en": {
+    "end": "head",
+    "part": [
+     108.6,
+     8.0,
+     88.9,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     205.7,
+     48.0
+    ],
+    "word": "About"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     173.9,
+     8.0,
+     153.3,
+     32.0
+    ],
+    "shape": "row",
+    "size": [
+     335.3,
+     48.0
+    ],
+    "word": "О приложении"
    }
   },
   "settings.advanced": {
@@ -2248,6 +13872,60 @@
      32.0
     ],
     "word": "Маршрутизация"
+   }
+  },
+  "share.copy": {
+   "en": {
+    "shape": "own",
+    "size": [
+     246.0,
+     32.0
+    ],
+    "word": "Copy"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     246.0,
+     32.0
+    ],
+    "word": "Копировать"
+   }
+  },
+  "share.hide": {
+   "en": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Hide app names"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     504.0,
+     40.0
+    ],
+    "word": "Скрыть имена приложений"
+   }
+  },
+  "share.share": {
+   "en": {
+    "shape": "own",
+    "size": [
+     246.0,
+     32.0
+    ],
+    "word": "Share"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     246.0,
+     32.0
+    ],
+    "word": "Поделиться"
    }
   },
   "standard.addRule": {
@@ -2598,11 +14276,383 @@
     "word": "Стандартный"
    }
   },
-  "target.provider": {
+  "startup.connected": {
+   "en": {
+    "shape": "row",
+    "size": [
+     74.0,
+     32.0
+    ],
+    "word": "Connected"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     87.7,
+     32.0
+    ],
+    "word": "Подключено"
+   }
+  },
+  "startup.launch": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Connect on launch"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Подключать при запуске"
+   }
+  },
+  "startup.signIn": {
+   "en": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Launch at sign-in"
+   },
+   "ru": {
+    "shape": "row",
+    "size": [
+     656.0,
+     40.0
+    ],
+    "word": "Запускать при входе в систему"
+   }
+  },
+  "style.button": {
+   "en": {
+    "part": [
+     12.0,
+     48.0,
+     96.0,
+     96.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     156.0
+    ],
+    "word": "Button"
+   },
+   "ru": {
+    "part": [
+     12.0,
+     48.0,
+     96.0,
+     96.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     156.0
+    ],
+    "word": "Кнопка"
+   }
+  },
+  "style.list": {
+   "en": {
+    "part": [
+     120.0,
+     48.0,
+     96.0,
+     96.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     156.0
+    ],
+    "word": "List"
+   },
+   "ru": {
+    "part": [
+     120.0,
+     48.0,
+     96.0,
+     96.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     156.0
+    ],
+    "word": "Список"
+   }
+  },
+  "style.table": {
+   "en": {
+    "part": [
+     228.0,
+     48.0,
+     96.0,
+     96.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     156.0
+    ],
+    "word": "Table"
+   },
+   "ru": {
+    "part": [
+     228.0,
+     48.0,
+     96.0,
+     96.0
+    ],
+    "shape": "row",
+    "size": [
+     656.0,
+     156.0
+    ],
+    "word": "Таблица"
+   }
+  },
+  "sub.add": {
    "en": {
     "shape": "own",
     "size": [
-     344.0,
+     352.0,
+     32.0
+    ],
+    "word": "Add"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "Добавить"
+   }
+  },
+  "sub.all": {
+   "en": {
+    "end": "head",
+    "part": [
+     262.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     293.7,
+     40.0
+    ],
+    "word": "Choose a provider"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     262.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     293.7,
+     40.0
+    ],
+    "word": "Выбор провайдера"
+   }
+  },
+  "sub.close": {
+   "en": {
+    "end": "head",
+    "part": [
+     298.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     329.7,
+     40.0
+    ],
+    "word": "×"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     298.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     329.7,
+     40.0
+    ],
+    "word": "×"
+   }
+  },
+  "sub.done": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "Done"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "Готово"
+   }
+  },
+  "sub.link": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "https://plus.example.com/list/8d2K"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     32.0
+    ],
+    "word": "https://plus.example.com/list/8d2K"
+   }
+  },
+  "sub.menu": {
+   "en": {
+    "part": [
+     16.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "part": [
+     16.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "sub.open": {
+   "en": {
+    "part": [
+     265.7,
+     12.0,
+     74.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     352.0,
+     56.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     255.7,
+     12.0,
+     84.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     352.0,
+     56.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "sub.paste": {
+   "en": {
+    "shape": "own",
+    "size": [
+     88.0,
+     32.0
+    ],
+    "word": "Paste"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     115.0,
+     32.0
+    ],
+    "word": "Вставить"
+   }
+  },
+  "sub.plus": {
+   "en": {
+    "end": "head",
+    "part": [
+     262.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     440.0,
+     40.0
+    ],
+    "word": "+"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     262.6,
+     8.6,
+     22.7,
+     22.7
+    ],
+    "shape": "flush",
+    "size": [
+     440.0,
+     40.0
+    ],
+    "word": "+"
+   }
+  },
+  "sub.provider": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
      48.0
     ],
     "word": "Example VPN"
@@ -2610,7 +14660,193 @@
    "ru": {
     "shape": "own",
     "size": [
-     344.0,
+     352.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "sub.stamp": {
+   "en": {
+    "part": [
+     61.5,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     139.0,
+     65.7
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "part": [
+     64.4,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     142.0,
+     65.7
+    ],
+    "word": "Обновить"
+   }
+  },
+  "sub.update": {
+   "en": {
+    "part": [
+     61.7,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     139.3,
+     65.7
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "part": [
+     64.7,
+     8.0,
+     22.7,
+     22.7
+    ],
+    "shape": "row",
+    "size": [
+     142.3,
+     65.7
+    ],
+    "word": "Обновить"
+   }
+  },
+  "table.connect": {
+   "en": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     97.3,
+     130.7
+    ],
+    "word": "CONNECT"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     97.3,
+     130.7
+    ],
+    "word": "ПОДКЛЮЧИТЬ"
+   }
+  },
+  "table.disconnect": {
+   "en": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     97.3,
+     130.7
+    ],
+    "word": "DISCONNECT"
+   },
+   "ru": {
+    "end": "head",
+    "shape": "bare",
+    "size": [
+     97.3,
+     130.7
+    ],
+    "word": "ОТКЛЮЧИТЬ"
+   }
+  },
+  "table.server": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     164.0,
+     20.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     164.0,
+     20.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "table.settings": {
+   "en": {
+    "end": "head",
+    "part": [
+     8.0,
+     104.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Settings"
+   },
+   "ru": {
+    "end": "head",
+    "part": [
+     8.0,
+     104.0,
+     40.0,
+     40.0
+    ],
+    "shape": "flush",
+    "size": [
+     56.0,
+     152.0
+    ],
+    "word": "Настройки"
+   }
+  },
+  "target.auto": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     40.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
+     40.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "target.provider": {
+   "en": {
+    "shape": "own",
+    "size": [
+     312.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     312.0,
      48.0
     ],
     "word": "Example VPN"
@@ -2620,7 +14856,7 @@
    "en": {
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      48.0
     ],
     "word": "Netherlands"
@@ -2628,10 +14864,244 @@
    "ru": {
     "shape": "own",
     "size": [
-     344.0,
+     312.0,
      48.0
     ],
     "word": "Нидерланды"
+   }
+  },
+  "tls.details": {
+   "en": {
+    "part": [
+     4.0,
+     4.0,
+     152.0,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     160.0,
+     104.0
+    ],
+    "word": "Details"
+   },
+   "ru": {
+    "part": [
+     4.0,
+     4.0,
+     170.6,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     178.7,
+     104.0
+    ],
+    "word": "Подробнее"
+   }
+  },
+  "tls.menu": {
+   "en": {
+    "part": [
+     16.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "⋮"
+   },
+   "ru": {
+    "part": [
+     16.6,
+     12.6,
+     22.7,
+     22.7
+    ],
+    "shape": "own",
+    "size": [
+     504.0,
+     48.0
+    ],
+    "word": "⋮"
+   }
+  },
+  "tls.override": {
+   "en": {
+    "shape": "own",
+    "size": [
+     480.0,
+     52.7
+    ],
+    "word": "From the settings"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     480.0,
+     52.3
+    ],
+    "word": "Из настроек"
+   }
+  },
+  "update.update": {
+   "en": {
+    "shape": "own",
+    "size": [
+     170.0,
+     32.0
+    ],
+    "word": "Update"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     170.0,
+     32.0
+    ],
+    "word": "Обновить"
+   }
+  },
+  "updates.address": {
+   "en": {
+    "shape": "own",
+    "size": [
+     300.0,
+     50.7
+    ],
+    "word": "socks5://proxy.example.org:1080"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     300.0,
+     50.7
+    ],
+    "word": "socks5://proxy.example.org:1080"
+   }
+  },
+  "updates.auto": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Auto"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Авто"
+   }
+  },
+  "updates.choose": {
+   "en": {
+    "part": [
+     213.7,
+     12.0,
+     74.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     300.0,
+     56.0
+    ],
+    "word": "Change"
+   },
+   "ru": {
+    "part": [
+     203.7,
+     12.0,
+     84.3,
+     32.0
+    ],
+    "shape": "own",
+    "size": [
+     300.0,
+     56.0
+    ],
+    "word": "Сменить"
+   }
+  },
+  "updates.germany": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Germany"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Германия"
+   }
+  },
+  "updates.provider": {
+   "en": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     352.0,
+     48.0
+    ],
+    "word": "Example VPN"
+   }
+  },
+  "updates.proxy": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Through my proxy"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Через свой прокси"
+   }
+  },
+  "updates.server": {
+   "en": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Through a server"
+   },
+   "ru": {
+    "shape": "bare",
+    "size": [
+     352.0,
+     40.0
+    ],
+    "word": "Через сервер"
    }
   },
   "wizard.add": {
@@ -2856,6 +15326,24 @@
      32.0
     ],
     "word": "games.example.com"
+   }
+  },
+  "wizard.network": {
+   "en": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "192.0.2.0/24"
+   },
+   "ru": {
+    "shape": "own",
+    "size": [
+     288.0,
+     32.0
+    ],
+    "word": "192.0.2.0/24"
    }
   },
   "wizard.through": {

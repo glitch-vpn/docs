@@ -5,38 +5,55 @@ hide:
 
 # Download subscriptions and geo files through a proxy or server
 
-If your network blocks the provider’s address, send downloads through a proxy or server. If that fails, Glitch won’t switch to a direct connection.
+If your network blocks your provider’s address, Glitch can download updates through a server you’ve already added or a proxy you have access to. If the download fails, Glitch won’t retry it directly.
 
 === "Android"
 
+    <!-- film downloads -->
+
+    ### Turn on advanced settings
+
     Open **Settings** and turn on **Advanced settings**.
 
-    ### Choose a path
+    ### Choose a server or proxy
 
-    Open **Connection** › **Download updates**. Choose **Through a server**, open the server selector and pick a provider and a working server. You can use that provider’s **Auto**.
+    Go to **Connection** › **Download updates**. To use a server you’ve added to Glitch, tap **Through a server**. Tap **Choose a server** or the name of the current server. Open your provider’s list and pick a server, or tap **Auto** to let Glitch pick one from that list.
 
-    Already have a proxy? Choose **Through my proxy** and enter its address with protocol and port, for example `socks5://proxy.example.org:1080`. Use your own address. HTTP and HTTPS also work.
+    If you have a proxy address, tap **Through my proxy** instead. Include the protocol and port, as in `socks5://proxy.example.org:1080`. Addresses starting with `http://` or `https://` also work.
 
     ### Retry the download
 
-    Close the panel. [Update the subscription](subscriptions.md) or [refresh the geo file](profiles.md). Check its date. To undo, select **Direct** in the same menu.
+    Close the panel and check that your choice appears next to **Download updates**. [Update your subscription](subscriptions.md) or [download a geo file](profiles.md#geo-files). Look for the last update time above the subscription’s server list or the date and size next to the file.
+
+    <!-- /film -->
 
 === "Windows"
 
+    <!-- film downloads-windows -->
+
+    ### Turn on advanced settings
+
     Open **Settings** › **General** and turn on **Advanced settings**.
 
-    ### Choose a path
+    ### Choose a server or proxy
 
-    Open **Connection** › **Download updates**. Choose **Through a server**, open the server selector and pick a provider and a working server. You can use that provider’s **Auto**.
+    Go to **Connection** › **Download updates**. To use a server you’ve added to Glitch, click **Through a server**. Click **Change** next to the server field. Open your provider’s list and pick a server, or click **Auto** to let Glitch pick one from that list.
 
-    Already have a proxy? Choose **Through my proxy** and enter its address with protocol and port, for example `socks5://proxy.example.org:1080`. Use your own address. HTTP and HTTPS also work.
+    If you have a proxy address, click **Through my proxy** instead. Include the protocol and port, as in `socks5://proxy.example.org:1080`. Addresses starting with `http://` or `https://` also work.
 
     ### Retry the download
 
-    Close the panel. [Update the subscription](subscriptions.md) or [refresh the geo file](profiles.md). Check its date. To undo, select **Direct** in the same menu.
+    Close the panel and check that your choice appears next to **Download updates**. [Update your subscription](subscriptions.md) or [download a geo file](profiles.md#geo-files). Look for the last update time above the subscription’s server list or the date and size next to the file.
+
+    <!-- /film -->
 
 ??? question "Which downloads use this setting?"
-    A proxy or server you select here handles all subscriptions, routing profiles and geo files. The choice stays in effect when you turn off **Advanced settings**. A [one-time download past the Windows Kill switch](kill-switch.md#download) goes directly. [App updates](install.md) have a separate check.
+    Glitch uses your choice for all subscriptions, routing profiles and geo files, even if you turn off **Advanced settings**. On Windows, if you [allow a one-time download with Kill switch on](kill-switch.md#download), that download goes directly. Glitch checks for [app updates](install.md) separately.
 
-??? question "What happens with Direct?"
-    With **Direct** selected, Glitch can retry an incomplete or failed download through a server. For a subscription, its routing profile or its geo files, Glitch uses only that provider’s servers. For the built-in geo files, it can use any saved server, starting with your own.
+??? question "How do I switch back to direct downloads?"
+    Open **Connection** › **Download updates** and choose **Direct**. If a download fails or stops halfway, Glitch can retry it through a server.
+
+    For a subscription, its routing profile or its geo files, Glitch only uses servers from that provider. For built-in geo files, Glitch can use any saved server. It tries your own servers first.
+
+??? question "What if the server I chose disappears?"
+    If your provider removes that server, Glitch switches to **Auto** for the same provider. If you delete the subscription or remove the selected server from **My own servers**, Glitch switches back to direct downloads.

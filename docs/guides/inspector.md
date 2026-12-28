@@ -5,47 +5,65 @@ hide:
 
 # Routing Inspector
 
-Close unrelated apps and connect to the VPN. New recordings add rows to the existing list, which may include other sites you visited.
+Use the inspector to see whether a site went through the VPN or opened directly. Close unrelated apps and connect to the VPN. Each recording adds to the list, so you may also see sites from earlier recordings.
 
 === "Android"
 
-    ### Capture one request
+    <!-- film inspector -->
 
-    Open **Info** › **Routing Inspector**. To start with an empty list, tap the bin at the top. Choose **Start recording**, open the site in the app, then return to Glitch and choose **Stop**. Recording stops automatically after five minutes.
+    ### Record a visit to the site
 
-    ### Read the result
+    Open **Info** › **Routing Inspector**. If you no longer need the earlier rows, tap the bin at the top. Tap **Start recording** and open the site in your browser. Return to Glitch and tap **Stop**. Recording stops automatically after five minutes.
 
-    Enter the domain in **Search hosts** and open the row for the time you visited the site. **Outbound** shows where the request went. On Mihomo, **Rule** shows what matched. On Xray, compare **Outbound** with the rules in [**See what applies to a server**](priority.md).
+    ### Find the route your browser used
 
-    ### Share only what you need
+    Enter the domain in **Search hosts** and look for requests from the time you visited the site. The **proxy** tab shows requests sent through the VPN, **direct** shows requests that bypassed it and **reject** shows blocked requests.
 
-    Only the rows left after searching and filtering will be shared. Tap the share icon at the top, turn on **Hide app names**, check the site addresses and choose **Share**.
+    Open a row and look under **Rule** to see which rule matched. Xray doesn’t report the rule, but you can [check which rules apply to the server](priority.md).
+
+    ### Choose what to share
+
+    The file includes only the rows that match your search and filter. Tap the share icon at the top and turn on **Hide app names**. Check the preview for site addresses before you tap **Share**.
+
+    <!-- /film -->
 
 === "Windows"
 
-    ### Capture one request
+    <!-- film inspector-windows -->
 
-    Open **Info** › **Routing Inspector**. To start with an empty list, click **Clear** or the bin icon. Choose **Start recording**, open the site in the app, then return to Glitch and choose **Stop**. Recording stops automatically after five minutes.
+    ### Record a visit to the site
 
-    ### Read the result
+    Open **Info** › **Routing Inspector**. If you no longer need the earlier rows, click **Clear** or the bin icon. Click **Start recording** and open the site in your browser. Return to Glitch and click **Stop**. Recording stops automatically after five minutes.
 
-    Enter the domain in **Search hosts** and open the row for the time you visited the site. **Outbound** shows where the request went. On Mihomo, **Rule** shows what matched. On Xray, compare **Outbound** with the rules in [**See what applies to a server**](priority.md).
+    ### Find the route your browser used
 
-    ### Share only what you need
+    Enter the domain in **Search hosts** and look for requests from the time you visited the site. The **proxy** tab shows requests sent through the VPN, **direct** shows requests that bypassed it and **reject** shows blocked requests.
 
-    Only the rows left after searching and filtering will be shared. Click the share icon, turn on **Hide app names**, check the site addresses and choose **Share**.
+    Open a row and look under **Rule** to see which rule matched. Xray doesn’t report the rule, but you can [check which rules apply to the server](priority.md).
+
+    ### Choose what to share
+
+    The file includes only the rows that match your search and filter. Click the share icon and turn on **Hide app names**. Check the preview for site addresses before you click **Share**.
+
+    <!-- /film -->
 
 === "Android TV"
 
-    ### Record and read
+    <!-- film inspector-tv -->
 
-    In **Info** choose **Routing Inspector** › **Start recording**. Open the TV app once, return to the inspector and choose **Stop**. Move down to the host and port. Check **Outbound** and, if reported, **Rule**.
+    ### Check which routes a TV app uses
 
-    ### Receive the recording
+    Open **Info** › **Routing Inspector** and select **Start recording**. Open the app on your TV, return to the inspector and select **Stop**.
 
-    Choose **Send**, then **Hide app names**. On a phone or computer on the same network, open **Settings**. Under **About**, choose **Receive from TV**. Enter the full address including the port, then the code shown on the TV. Choose **Connect** and check the site addresses before sharing.
+    Press Left to reach the tabs. Select **proxy** for requests sent through the VPN, **direct** for direct connections or **reject** for blocked requests. Use Left and Right to switch tabs. Press Down to find entries from the time the app was open. With Mihomo, the **Rule** column shows which rule matched.
 
-??? question "Only IP addresses?"
-    On your phone or Windows, turn on **Advanced settings** in **Settings**. Under **Routing**, tick **Enable FakeIp** and record another request. A connection made by IP address may have no name.
+    ### Transfer the recording to a phone or computer
 
-[Check which rules apply](priority.md)
+    Only rows from the selected tab are sent. For the full list, select **All**. Then select **Send** and turn on **Hide app names**. Leave the code on the TV screen.
+
+    On a phone or computer on the same network, open **Settings** in Glitch. Under **About**, select **Receive from TV**. Enter the address including the port, then the code from the TV. Select **Connect** and review the site addresses in the recording before sharing it.
+
+    <!-- /film -->
+
+??? question "Why do I see IP addresses instead of site names?"
+    Open **Settings** on your phone or **Settings** › **General** on Windows and turn on **Advanced settings**. Under **Routing**, make sure **Enable FakeIp** is checked and record another visit. If the app connects by IP address, there may be no name to show.

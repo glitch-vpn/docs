@@ -3,24 +3,47 @@ hide:
   - toc
 ---
 
-# Check the VPN exit and traffic
+# Check your VPN’s IP address and data usage
 
-Connect first. Wait for **Connected** and the address check. The server name alone doesn’t tell you which IP a site sees.
+Connect to the VPN and wait for **Connected**. Glitch checks which IP address you’re using to reach the internet through the VPN. If Glitch sends requests through several servers, different sites may see different addresses.
 
 === "Android"
 
-    Open **Info**. On the connection card compare **Country**, **Protocol**, **IPv4** and **IPv6**. On a wide tablet the card is on the left. Check **Downloaded** and **Uploaded** for this session.
+    <!-- film connection-info -->
+
+    ### Check connection details
+
+    Tap **Info**. On a wide tablet, the connection card is on the left. With one server selected, the card shows **Country** and **Protocol**. Look below for **IPv4** and **IPv6**. **Downloaded** and **Uploaded** show how much data you’ve used since you connected. <!-- view connection-info info.tablet -->
+
+    <!-- /film -->
 
 === "Windows"
 
-    Click **Info**. Read the flag and server name in the top strip. Check the protocol, session time and traffic there. In a narrow window look for **IPv4** and **IPv6** on the second line.
+    <!-- film connection-info-windows -->
+
+    ### Check connection details
+
+    Click **Info**. Look for **IPv4** and **IPv6** at the top, below the server name. In a wide window, the addresses appear on the same line as the name. Next to the connection time, you’ll see how much data you’ve downloaded and uploaded. <!-- view connection-info-windows info.wide -->
+
+    <!-- /film -->
 
 === "Android TV"
 
-    Select **Info** in the top bar. Read the card on the right without moving focus. Check **Country**, **Protocol**, **IPv4**, **IPv6** and the two traffic counters.
+    <!-- film connection-info-tv -->
+
+    ### Check connection details
+
+    Select **Info** in the top menu. The card on the right shows **Country** and **Protocol** when you’ve selected one server. Look below for **IPv4**, **IPv6** and the two data counters.
+
+    <!-- /film -->
 
 ??? question "Why is one address missing?"
-    **Off for this session** means that address family is disabled. **Could not be checked** means the lookup failed. Select [another server](change-server.md) and check again. With several exits, individual requests can use different servers.
+    Look for the message in place of the address.
+
+    - **Not reported yet** — Wait for Glitch to finish checking.
+    - **Off for this session** — IPv4 or IPv6 is disabled for this connection.
+    - **Not available** — This connection has no IPv6 address.
+    - **Could not be checked** — If sites load and you don’t need this address, you can keep using the same server. If you need the address, [switch servers](change-server.md) and check again.
 
 ??? question "Is this my monthly usage?"
-    These counters cover the current connection. [Check your subscription’s traffic limit](subscriptions.md#traffic) above the provider’s server list.
+    No. These counters cover the current connection. You’ll see [your subscription’s data limit](subscriptions.md#traffic) above the server list if your provider includes it.

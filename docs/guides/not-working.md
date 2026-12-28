@@ -3,121 +3,151 @@ hide:
   - toc
 ---
 
-# It doesn't connect, or sites don't open
+# The VPN won’t connect or websites won’t load
 
-## Connection checks { #checks }
+If Glitch shows an error, [look up the message](#messages).
 
-Find the message you see on Home in the table below.
+## What’s going wrong? { #checks }
 
-| On Home | What to do |
+??? question "The VPN is connected, but no websites load"
+    First, [switch servers](change-server.md) and reload the page. If it still won’t load, check whether you can get online without the VPN.
+
+    If you block connections outside the VPN, you’ll need to lift that restriction for the test. Other apps will also be able to go online directly.
+
+    - On Windows, open **Settings** › **Connection** and turn off **Kill switch**.
+    - On Android, open the system VPN settings for Glitch and turn off **Block connections without VPN**.
+
+    Disconnect in Glitch and reload the page. If you turned off the [kill switch](kill-switch.md), turn it back on as soon as you’ve tested the page.
+
+    If the page loaded without the VPN, reconnect and [update your subscription](subscriptions.md). If it didn’t, check your Wi-Fi or mobile data and disconnect any other VPN.
+
+??? question "Only one site or app has trouble connecting"
+    If the site works without the VPN, [add an exception for that site](bypass.md). You can also [exclude an entire app](bypass-app.md).
+
+??? question "Pages stop loading halfway even though ping is low"
+    [Run a manual ping test](change-server.md#ping). If you see **n/a** instead of a number when the test finishes, choose a different server.
+
+    With the default ping address, Glitch can also detect a connection that drops partway through a download. This extra check doesn’t run for WireGuard or AmneziaWG.
+
+??? question "I can’t connect to any server"
+    Check [your data allowance and subscription expiry date](subscriptions.md#traffic). If you’ve already renewed, [update the subscription in Glitch](subscriptions.md).
+
+??? question "Saved servers could not be loaded"
+    Unlock your device and select **Try again**. On Windows, make sure you’re signed in to the same Windows account and using the same copy of Glitch you used to add the servers.
+
+    If Glitch can’t save changes, check how much storage is left on your device. If you use the portable version on Windows, make sure you can save files in the folder that contains Glitch. Don’t clear the app’s data — it may contain your only copy of the server list.
+
+## Messages on the home screen { #messages }
+
+| Message | What to do |
 |---|---|
-| **Internet blocked by kill switch** | If the VPN won’t connect, turn off **Kill switch** in **Settings** › **Connection**. All apps can then go online without the VPN. To keep the block on and add a subscription, [allow one download](kill-switch.md#download). |
-| **No internet** | Restore Wi-Fi or mobile data. If the VPN is off, press the connection button again. |
-| **Waiting for network** | The VPN is still running. Restore the network and wait for **Connected**. Pressing the button stops the VPN. |
-| **Reconnecting** | Glitch is restoring the connection. If this continues, [choose another server](change-server.md). |
-| **VPN stopped by the system** | Connect again. If this happens in the background, check the [startup and battery settings](keep-connected.md). |
-| **VPN failed to start** | Press **RETRY** if available. If the VPN still won’t start, [choose another server](change-server.md). |
-| **VPN permission denied** | Start the VPN again and approve the Android request for Glitch. |
+| **No internet** | Connect to Wi-Fi or turn on mobile data. If the VPN is off, start it again. |
+| **Waiting for network** | Glitch will try to reconnect when the network is back. Wait for **Connected**. Pressing the button would turn the VPN off. |
+| **Reconnecting** | If the connection doesn’t come back, [switch servers](change-server.md). |
+| **VPN stopped by the system** | Connect again. If the VPN stops when you switch to another app, [check your startup and battery settings](keep-connected.md). |
+| **VPN failed to start** | If you see **RETRY**, press it. If the VPN still won’t start, [choose a different server](change-server.md). |
+| **VPN permission denied** | Start the VPN again. When Android asks if Glitch can set up a VPN connection, approve the request. |
 | **Another VPN is active** | Disconnect the other VPN, then connect in Glitch. |
-| **Always-on VPN: another app** | Open **VPN settings** and turn off **Always-on VPN** for the other app. |
-| **Server not supported** | Choose **Change server** or select another server in the list. With only one server, use **Update** or **Add configuration**, whichever appears. |
-| *Not supported in Xray* or *Not supported in Mihomo* | Set [the engine](compatibility.md) to Auto and connect again. |
-| **VPN service not running** | Press the connection button to start the service. If it won’t start, run the [Windows installer](install.md) again as administrator. |
-| *Glitch is already running* | Use the installed copy. Click **Open** if available. To use the portable copy, disconnect the installed one first. |
-| **Administrator rights required** | Connect again and approve the Windows administrator prompt for Glitch. |
-| **Invalid rule** | Select **Open** to review the rule or open [routing settings](routing.md). |
-| Port 10808 in use (the number can vary) | Select **Change port**, enter a [free port](proxy.md) and connect again. Update the port in the app that uses the proxy. |
-| **Windows refused the system proxy** | **Proxy mode** starts a local proxy. [Set it up in each app](proxy.md) you want to use it with. |
-| **Always-on VPN blocks the proxy** or **Kill switch blocks the proxy** | Choose **VPN mode** to start the VPN and keep the block on. |
+| **Always-on VPN: another app** | Tap **VPN settings**. Open the settings for the other VPN app and turn off **Always-on VPN**. |
+| **Server not supported** | Select **Change server** or pick a different server from the list. If you only have one server, select **Update**. If you see **Add configuration** instead, add another server or subscription. |
+| *Not supported in Xray* or *Not supported in Mihomo* | Open [the engine settings](compatibility.md). Choose **Auto** on your phone or **AUTO** on Windows, then connect again. On TV you can’t change the engine, so [choose another server](change-server.md#tv). |
+| **Invalid rule** | Select **Open** to check the rule. If there’s no button, go to [routing settings](routing.md). |
+| **Internet blocked by kill switch** | Connect to the VPN. If you just need to add a subscription, [allow a single download](kill-switch.md#download). To go online without the VPN, open **Settings** › **Connection** and turn off **Kill switch**. This lifts the block for all apps. |
+| **VPN service not running** | Press the connect button. Glitch will try to start the service. If the message comes back, run the [Windows installer](install.md) again as administrator. |
+| *Glitch is already running* | If you see **Open**, click it to switch to the installed copy of Glitch. To use the portable copy, disconnect the VPN in the installed copy first. |
+| **Administrator rights required** | Connect again and approve the request when Windows asks for administrator rights for Glitch. |
+| Port 10808 in use | The port number may be different on your device. Select **Change port**, enter an [unused port](proxy.md#port) and connect again. Use the same port in the app that connects through the proxy. |
+| **Windows refused the system proxy** | Select **Proxy mode** to start a local proxy. [Set up the proxy separately in each app](proxy.md) that needs it. |
+| **Always-on VPN blocks the proxy** or **Kill switch blocks the proxy** | Select **VPN mode** to connect over the VPN and keep the block in place. |
 
-**Couldn't apply the change** means the previous settings may still be in use. Press the button in the message if one appears. Correct the setting and wait for Glitch to reconnect.
-
-??? question "No sites open?"
-    If you use a kill switch, turn it off before testing without the VPN. On Windows, use **Settings** › **Connection** › **Kill switch**. On Android, open the system VPN settings for Glitch and turn off **Block connections without VPN**.
-
-    Disconnect and open a site. If it opens, [change servers](change-server.md) or [update your subscription](subscriptions.md). If it still won’t open, check Wi-Fi or mobile data and disconnect any other VPN.
-
-??? question "VPN won’t connect?"
-    Check your [traffic limit and expiry date](subscriptions.md#traffic). After renewing, [update the subscription](subscriptions.md).
-
-??? question "Just one site or app?"
-    Set up a direct connection for [one site](bypass.md) or [the whole app](bypass-app.md).
-
-Pages stop loading halfway despite a low ping? [Check ping again](change-server.md#ping).
-
-??? question "Saved servers or settings unavailable?"
-    Unlock the device and choose **Try again**. On Windows check that you opened the right copy under the same user. If changes won’t save, check free space and write access. Don’t clear app data. It may contain your only copy of the servers.
-
-??? question "How do I test one site?"
-    In [diagnostics](#report), choose the affected provider or **My own servers**. Open **Check addresses**, choose **Add address** and enter a public HTTPS address on the failing site without personal links or tokens. Select **Run**. Compare that address with the other checks on the same server. Remove the test address afterwards.
+??? question "What does “Couldn't apply the change” mean?"
+    Your VPN is still running, but the new setting hasn’t taken effect. If the message has a button, select it to open the rule or the relevant section of **Settings**. Check the last change you made. Glitch reconnects automatically once you’ve corrected it.
 
 ## Send a report to your provider { #report }
 
-Run diagnostics on the affected device. If **Collect diagnostics** is greyed out, [check why there are no servers](subscriptions.md#no-servers).
+Run diagnostics on the device where you’re having trouble. If **Collect diagnostics** is greyed out, check that [Glitch has at least one server to test](subscriptions.md#no-servers).
 
-On Windows with **Kill switch** on, wait for **Connected**. If the VPN won’t connect, turn off **Kill switch** in **Settings** › **Connection** to run the checks without the VPN.
+On Windows, if **Kill switch** is on, wait until you see **Connected**. If you can’t connect, you’ll need to turn off **Kill switch** under **Settings** › **Connection** to run the tests. While it’s off, any app can go online without the VPN. Turn **Kill switch** back on as soon as the tests finish.
 
 === "Android"
 
-    <!-- film not-working 0 2 3 -->
+    <!-- film not-working -->
 
-    ### Find diagnostics
+    ### Open diagnostics
 
     Open **Settings**, scroll down and tap **Collect diagnostics**.
 
-    ### Test the servers
+    ### Test your servers
 
-    Choose the affected subscription if asked, then tap **Run**.
+    Make sure the right subscription is selected, then tap **Run**.
 
-    ??? question "What does this test?"
-        Glitch tests the subscription’s servers and creates a report on your device. It excludes keys and passwords.
+    ### Share the report
 
-    ### Send the report
+    Check how many servers responded. Tap **Share** and choose the app you want to use to send the file to your provider.
 
-    Review the result. Tap **Share** and choose how to send the file to your provider.
-
-    ??? question "Where can I find support?"
-        If available, **Open provider support** opens the provider’s chat or page.
+    ??? question "How do I reach support?"
+        If your provider included a support link, tap **Open provider support** below the results to go to their chat or website.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film not-working-windows 0 3 4 -->
+    <!-- film not-working-windows -->
 
-    ### Find diagnostics
+    ### Open diagnostics
 
-    Open **Settings**, then **About** and click **Collect diagnostics**.
+    Go to **Settings** › **About** and click **Collect diagnostics**.
 
-    ### Run the checks
+    ### Test your servers
 
-    Choose the subscription if asked and click **Run**.
+    Check that you’ve selected the right subscription, then click **Run**.
 
-    ### Send the report
+    ### Save the report
 
-    Review the results, click **Save** and send the file to your provider.
+    Check how many servers responded. Click **Save**, choose where to save the file and send it to your provider.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film not-working-tv 0 3 5 -->
+    <!-- film not-working-tv -->
 
-    ### Find diagnostics
+    ### Open diagnostics
 
-    Go to **Settings**, then **About** and **Collect diagnostics**.
+    Go to **Settings** › **About** and select **Collect diagnostics**.
 
-    ### Run the checks
+    ### Test your servers
 
-    Select the subscription if asked. Choose **Run**. On the result screen press **Send**.
+    Choose the subscription you want to test and select **Run**. When the results appear, select **Send**. Leave the address and code on your TV screen.
 
-    ### Receive the report
+    ### Receive the report on another device
 
-    On a phone or computer on the same Wi-Fi, open **Settings** and find **Receive from TV** under **About**. Enter the address and code shown on the TV, then select **Connect**. Review the report before sharing it.
+    Connect your phone or computer to the same network as your TV. Open **Settings** in Glitch. On a phone, scroll to the bottom. Under **About**, select **Receive from TV**. Enter the address, including the port, and the code shown on your TV, then select **Connect**. Review the report before sending it to your provider.
 
     <!-- /film -->
 
-??? question "Why are some results missing?"
-    The test covers up to 50 servers. If you choose **Stop**, the report covers only the part completed. A server that cannot connect cannot run the site checks. Compare the number tested with the total before drawing a conclusion.
+??? question "What will my provider see in the report?"
+    The report lists server names and addresses, ping times, test results and a log of the run. It also includes any exit IP addresses Glitch could detect and the domains of all sites tested, including sites you added yourself.
 
-[Send logs to support](logs.md) · [Check a request](inspector.md) · [Engine compatibility](compatibility.md)
+    For each website, Glitch keeps only the protocol, domain and port in the report. It leaves out keys, passwords and your subscription link.
+
+??? question "How do I test a particular website?"
+    On your phone or computer, copy the address of a page you can visit without signing in. Include `https://` or `http://` at the start. Avoid personal links, such as a link to reset your password.
+
+    On the first diagnostics screen, choose your provider or **My own servers**. Expand **Check addresses**, select **Add address** and paste the link into the new field.
+
+    Select **Run**. The **Checks** column shows how many checks each server passed. For your site’s result, select **Save** and open the JSON file in a text editor.
+
+    Skip the list of addresses at the top of the file. Find your server by name under `servers`, then look for your site’s domain in that server’s `checks` list.
+
+    - `"passed": true` means the site returned a status code between 200 and 299.
+    - `"passed": false` means the check failed. If you see `status` next to the address, the site responded. For example, `301` means the site redirected the request. Your browser may follow the redirect and load the page. Glitch stops at the redirect. If there’s no status code, look under `failure` for the reason.
+
+    Glitch saves the addresses you add. After the test, go back to **Check addresses** and remove the one you added. On a phone, tap **Edit**, then **×** next to the address.
+
+??? question "Why are some results missing?"
+    If the list has more than 50 servers, Glitch tests only 50. Glitch includes your chosen server if you picked one from that list. It gives priority to servers available in **Auto**, starting with the lowest ping.
+
+    If you select **Stop**, the report includes only the results collected so far. If Glitch couldn’t connect to a server, it couldn’t test any sites through it.
+
+[Send logs to support](logs.md) · [Routing Inspector](inspector.md) · [Engine, TLS fingerprint, IPv6 and UDP](compatibility.md)

@@ -5,82 +5,85 @@ hide:
 
 # Use a chain of servers for one site
 
-Choose two different servers from your list. The portal sees the IP address of the last server in the chain.
+Pick two different servers from your list. Requests to the site and its subdomains go through both servers in order. The site sees the IP address of the second server.
 
 === "Android"
 
-    <!-- film route-chain 0 2 4 7 10 14 15 pending -->
+    <!-- film route-chain -->
 
-    ### Advanced settings
+    ### Open your rules
 
-    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
+    In **Settings**, turn on **Advanced settings**. Open **Routing**, tap **My rules** and scroll down to **Rules**.
 
-    ### Portal domain
+    ### Enter the site’s domain
 
-    Choose **Add rule**, keep `domain` and enter your portal’s domain, for example `portal.example.org`.
+    Tap **Add rule**. Leave the type set to `domain` and enter the site’s domain, such as `portal.example.org`.
 
     ### Start a chain
 
-    Under **Action**, select **Server** › **Choose a server**, then **Chain**.
+    Under **Action**, select **Server**. Tap **Choose a server**, then **Chain**.
 
-    ### First server
+    ### Choose the first server
 
-    On line 1 select **Choose a server**. Open *Example VPN* and choose *Germany*.
+    Tap **Choose a server** in row 1. Choose your provider and the first server, for example *Example VPN* › *Germany*.
 
-    ### Exit server
+    ### Choose the second server
 
-    On line 2 select **Choose a server**. Open *Example VPN* and choose *Netherlands*. Check the order and select **Done**.
+    Tap **Choose a server** in row 2. Pick a different server, for example *Example VPN* › *Netherlands*. Check the order and tap **Done**.
 
-    ### Apply the rule
+    ### Save the rule
 
-    Select **Add**.
+    Tap **Add**.
 
-    ### Check the rule
+    ### Check the chain
 
-    Check the order beside `portal.example.org`. *Germany* should come before *Netherlands*.
+    Look for both servers next to `portal.example.org` in the table. In this example, *Germany* comes first and *Netherlands* comes second.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film route-chain-windows 0 2 4 7 10 14 15 pending -->
+    <!-- film route-chain-windows -->
 
-    ### Advanced settings
+    ### Open your rules
 
-    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
+    In **Settings** › **General**, turn on **Advanced settings**. Open **Routing** and select **My rules**.
 
-    ### Portal domain
+    ### Enter the site’s domain
 
-    Choose **Add rule**, keep `domain` and enter your portal’s domain, for example `portal.example.org`.
+    Click **Add rule**. Leave the type set to `domain` and enter the site’s domain, such as `portal.example.org`.
 
     ### Start a chain
 
-    Under **Action**, select **Server** › **Choose a server**, then **Chain**.
+    Under **Action**, select **Server**. Click **Choose a server**, then **Chain**.
 
-    ### First server
+    ### Choose the first server
 
-    On line 1 select **Change**. Open *Example VPN* and choose *Germany*.
+    Click **Change** in row 1. Choose your provider and the first server, for example *Example VPN* › *Germany*.
 
-    ### Exit server
+    ### Choose the second server
 
-    On line 2 select **Change**. Open *Example VPN* and choose *Netherlands*. Check the order and select **Done**.
+    Click **Change** in row 2. Pick a different server, for example *Example VPN* › *Netherlands*. Check the order and click **Done**.
 
-    ### Apply the rule
+    ### Save the rule
 
-    Select **Add**.
+    Click **Add**.
 
-    ### Check the rule
+    ### Check the chain
 
-    Check the order beside `portal.example.org`. *Germany* should come before *Netherlands*.
+    Look for both servers next to `portal.example.org` in the table. In this example, *Germany* comes first and *Netherlands* comes second.
 
     <!-- /film -->
 
-??? question "Can I add a third server?"
-    Before **Done**, choose **Add server** and fill line 3. It becomes the exit. Pick distinct servers for every hop. **Auto** is available for a [single target](route-to-server.md) only.
+??? question "How do I add a third server?"
+    Select **Add server**, choose a different server in row 3, then select **Done**. The site will see the third server’s IP address.
 
-??? question "What if one server is missing or unsupported?"
-    The site won’t open. Edit the rule, replace the server and choose **Save**.
+??? question "Why can’t I pick the same server twice?"
+    Each row needs a different server. To let Glitch choose a server, [use **Auto** for the site](route-to-server.md) without a chain.
 
-[Check the route in Routing Inspector](inspector.md).
+??? question "What if a server in the chain is missing or unsupported?"
+    Glitch blocks connections to the site if it can’t use the whole chain. On Android, tap the rule. On Windows, click the pencil next to it. Open the chain, replace the server and select **Done**, then **Save**.
 
-[Find another routing rule](routing.md)
+[Check the route in Routing Inspector](inspector.md)
+
+[Other routing rules](routing.md)

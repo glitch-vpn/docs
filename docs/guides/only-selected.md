@@ -5,83 +5,86 @@ hide:
 
 # Use the VPN only for the apps you choose
 
-Apps you leave out connect directly by default. For just one website, [select the site](only-site.md).
+You can use the VPN in one browser and let other apps connect directly by default. If you only need the VPN for one site, [add its domain](only-site.md).
 
 === "Android"
 
-    <!-- film only-selected 0 3 6 7 pending -->
+    <!-- film only-selected -->
 
-    ### Routing mode
+    ### Switch routing modes
 
-    In **Settings** › **Routing**, choose **Selected only**.
+    Open **Settings** › **Routing** and select **Selected only**.
 
-    ### Pick apps
+    ### Choose an app
 
-    Choose **Add rule** › **App**, tick *Chrome* and keep **Through VPN** selected.
+    Tap **Add rule** › **App**. Check the box next to an app such as *Chrome*. Leave **Through VPN** selected.
 
-    ### Save the list
+    ### Save your selection
 
-    Choose **Add 1**.
+    Tap **Add 1**. If you picked more than one app, the number on the button shows how many you selected.
 
     ### Check the list
 
-    Check that *Chrome* appears under **Through VPN**.
+    You should see *Chrome* under **Through VPN**.
 
     <!-- /film -->
 
-    ??? question "Does the rule say “Not supported in Proxy mode”?"
-        In **Settings** › **Connection** › **Connection mode**, choose **VPN**.
+    ??? question "Why does Glitch say “Not supported in Proxy mode”?"
+        Android needs a VPN connection to apply app rules. Open **Settings** › **Connection** › **Connection mode** and choose **VPN**.
 
 === "Windows"
 
-    <!-- film only-selected-windows 0 3 6 7 pending -->
+    <!-- film only-selected-windows -->
 
-    ### Routing mode
+    ### Switch routing modes
 
-    In **Settings** › **Routing**, choose **Selected only**.
+    Open **Settings** › **Routing** and select **Selected only**.
 
-    ### Pick apps
+    ### Choose an app
 
-    Choose **Add rule** › **App**, tick *Microsoft Edge* and keep **Through VPN** selected.
+    Click **Add rule** › **App**. Check the box next to an app such as *Microsoft Edge*. Leave **Through VPN** selected.
 
-    ### Save the list
+    ### Save your selection
 
-    Choose **Add 1**.
+    Click **Add 1**. If you picked more than one app, the number on the button shows how many you selected.
 
     ### Check the list
 
-    Find `msedge.exe` under **Through VPN**.
+    Look for the filename under **Through VPN**. For Microsoft Edge, it’s `msedge.exe`.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film only-selected-tv 0 4 6 -->
+    <!-- film only-selected-tv -->
 
-    ### Routing mode
+    ### Switch routing modes { #tv }
 
-    Open **Settings**, move to **Routing**, press Right and under **Routing mode** choose **Selected only**.
+    Open **Settings**, highlight **Routing** and press Right on your remote. Open **Routing mode** and choose **Selected only**.
 
-    ### Choose apps
+    ### Choose an app
 
-    Open **Split tunneling**. Tick each app with OK, for example *Chrome*. **Through VPN** is already selected on the left.
+    Open **Split tunneling**. Highlight an app such as *Chrome* and press OK. With **Through VPN** selected on the left, Chrome uses the VPN for every site you visit.
 
-    ### Check the list
+    ### Check your selection
 
-    Check the tick beside *Chrome*, then press Back.
+    Look for a check mark next to *Chrome*, then press Back on your remote to apply the change.
 
     <!-- /film -->
 
-??? question "Can’t find Selected only?"
-    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+??? question "Why isn’t my Android app on the list?"
+    Clear **Hide system apps** below the search box on your phone or to the left of the list on your TV.
 
-??? question "How do I switch back?"
-    Choose **All through VPN**. The rules stay saved. [Other groups](priority.md) can still affect the route.
+??? question "Where’s the Selected only mode?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows. Then go back to **Routing**.
 
-??? question "Can a site rule also affect another Android app?"
-    No. Android sends only the selected apps through the VPN. A [provider’s rules](priority.md) can add apps to the list.
+??? question "Why does the same site use the VPN in one Android browser but not another?"
+    Once you choose an installed app for the VPN, apps outside the list connect directly. Add the other browser to **Through VPN** too. [Your provider](priority.md) can also choose apps for the VPN.
 
-??? question "Missing Windows program?"
-    Select **Browse…** and choose its `.exe` file. Glitch matches the filename in any folder.
+??? question "What if my Windows program isn’t listed?"
+    Start the program and click **Running**, or click **Browse…** and choose its `.exe` file. The rule applies to every program with that filename, in any folder.
 
-[Find another routing rule](routing.md)
+??? question "How do I use the VPN for everything again?"
+    Select **All through VPN** under **Routing**. On TV, you’ll find it under **Routing** › **Routing mode**. On your phone and on Windows, Glitch hides the **Through VPN** list but keeps your rules. Select **Selected only** to see the list again. If a site or app still connects directly, [check which rules apply](priority.md).
+
+[Other routing rules](routing.md)

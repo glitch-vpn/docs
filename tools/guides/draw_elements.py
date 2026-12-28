@@ -1,27 +1,16 @@
-"""Draws the controls the written steps show, out of the app's own widgets, and records what each one is called.
-
-    GUIDE_APP=<app checkout> python tools/guides/draw_elements.py [phone|windows|tv ...]
-
-The app's test/guides/ walks its screens with made-up data and cuts each control out in both languages and both themes.
-hooks/steps.json, written by hand, says which of them stands at which step: only those are kept. When a walk no longer
-finds a control, or draws none a step asks for, its name is printed and nothing here is replaced.
-"""
+"""Trim captured controls and return their layout metadata for studio.py."""
 import functools
 import json
-import os
 import pathlib
-import re
-import subprocess
 import sys
-import tempfile
 
 from PIL import Image, ImageChops
 
-from words import LANGUAGES, app
+from words import LANGUAGES
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'hooks'))
-from elements import DEVICES, KNOWN, SCHEMES, STEPS, control  # noqa: E402
+from elements import SCHEMES  # noqa: E402
 
 MEDIA = ROOT / 'docs/guides/media/elements'
 DOTS = 3
@@ -32,27 +21,6 @@ SCALE = {'phone': 1, 'windows': 1, 'tv': .8}
 # How near the head or the foot of the screen a control stands for the page to draw that end of the device. A window's
 # head is its title bar; a television is so wide that one of its ends is always in sight.
 END = {'phone': 44, 'windows': 60, 'tv': 270}
-
-
-def asked(devices):
-    """The controls the steps show, by device."""
-    found = {device: set() for device in devices}
-    for name, steps in STEPS.items():
-        for entry in (entry for step in steps for entry in step if entry[0] not in '-@'):
-            device, which, _ = control(entry, name)
-            if device in found:
-                found[device].add(which)
-    return found
-
-
-def walk(device, folder):
-    flutter = 'flutter.bat' if os.name == 'nt' else 'flutter'
-    run = subprocess.run([flutter, 'test', '--concurrency=2', f'--dart-define=GUIDE_ELEMENTS={folder.as_posix()}',
-                          f'test/guides/{device}_test.dart'], cwd=app(), stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, encoding='utf8', errors='replace')
-    if run.returncode:
-        lost = sorted(set(re.findall(rf'{device}/\S+: «.*» .*screen', run.stdout)))
-        sys.exit('\n'.join(lost) or run.stdout[-6000:])
 
 
 def save(image, path):
@@ -118,27 +86,3 @@ def gather(device, names, source, out):
                 save(image, out / f'{device}-{name.replace(".", "-")}-{scheme}.{language}.webp')
             found.setdefault(name, {})[language] = told
     return found
-
-
-def main():
-    devices = sys.argv[1:] or DEVICES
-    with tempfile.TemporaryDirectory() as folder:
-        source, out = pathlib.Path(folder, 'app'), pathlib.Path(folder, 'site')
-        out.mkdir()
-        for device, names in asked(devices).items():
-            walk(device, source)
-            KNOWN[device] = gather(device, names, source / device, out)
-        MEDIA.mkdir(parents=True, exist_ok=True)
-        for device in devices:
-            for old in MEDIA.glob(f'{device}-*.webp'):
-                old.unlink()
-        for picture in out.iterdir():
-            (MEDIA / picture.name).write_bytes(picture.read_bytes())
-    (ROOT / 'hooks/elements.json').write_text(
-        json.dumps(KNOWN, ensure_ascii=False, indent=1, sort_keys=True) + '\n', 'utf8', newline='\n')
-    pictures = list(MEDIA.glob('*.webp'))
-    print(len(pictures), 'pictures', sum(picture.stat().st_size for picture in pictures) // 1024, 'KB')
-
-
-if __name__ == '__main__':
-    main()

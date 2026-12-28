@@ -1,46 +1,50 @@
 # Routing
 
-On a phone or Windows, open **Settings** › **Routing**.
+Open **Settings** › **Routing** to choose which sites and apps use the VPN.
 
-??? question "Groups instead of Add rule at the top?"
-    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows. Enabled groups still apply to [the servers you chose](priority.md).
+??? question "Why do I see groups instead of Add rule?"
+    You’re in advanced settings. Open **Settings** on your phone or **Settings** › **General** on Windows. Turn off **Advanced settings** and go back to **Routing**. Enabled groups still apply to [the servers you chose](priority.md).
 
-On Android TV you can [choose a DNS server](dns.md), [block ads and trackers](block-ads.md), [exclude apps](bypass-app.md) or [choose which apps use the VPN](only-selected.md).
+On Android TV you can [choose a DNS server](dns.md#tv), [block ads and trackers](block-ads.md#tv), [exclude apps](bypass-app.md#tv) or [choose which apps use the VPN](only-selected.md#tv).
 
 ## Exceptions and blocks
 
-With **All through VPN**, list exceptions. With **Selected only**, choose what uses the VPN. If you’re connected, Glitch reconnects automatically after a change.
+To use the VPN for most sites and apps, select **All through VPN** and add exceptions. If you only need the VPN for a few sites or apps, choose **Selected only** and add them to the list. Glitch reconnects automatically if the changes affect your current connection.
 
-- [Open a bank website directly](bypass.md)
-- [Keep one browser outside the VPN](bypass-app.md)
-- [Use the VPN only for selected apps](only-selected.md)
-- [Use the VPN for a work portal](only-site.md)
-- [Block a distracting site](block-site.md)
+- [Bypass the VPN for a website or app](bypass.md)
+- [Exclude an app from the VPN](bypass-app.md)
+- [Use the VPN only for the apps you choose](only-selected.md)
+- [Use the VPN for one site](only-site.md)
+- [Block a site while the VPN is on](block-site.md)
 - [Block ads and trackers](block-ads.md)
 - [Bypass the VPN for sites in one country](route-country.md)
-- [Exclude an IP address or network](route-address.md)
+- [Bypass the VPN for an IP address or range](route-address.md)
 
 ## Provider rules
 
-On a phone or Windows, open a group under **Provider rules** to see its entries. Use the switch beside the group to turn it on or off. Under **Priority**, choose **My rules** to check your list first or **Provider rules** to check the provider’s list first. [See which rules apply](priority.md).
+On your phone or Windows, open a group under **Provider rules** to see the rules your provider sent. The switch beside its name turns the whole group on or off.
 
-## A different server
+If you and your provider have different rules for the same site, use **Priority** to choose which list Glitch checks first. Select **My rules** for your list or **Provider rules** for theirs. [Check which rules apply to a server](priority.md).
 
-- [Pick an exit for one site](route-to-server.md)
-- [Connect through two or three servers in order](route-chain.md)
+## Use a different server
+
+- [Choose a server for one site](route-to-server.md)
+- [Use a chain of servers for one site](route-chain.md)
 
 ## Advanced rules { #matchers }
 
-Turn on **Advanced settings** to choose what a rule matches. By default, IP rules only match connections made by address. For sites opened by name, choose a domain rule. [Which rule wins?](rules.md)
+To choose precisely what a rule matches, turn on **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows. Then return to **Routing**.
 
-- [Library and all subdomains · `domain`](rule-domain.md)
-- [One exact catalogue hostname · `full`](rule-full.md)
-- [Block sites by a word in the domain · `keyword`](rules.md)
-- [Numbered trackers · `regexp`](rule-regexp.md)
-- [Domains from a category · `geosite`](rule-geosite.md)
-- [A work network by address range · `ip/cidr`](rule-ip.md)
-- [A country’s addresses without a domain list · `geoip`](rule-geoip.md)
-- [Android app in a group · `app`](rule-app.md)
-- [Block a Windows executable · `process`](rule-process.md)
+For a site you visit by name, use a domain rule. By default, an IP rule only matches connections made to the address itself. [What happens if several rules match?](rules.md#order)
 
-[Group priority](priority.md) · [Import a profile](profiles.md) · [Check a request](inspector.md)
+- [Bypass the VPN for a domain and its subdomains · `domain`](rule-domain.md)
+- [Create a rule for one exact hostname · `full`](rule-full.md)
+- [Block sites by part of a domain name · `keyword`](rules.md)
+- [Block trackers with numbered hostnames · `regexp`](rule-regexp.md)
+- [Block a category of sites · `geosite`](rule-geosite.md)
+- [Use the VPN for an address range · `ip/cidr`](rule-ip.md)
+- [Bypass the VPN for a country’s IP ranges · `geoip`](rule-geoip.md)
+- [Bypass the VPN for an Android app · `app`](rule-app.md)
+- [Keep a Windows program offline while the VPN is on · `process`](rule-process.md)
+
+[Which rules apply to a server?](priority.md) · [Copy or transfer routing rules](profiles.md) · [Routing Inspector](inspector.md)

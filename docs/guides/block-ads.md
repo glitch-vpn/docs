@@ -5,66 +5,73 @@ hide:
 
 # Block ads and trackers
 
-Glitch blocks connections to known ad and tracking domains. Ads from the same domain as the content can still appear.
+Glitch blocks connections to known ad and tracking domains. You may still see ads that load from the same domain as the page itself.
 
 === "Android"
 
-    <!-- film block-ads 0 2 3 pending -->
+    <!-- film block-ads -->
 
-    ### Routing
+    ### Find the blocking options
 
-    Open **Settings** › **Routing** and find **Block** below the rules.
+    Open **Settings** › **Routing**. Look for **Block** below the list of rules.
 
-    ### Enable the list
+    ### Turn on ad blocking
 
     Turn on **Ads and trackers**.
 
-    ### Check the result
+    ### Reload the page
 
-    Check the switch is on and reload a page in a browser that uses the VPN.
+    Make sure the switch is on. In a browser that uses the VPN, reload a page where you saw ads.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film block-ads-windows 0 2 3 pending -->
+    <!-- film block-ads-windows -->
 
-    ### Routing
+    ### Find the blocking options
 
-    Open **Settings** › **Routing** and find **Block** below the rules.
+    Open **Settings** › **Routing**. Look for **Block** below the list of rules.
 
-    ### Enable the list
+    ### Turn on ad blocking
 
     Turn on **Ads and trackers**.
 
-    ### Check the result
+    ### Reload the page
 
-    Check the switch is on and reload a page in a browser that uses the VPN.
+    Make sure the switch is on. In a browser that uses the VPN, reload a page where you saw ads.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film block-ads-tv 0 2 3 pending -->
+    <!-- film block-ads-tv -->
 
-    ### Routing
+    ### Open routing settings { #tv }
 
-    Open **Settings**, move to **Routing** and press Right.
+    Open **Settings**, highlight **Routing** and press Right on your remote.
 
-    ### Enable the list
+    ### Turn on ad blocking
 
-    Move down to **Ads and trackers** and press OK.
+    Move down to **Ads and trackers**. If the switch is off, press OK.
 
-    ### Check the result
+    ### Reopen the app
 
-    Check that the switch is on and reopen your TV app.
+    Make sure the switch is on, then go back to the app where you saw the ads.
 
     <!-- /film -->
 
-??? question "Can’t find Ads and trackers?"
-    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+??? question "Where’s the Ads and trackers switch?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows. Then go back to **Routing**.
 
-??? question "Did part of a page stop working?"
-    Turn the switch off and reload the page.
+??? question "What does “Geo file missing” mean?"
+    Your custom **Geosite.dat** has no list of ad domains. Switching back to the built-in file also affects groups without their own file address.
 
-[Find another routing rule](routing.md)
+    To use the built-in list, turn on **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+
+    Open **Routing** › **My rules** › **Geo files**. Clear the address under **Geosite.dat**, then move to the other field to save the change. Select the refresh arrow next to **Geosite.dat**. When the [file finishes downloading](profiles.md#geo-files), you’ll see its date and size. <!-- view block-ads geo.refresh,block-ads-windows geo.refresh -->
+
+??? question "What if part of a page stops working?"
+    Turn off **Ads and trackers** and reload the page.
+
+[Other routing rules](routing.md)

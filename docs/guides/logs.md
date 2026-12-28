@@ -5,80 +5,84 @@ hide:
 
 # Send logs to support
 
-Use the level support requested. Keep the recording short and close unrelated apps. For a test of several servers, [collect diagnostics](not-working.md#report).
+Close unrelated apps and record just long enough to reproduce the problem. This example uses the **Info** log level. If support asked for a different level, use that one instead. To test several servers, [collect diagnostics](not-working.md#report).
 
 === "Android"
 
-    <!-- film logs 0 4 10 14 -->
+    <!-- film logs -->
 
-    ### Start a short log
+    ### Record the problem
 
-    Open **Info** › **Logs**. Choose **Clear** to remove earlier lines, then set **Log level** to **Info**. Repeat the action that failed once.
+    Open **Info** › **Logs**. If you no longer need the earlier entries, tap the bin icon (**Clear**). Set **Log level** to **Info**. Reproduce the problem once.
 
-    ### Find the event
+    ### Find the error message
 
-    Return to **Logs**, switch the level to **Off** and choose **Pause**. Enter part of the message in **Search logs**. Select a line to read it in full.
+    Go back to **Logs**, set the level to **Off** and tap the **Pause** icon. In **Search logs**, enter part of the site’s address, such as `shop`, or a word from the error message. Tap a line to read the full message.
 
     ??? question "Does Pause stop recording?"
-        It freezes the list. **Resume** shows new lines. **Off** stops new core messages. Automatic starts can still appear.
+        No. It holds the list still while you read. Select **Resume** to see new entries. To stop logging, set the level to **Off**. You may still see entries when Glitch starts automatically.
 
     ### Review the file
 
-    Close the details. Tap **×**{ title="Clear" } in the search to include the surrounding lines. Choose **Share**, turn on **Hide app names** and read the preview. Cancel if it contains anything private.
+    Close the details. Tap **×**{ title="Clear" } in the search field to include the surrounding lines in the file. Tap the **Share** icon, turn on **Hide app names** and read the preview.
 
     ### Send to support
 
-    Choose **Share** again, select the app and check the recipient before sending. **Copy** takes only the newest lines that fit on the clipboard.
+    If the preview looks safe to send, tap **Share** again, choose an app and check the recipient before you send the file.
+
+    If you spot personal information, tap **Copy** instead. Paste the text into your message and remove anything private before sending. Glitch copies only the most recent entries that fit within 64 KB.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film logs-windows 0 4 9 14 -->
+    <!-- film logs-windows -->
 
-    ### Start a short log
+    ### Record the problem
 
-    Open **Info** › **Logs**. Choose **Clear** to remove earlier lines, then set **Log level** to **Info**. Repeat the action that failed once.
+    Open **Info** › **Logs**. If you no longer need the earlier entries, click **Clear**. Set **Log level** to **Info**. Reproduce the problem once.
 
-    ### Find the event
+    ### Find the error message
 
-    Return to **Logs**, switch the level to **Off** and choose **Pause**. Enter part of the message in **Search logs**. Select a line to read it in full.
+    Go back to **Logs**, set the level to **Off** and click the **Pause** icon. In **Search logs**, enter part of the site’s address, such as `shop`, or a word from the error message. Click a line to read the full message.
 
     ??? question "Does Pause stop recording?"
-        It freezes the list. **Resume** shows new lines. **Off** stops new core messages. Automatic starts can still appear.
+        No. It holds the list still while you read. Select **Resume** to see new entries. To stop logging, set the level to **Off**. You may still see entries when Glitch starts automatically.
 
     ### Review the file
 
-    Close the details with **×**{ title="Close" }. Click **×**{ title="Clear" } in the search to include the surrounding lines. Choose **Share**, turn on **Hide app names** and read the preview. Cancel if it contains anything private.
+    Click **×**{ title="Close" } to close the details. Click **×**{ title="Clear" } in the search field to include the surrounding lines in the file. Click the **Share** icon, turn on **Hide app names** and read the preview.
 
     ### Send to support
 
-    Choose **Share** again, select the app and check the recipient before sending. **Copy** takes only the newest lines that fit on the clipboard.
+    If the preview looks safe to send, click **Share** again, choose an app and check the recipient before you send the file.
+
+    If you spot personal information, click **Copy** instead. Paste the text into your message and remove anything private before sending. Glitch copies only the most recent entries that fit within 64 KB.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film logs-tv 0 3 6 8 -->
+    <!-- film logs-tv -->
 
     ### Record the problem
 
-    Open **Info** › **Logs**. On **Log level**, press Right to **Info**. Repeat the failed action once.
+    Open **Info** › **Logs**. On the **Log level** row, press Right on your remote until **Info** is selected. Reproduce the problem once.
 
     ### Read the entries
 
-    Return to **Logs**. Press Left to **Off**. Press Down to read the lines around the time of the problem.
+    Go back to **Logs**. Press Left until **Off** is selected. Press Down and look for entries from the time the problem occurred.
 
-    ### Prepare the transfer
+    ### Get a code on your TV
 
-    Move to **Send** at the top and press OK. Enable **Hide app names** before connecting the phone. Keep the code on screen.
+    Highlight **Send** at the top and press OK. Turn on **Hide app names** before connecting your phone. Leave the address and code on screen.
 
-    ### Receive and check
+    ### Receive the file on your phone
 
-    On a phone on the same network, open **Settings** and find **Receive from TV** under **About**. Enter the TV’s **Address** including the port and its **Code**, then tap **Connect**. Read the preview and choose **Share** to send the file to support.
+    Connect your phone to the same network as the TV. In Glitch, open **Settings** and scroll down to **About**. Tap **Receive from TV**. Enter the **Address** including the port and the **Code** shown on the TV, then tap **Connect**. Check the preview for personal information before you tap **Share** to send the file to support.
 
     ??? question "Can I use a computer?"
-        Yes. On Windows open **Settings** › **About** › **Receive from TV**. Use the same address and code steps. Each transfer needs a fresh code.
+        Yes. On a Windows computer on the same network, open **Settings** › **About** › **Receive from TV**. Enter the address including the port and the code shown on the TV. Each transfer needs a new code.
 
     <!-- /film -->
 

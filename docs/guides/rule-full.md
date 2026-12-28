@@ -3,55 +3,60 @@ hide:
   - toc
 ---
 
-# Route one exact hostname
+# Create a rule for one exact hostname
 
-To send just the catalogue through the VPN, add a `full` rule in the same group as the [library’s domain rule](rule-domain.md). The exact name takes priority.
+A `full` rule matches exactly the hostname you enter. To use the VPN for the catalogue while the rest of the library site opens directly, add this rule to the same group as the library’s domain rule.
 
 === "Android"
 
-    <!-- film rule-full 0 2 5 6 pending -->
+    <!-- film rule-full -->
 
-    ### Advanced settings
+    ### Open your rules
 
-    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
+    In **Settings**, turn on **Advanced settings**. Open **Routing**, tap **My rules** and scroll down to **Rules**.
 
-    ### Match by full
+    ### Enter the exact hostname
 
-    Choose **Add rule**. Select `full` and enter `catalog.library.example.org`.
+    Tap **Add rule**. Select `full`. For `https://catalog.library.example.org/books`, enter `catalog.library.example.org`.
 
-    ### Action · Proxy
+    ### Choose what to do with this hostname
 
-    Under **Action**, keep **Proxy** selected, then select **Add**.
+    Under **Action**, leave **Proxy** selected to use the VPN for the catalogue. Choose **Direct** to bypass the VPN or **Block** to block access. Tap **Add**.
 
     ### Check the rule
 
-    Check for `proxy` beside the complete name. Neither `library.example.org` nor `img.catalog.library.example.org` matches this exact name.
+    In the table, look for `proxy` next to `catalog.library.example.org` if you chose the VPN, `direct` to bypass it or `reject` to block access. The rule leaves both `library.example.org` and `img.catalog.library.example.org` unchanged.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-full-windows 0 2 5 6 pending -->
+    <!-- film rule-full-windows -->
 
-    ### Advanced settings
+    ### Open your rules
 
-    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**.
+    In **Settings** › **General**, turn on **Advanced settings**. Open **Routing** and select **My rules**.
 
-    ### Match by full
+    ### Enter the exact hostname
 
-    Choose **Add rule**. Select `full` and enter `catalog.library.example.org`.
+    Click **Add rule**. Select `full`. For `https://catalog.library.example.org/books`, enter `catalog.library.example.org`.
 
-    ### Action · Proxy
+    ### Choose what to do with this hostname
 
-    Under **Action**, keep **Proxy** selected, then select **Add**.
+    Under **Action**, leave **Proxy** selected to use the VPN for the catalogue. Choose **Direct** to bypass the VPN or **Block** to block access. Click **Add**.
 
     ### Check the rule
 
-    Check for `proxy` beside the complete name. Neither `library.example.org` nor `img.catalog.library.example.org` matches this exact name.
+    In the table, look for `proxy` next to `catalog.library.example.org` if you chose the VPN, `direct` to bypass it or `reject` to block access. The rule leaves both `library.example.org` and `img.catalog.library.example.org` unchanged.
 
     <!-- /film -->
 
-??? question "Can I match just one page?"
-    The rule matches the host. Paths such as `/books` and `/music` on that host share the same route.
+??? question "How do I exclude subdomains too?"
+    Use a [`domain` rule](rule-domain.md) with **Direct**.
 
-[Find another routing rule](routing.md)
+??? question "Can I match just one page?"
+    No. Glitch checks only the hostname. Pages such as `/books` and `/music` on that host share the same route.
+
+[Check the route in Routing Inspector](inspector.md)
+
+[Other routing rules](routing.md)

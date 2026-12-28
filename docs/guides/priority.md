@@ -5,42 +5,57 @@ hide:
 
 # Which rules apply to a server?
 
+In advanced settings, rules are organized into groups. You’ll find exceptions you added in standard settings under **My rules**. Your provider may have a group of its own.
+
+If a site still goes through the VPN, check whether the group with your exception applies to the server you’re using. Another group higher on the list may also have a rule for that site.
+
 === "Android"
+
+    <!-- film priority -->
+
+    ### Limit a group to one provider
 
     Open **Settings**, turn on **Advanced settings** and open **Routing**.
 
-    ### Limit a group to one provider
+    Select **My rules** or [a group you created](profiles.md) and make sure it’s on. Under **Applies to**, choose **Selected servers**. Check the provider you want, clear any other check marks and close the panel. To use the group everywhere, select **All servers**.
 
-    Select **My rules** or a [group you created](profiles.md) and turn it on. Under **Applies to**, choose **Selected servers**. Clear all the ticks except the one beside your provider. To undo the restriction, choose **All servers**.
+    ### Change which group comes first
 
-    ### Resolve a conflict
+    For sites and IP addresses, Glitch checks the active groups from top to bottom and stops at the first match. To give your group priority, press and hold its row, then drag it above the other group.
 
-    For a site or IP address, the first applicable group with a matching rule wins. Hold the handle and drag the group you want above the other one.
+    ### Check a server’s rules
 
-    ### Check the result
+    Tap **See what applies to a server**. To check another server, tap the name at the top, then select a provider and server. This won’t switch your connection. You’ll see which groups apply and where each DNS setting comes from. **Everything else** shows where traffic goes if no rule matches.
 
-    Choose **See what applies to a server**. To check another server, tap the name at the top, then choose a provider and server. Check the groups, the source of each DNS setting and **Everything else**.
+    <!-- /film -->
 
 === "Windows"
 
-    In **Settings** › **General**, turn on **Advanced settings**. Open the **Routing** tab.
+    <!-- film priority-windows -->
 
     ### Limit a group to one provider
 
-    Select **My rules** or a [group you created](profiles.md) and turn it on. Under **Applies to**, choose **Selected servers**. Clear all the ticks except the one beside your provider. To undo the restriction, choose **All servers**.
+    In **Settings** › **General**, turn on **Advanced settings**. Open the **Routing** tab.
 
-    ### Resolve a conflict
+    Select **My rules** or [a group you created](profiles.md) and make sure it’s on. Under **Applies to**, choose **Selected servers**. Check the provider you want, clear any other check marks and close the panel. To use the group everywhere, select **All servers**.
 
-    For a site or IP address, the first applicable group with a matching rule wins. Drag the handle to move the group you want above the other one.
+    ### Change which group comes first
 
-    ### Check the result
+    For sites and IP addresses, Glitch checks the active groups from top to bottom and stops at the first match. Use the handle to the left of the group name to drag your group above the other one.
 
-    Choose **See what applies to a server**. To check another server, click **Change** at the top, then choose a provider and server. Check the groups, the source of each DNS setting and **Everything else**.
+    ### Check a server’s rules
 
-??? question "What changes under Auto?"
-    When **Auto** chooses from several providers, a group must apply to all of them. Glitch marks groups it skips with **Not in force under the general Auto**. Choosing **This provider's Auto** changes your selection on Home and switches an active connection to that provider.
+    Click **See what applies to a server**. To check another server, click **Change** at the top, then select a provider and server. This won’t switch your connection. You’ll see which groups apply and where each DNS setting comes from. **Everything else** shows where traffic goes if no rule matches.
+
+    <!-- /film -->
+
+??? question "How do I change what happens when no rule matches?"
+    Close the preview. Under **Catch All** above the group list, choose **direct** to bypass the VPN or **proxy** to use the server. <!-- view priority groups.default,priority-windows groups.default -->
+
+??? question "Why are some groups skipped under Auto?"
+    When **Auto** picks from several providers, a group must apply to all of them. Glitch marks the groups it skips with **Not in force under the general Auto**. If you see **This provider's Auto**, selecting it changes your choice on the home screen and switches an active connection to that provider.
 
 ??? question "Do app rules follow the same order?"
-    On Android, the first rule that names the app usually wins. A provider can exclude apps in **All through VPN** or add them to your list in **Selected only**.
+    On Android, usually yes. The first rule that names the app wins. A provider can exclude apps in **All through VPN**. In **Selected only**, a provider can add apps to your list but can’t remove one you chose to send through the VPN.
 
-    For a Windows process, **Block** wins over **Direct**, then **Proxy**, regardless of group order. [Compare rule types](rules.md).
+    On Windows, no. For process rules, **Block** wins over **Direct**, then **Proxy**, regardless of group order. [Compare rule types](routing.md#matchers).

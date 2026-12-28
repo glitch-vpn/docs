@@ -5,45 +5,64 @@ hide:
 
 # Engine, TLS fingerprint, IPv6 and UDP
 
-If **Auto** won’t connect, [select one server](change-server.md) to test. **Auto** uses one engine and leaves out servers it can’t run. When a setting affects the current connection, Glitch reconnects automatically. Wait for **Connected** before testing again.
+If you can’t connect with **Auto** selected on the home screen, [pick a single server](change-server.md). **Auto** uses one engine for the whole list and skips servers that engine can’t use.
+
+Change one setting at a time. If it affects your connection, Glitch reconnects automatically. Wait for **Connected**, then reopen the site or app you had trouble with.
 
 === "Android"
 
-    Open **Settings**, enable **Advanced settings**, then open **Connection** › **Engine**.
+    <!-- film compatibility -->
 
     ### Choose an engine { #test-one-server }
 
-    Select the engine your provider recommends. **Not in this build** means the chosen engine is unavailable. Choose **Auto** to let Glitch select a compatible engine.
+    Open **Settings**, enable **Advanced settings**, then open **Connection** › **Engine**.
 
-    ### Restore the server fingerprint { #restore-the-server-fingerprint }
+    Tap the engine your provider recommends. An engine marked **Not in this build** is unavailable. If you’re unsure which to use, tap **Auto** and Glitch will pick one for you.
 
-    In **Connection** › **TLS fingerprint**, choose the value your provider specifies. To undo the override, choose **From the server**.
+    ### Choose a TLS fingerprint { #restore-the-server-fingerprint }
 
-    ### Test IPv6 or UDP { #test-ipv6-or-udp }
+    Open **Connection** › **TLS fingerprint** and select the option your provider recommends. To undo your change, select **From the server**.
 
-    In VPN mode, if only IPv6 traffic fails, open **Connection** and turn on **Disable IPv6**. Repeat the test, then restore the original setting. Test **Disable UDP** separately in the same way. Disabling UDP can interrupt calls and QUIC connections.
+    ### Test IPv6 and UDP separately { #test-ipv6-or-udp }
+
+    Under **Connection**, turn on **Disable IPv6** and reload the site. If it opens, you can leave IPv6 off. If nothing changes, put the switch back and test **Disable UDP** the same way. Calls and QUIC connections may fail while UDP is off.
+
+    <!-- /film -->
 
 === "Windows"
 
+    <!-- film compatibility-windows -->
+
+    ### Choose an engine on the General tab { #test-one-server_1 }
+
     Open **Settings** › **General** and enable **Advanced settings**.
 
-    ### Set the engine on the General tab { #test-one-server_1 }
+    Under **Engine**, click the engine your provider recommends. Unavailable options are greyed out. If you’re unsure, click **AUTO** to let Glitch pick one.
 
-    Under **Engine**, select the engine your provider recommends. Unavailable engines are greyed out. Choose **AUTO** to let Glitch select a compatible engine.
+    ### Choose a TLS fingerprint { #restore-the-server-fingerprint_1 }
 
-    ### TLS fingerprint in Connection settings { #restore-the-server-fingerprint_1 }
+    Open **Connection** › **TLS fingerprint** and select the option your provider recommends. To undo your change, select **From the server**.
 
-    In **Connection** › **TLS fingerprint**, choose the value your provider specifies. To undo the override, choose **From the server**.
+    ### Test IPv6 and UDP separately { #test-ipv6-or-udp_1 }
 
-    ### Check IPv6 and UDP separately { #test-ipv6-or-udp_1 }
+    Under **Connection**, turn on **Disable IPv6** and reload the site. If it opens, you can leave IPv6 off. If nothing changes, put the switch back and test **Disable UDP** the same way. Calls and QUIC connections may fail while UDP is off.
 
-    In VPN mode, if only IPv6 traffic fails, open **Connection** and turn on **Disable IPv6**. Repeat the test, then restore the original setting. Test **Disable UDP** separately in the same way. Disabling UDP can interrupt calls and QUIC connections.
+    <!-- /film -->
 
 === "Android TV"
 
-    Open **Settings** › **Connection** and press Right. Choose **TLS fingerprint** and select the value your provider gave you. To undo, select **From the server**. The TV has no engine, IPv6 or UDP selector.
+    <!-- film compatibility-tv -->
 
-A TLS fingerprint set by the subscription takes priority over your choice.
+    ### Choose a TLS fingerprint
 
-??? question "Does Standard restore defaults?"
-    No. Restore the values before you turn off **Advanced settings**.
+    Open **Settings**, highlight **Connection** and press Right on your remote. Open **TLS fingerprint** and select the option your provider recommends. To undo the change, select **From the server**. You can’t change the engine or disable IPv6 or UDP on TV.
+
+    <!-- /film -->
+
+??? question "Why isn’t Glitch using my TLS fingerprint?"
+    On a phone or Windows PC, you can choose a fingerprint for an individual subscription. That choice overrides the one in **Settings**.
+
+    To use the general setting, open the [server list](change-server.md). Select **⋮**{ title="More options" } next to the subscription, then **Details**. Set **TLS fingerprint** to **From the settings**. <!-- view compatibility tls.menu,compatibility tls.details,compatibility tls.override,compatibility-windows tls.menu,compatibility-windows tls.details,compatibility-windows tls.override -->
+
+??? question "Will switching back to standard settings undo my changes?"
+    No. Put the settings back the way they were before you turn off **Advanced settings**.

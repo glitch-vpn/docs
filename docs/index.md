@@ -8,12 +8,12 @@ Glitch is a VPN client. Add a subscription link from your provider, or a config 
 ## Guides
 
 - [Install or update Glitch](guides/install.md)
-- [Add a subscription and connect](guides/connect.md)
-- [My own servers](guides/own-servers.md)
-- [Change server, Auto and ping](guides/change-server.md)
-- [It doesn't connect, or sites don't open](guides/not-working.md)
-- [Choose which sites and apps use the VPN](guides/routing.md)
-- [Share the VPN with a TV or console over Wi-Fi](guides/hotspot.md)
+- [Connect with a subscription link](guides/connect.md)
+- [Add and edit your own servers](guides/own-servers.md)
+- [How to switch servers](guides/change-server.md)
+- [The VPN won’t connect or websites won’t load](guides/not-working.md)
+- [Routing](guides/routing.md) — choose which sites and apps use the VPN
+- [Share the VPN over Wi-Fi from Windows](guides/hotspot.md) — for a TV or console
 - [All guides](guides/index.md)
 
 ## For providers

@@ -3,8 +3,19 @@
 {% set guide_directory = page and page.file.src_uri in ['guides/index.md', 'guides/index.ru.md'] %}
 {% set provider_page = page and page.url.startswith('providers/') %}
 
+{% set illustrated = page and page.meta.illustrated %}
+
 {% block extrahead %}
   {{ super() }}
+  {% if illustrated %}
+    {% for family in ['tektur/Tektur-Medium', 'fira_sans/FiraSans-Regular'] %}
+      {% for alphabet in (['latin', 'cyrillic'] if lang.t('language') == 'ru' else ['latin']) %}
+        <link rel="preload" as="font" type="font/woff2" href="{{ ('assets/fonts/' ~ family ~ '-' ~ alphabet ~ '.woff2') | url }}" crossorigin>
+      {% endfor %}
+    {% endfor %}
+    <link rel="stylesheet" href="{{ 'assets/reader.css' | url }}">
+    <script defer src="{{ 'assets/reader.js' | url }}"></script>
+  {% endif %}
   {% if guide_directory %}
     <link rel="stylesheet" href="{{ 'assets/guide-directory.css' | url }}">
   {% endif %}

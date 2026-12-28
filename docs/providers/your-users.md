@@ -135,7 +135,7 @@ For an existing installation, link to [Add another subscription](../guides/subsc
 
 | Question | English | Russian |
 |---|---|---|
-| How do I connect? | [Connect](../guides/connect.md) | [Подключение](../../ru/guides/connect/) |
-| Why can’t I connect? | [Troubleshooting](../guides/not-working.md) | [Если не работает](../../ru/guides/not-working/) |
-| How do I update after paying? | [Subscriptions](../guides/subscriptions.md) | [Подписки](../../ru/guides/subscriptions/) |
-| How do I add a subscription on TV? | [TV setup](../guides/tv.md) | [Телевизор](../../ru/guides/tv/) |
+| How do I connect? | [Connect with a subscription link](../guides/connect.md) | [Как подключиться к VPN по ссылке](../../ru/guides/connect/) |
+| Why can’t I connect? | [The VPN won’t connect or websites won’t load](../guides/not-working.md) | [VPN не подключается или сайты не открываются](../../ru/guides/not-working/) |
+| How do I update after paying? | [Update, add or delete a subscription](../guides/subscriptions.md) | [Как обновить, добавить или удалить подписку](../../ru/guides/subscriptions/) |
+| How do I add a subscription on TV? | [Send a subscription to Android TV](../guides/tv.md) | [Как передать подписку на Android TV](../../ru/guides/tv/) |

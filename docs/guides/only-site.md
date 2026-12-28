@@ -5,59 +5,64 @@ hide:
 
 # Use the VPN for one site
 
-Send your work portal and its subdomains through the VPN. Other sites open directly by default.
+If you only need the VPN for your work portal, add its domain. The portal and its subdomains will use the VPN. Other sites will open directly by default.
+
+On Android TV, you can only [choose whole apps for the VPN](only-selected.md#tv).
 
 === "Android"
 
-    <!-- film only-site 0 3 6 7 pending -->
+    <!-- film only-site -->
 
-    ### Routing mode
+    ### Switch routing modes
 
-    In **Settings** › **Routing**, choose **Selected only**.
+    Open **Settings** › **Routing** and select **Selected only**.
 
-    ### Portal domain
+    ### Enter the portal’s domain
 
-    Choose **Add rule** › **Site**. Enter your portal’s domain, for example `work.example.com`, without `https://` or a path.
+    Tap **Add rule** › **Site**. For an address like `https://work.example.com/login`, enter just `work.example.com`.
 
-    ### Apply the rule
+    ### Add the site
 
-    Keep **Through VPN** selected and choose **Add**.
+    Leave **Through VPN** selected and tap **Add**.
 
-    ### Check the list
+    ### Open the portal
 
-    Find the domain under **Through VPN** and open the portal. If sign-in takes you to another domain, add that domain too.
+    You should see the domain under **Through VPN**. With the VPN on, open the portal in your browser.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film only-site-windows 0 3 6 7 pending -->
+    <!-- film only-site-windows -->
 
-    ### Routing mode
+    ### Switch routing modes
 
-    In **Settings** › **Routing**, choose **Selected only**.
+    Open **Settings** › **Routing** and select **Selected only**.
 
-    ### Portal domain
+    ### Enter the portal’s domain
 
-    Choose **Add rule** › **Site**. Enter your portal’s domain, for example `work.example.com`, without `https://` or a path.
+    Click **Add rule** › **Site**. For an address like `https://work.example.com/login`, enter just `work.example.com`.
 
-    ### Apply the rule
+    ### Add the site
 
-    Keep **Through VPN** selected and choose **Add**.
+    Leave **Through VPN** selected and click **Add**.
 
-    ### Check the list
+    ### Open the portal
 
-    Find the domain under **Through VPN** and open the portal. If sign-in takes you to another domain, add that domain too.
+    You should see the domain under **Through VPN**. With the VPN on, open the portal in your browser.
 
     <!-- /film -->
 
-??? question "Can’t find Selected only?"
-    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+??? question "Where’s the Selected only mode?"
+    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows. Then go back to **Routing**.
 
-??? question "How do I switch back?"
-    Choose **All through VPN**. The rules stay saved. [Other groups](priority.md) can still affect the route.
+??? question "The portal loads. Why can’t I sign in?"
+    Check the address of the sign-in page. The rule already covers `login.work.example.com`. If you see `login.example.com`, add that domain separately.
 
-??? question "Why does the entire browser use the VPN on Android?"
-    Remove all apps from **Through VPN** to use site rules in every browser. With apps selected, Android limits the tunnel to those apps and their other connections use the VPN by default.
+??? question "Why do other sites in my Android browser use the VPN too?"
+    If you added the browser to **Through VPN**, it uses the VPN for every site by default. To use the portal rule in all browsers, select **×** next to each app in that list. Keep the portal’s domain.
 
-[Find another routing rule](routing.md)
+??? question "How do I use the VPN for everything again?"
+    Go back to **Routing** and select **All through VPN**. On your phone and on Windows, Glitch hides the **Through VPN** list but keeps your rules. Select **Selected only** to see the list again. If a site or app still connects directly, [check which rules apply](priority.md).
+
+[Other routing rules](routing.md)

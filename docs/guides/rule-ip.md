@@ -5,53 +5,66 @@ hide:
 
 # Use the VPN for an address range
 
-Use the VPN only for connections to IP addresses on your work network. By default, this rule won’t match a site opened by name. To include it, [send its domain through the VPN](only-site.md).
+You can use the VPN for your work network and let other connections go directly by default.
+
+If you’ve excluded a network but need one of its addresses on the VPN, [add a rule for that address](#one).
 
 === "Android"
 
-    <!-- film rule-ip 0 3 6 7 pending -->
+    <!-- film rule-ip -->
 
-    ### Advanced settings
+    ### Set the default route
 
-    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**. Set **Catch All** to **direct**. Traffic with no matching rule will bypass the VPN.
+    In **Settings**, turn on **Advanced settings**. Open **Routing**. Set **Catch All** to **direct**. Connections that don’t match a rule will bypass the VPN. Tap **My rules** and scroll down to **Rules**.
 
-    ### Match by ip/cidr
+    ### Enter the address range
 
-    Choose **Add rule**, select `ip/cidr` and enter the range your administrator gave you, for example `198.51.100.0/24`.
+    Tap **Add rule**. Select `ip/cidr` and enter the range your administrator gave you, for example `198.51.100.0/24`.
 
-    ### Action · Proxy
+    ### Use the VPN for this range
 
-    Under **Action**, keep **Proxy** selected, then select **Add**.
+    Under **Action**, leave **Proxy** selected and tap **Add**.
 
     ### Check the rule
 
-    Look for `proxy` beside the range. In this example, `/24` covers `198.51.100.0` to `198.51.100.255`.
+    Look for `proxy` next to the range in the table. In this example, connections to addresses from `198.51.100.0` through `198.51.100.255` use the VPN.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film rule-ip-windows 0 3 6 7 pending -->
+    <!-- film rule-ip-windows -->
 
-    ### Advanced settings
+    ### Set the default route
 
-    In **Settings** › **General**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**. Set **Catch All** to **direct**. Traffic with no matching rule will bypass the VPN.
+    In **Settings** › **General**, turn on **Advanced settings**. Open **Routing**. Set **Catch All** to **direct**. Connections that don’t match a rule will bypass the VPN. Open **My rules**.
 
-    ### Match by ip/cidr
+    ### Enter the address range
 
-    Choose **Add rule**, select `ip/cidr` and enter the range your administrator gave you, for example `198.51.100.0/24`.
+    Click **Add rule**. Select `ip/cidr` and enter the range your administrator gave you, for example `198.51.100.0/24`.
 
-    ### Action · Proxy
+    ### Use the VPN for this range
 
-    Under **Action**, keep **Proxy** selected, then select **Add**.
+    Under **Action**, leave **Proxy** selected and click **Add**.
 
     ### Check the rule
 
-    Look for `proxy` beside the range. In this example, `/24` covers `198.51.100.0` to `198.51.100.255`.
+    Look for `proxy` next to the range in the table. In this example, connections to addresses from `198.51.100.0` through `198.51.100.255` use the VPN.
 
     <!-- /film -->
 
-??? question "Just one address?"
-    Enter `198.51.100.12` alone. A narrower range in the same group wins over a wider one.
+??? question "How do I make the VPN the default again?"
+    In **Routing**, set **Catch All** above the list of groups to **proxy**.
 
-[Find another routing rule](routing.md)
+??? question "Why does my work site still bypass the VPN?"
+    By default, the range applies when you connect by IP address. If you open the site by name, [add a `domain` rule](rule-domain.md) for that name and choose **Proxy**.
+
+## Keep one address in an excluded network on the VPN { #one }
+
+In **Routing**, keep **Catch All** set to **proxy**. Select the group where you excluded the network. On your phone, scroll down to **Rules**. Select **Add rule**. Choose `ip/cidr` and enter just the IP address, for example `192.0.2.20`. Keep **Proxy** selected and press **Add**.
+
+In the same group, the rule for `192.0.2.20` takes priority over the rule for the entire `192.0.2.0/24` network.
+
+[Check the route in Routing Inspector](inspector.md)
+
+[Other routing rules](routing.md)

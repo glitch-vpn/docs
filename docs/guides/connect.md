@@ -3,172 +3,188 @@ hide:
   - toc
 ---
 
-# Add a subscription and connect
+# Connect with a subscription link
 
 === "Android"
 
-    <!-- film connect 0 2 5 8 11 13 -->
+    <!-- film connect -->
 
-    ### Subscription link
+    ### Find your subscription link
 
-    Copy the subscription link or, if there’s only one link, the entire message. In Glitch choose **Paste link or config**.
+    Copy the link your VPN provider sent you. If it’s the only link in the message, you can copy the whole message. Open Glitch and tap **Paste link or config**.
 
-    ??? question "Where is the link?"
-        Look for an address starting with `https://` in your provider’s message or dashboard. Keep it private. Anyone with the link may be able to use your subscription.
+    ??? question "Where do I get a link?"
+        Check your messages from your provider or sign in to your account on their website. Look for a link that starts with `https://`. Keep it private — someone else could use it to access your subscription.
 
-    ### Load servers
+    ### Add the subscription
 
-    Choose **Paste**, check the address and select **Add**. Once the servers appear, select **Done**.
+    Tap **Paste**. Check that the address matches your provider’s link, then tap **Add**. Once Glitch has loaded the server list, tap **Done**.
 
-    ??? question "What does Glitch download?"
-        Your provider’s server list. The subscription card also shows any expiry date and traffic limit the provider supplies.
+    ??? question "Where can I check my data usage?"
+        The subscription card shows your usage, data limit and expiry date if your provider shares those details.
 
-    ### Home and settings
+    ### Finish setup
 
-    Choose **Next**. Leave **Button** selected and choose **Next**. Keep **Standard** and choose **Done**.
+    Tap **Next**. For a large connect button on the home screen, keep **Button** selected and tap **Next**. Leave the settings on **Standard** and tap **Done**.
 
-    [Compare Button and List](layouts.md)
+    ??? question "Can I see my servers on the home screen instead?"
+        Yes. [Choose the list layout](layouts.md) during setup or change it later in **Settings**.
 
-    ??? question "Can I change these later?"
-        Yes. You can change the Home layout and turn on advanced settings in **Settings**.
+    ### Turn on the VPN
 
-    ### VPN permission
+    Tap **CONNECT**, then **Continue**. Android will ask for permission to set up a VPN. Check that Glitch is the app asking, then tap **OK** if you agree.
 
-    Tap **CONNECT**, then **Continue**. Check that the Android request names Glitch. Tap **OK** if you agree.
+    ??? question "What does this permission do?"
+        It lets Glitch set up a VPN connection. Anything you send over the VPN goes through your provider’s server. Only approve the request if you trust both Glitch and your provider.
 
-    ??? question "What am I allowing?"
-        Android lets Glitch create a VPN connection. Traffic routed through the VPN goes through your provider’s server. Only approve if you trust both Glitch and the provider. Without permission the VPN stays off.
+    ### Decide whether to allow notifications
 
-    ### Notifications
+    To see your VPN status and disconnect from a notification, tap **Continue**, then **Allow**. If you’d prefer to skip notifications, tap **Not now**. You can still turn on the VPN manually.
 
-    Tap **Continue** and **Allow** to see the VPN status in notifications. You can also tap **Not now**. The VPN still works.
+    ??? question "Why didn’t Glitch ask about notifications?"
+        Glitch skips this step if notifications are already allowed or you’re on Android 12 or earlier.
 
-    ??? question "What can I do there?"
-        You can disconnect without opening Glitch.
+    ### Check your connection
 
-    ### Check the connection
+    Once you’re connected, the button says **DISCONNECT** and a timer starts below it. Open the website you want to visit.
 
-    Look for **DISCONNECT** and a running timer. Open the site you need.
-
-    ??? question "Site still unavailable?"
-        Select [another server](change-server.md).
+    ??? question "What if the site still won’t load?"
+        [Switch to another server](change-server.md).
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film connect-windows 0 2 5 8 9 -->
+    <!-- film connect-windows -->
 
-    ### Subscription link
+    ### Find your subscription link
 
-    Copy the subscription link or, if there’s only one link, the entire message. In Glitch choose **Paste link or config**.
+    Copy the link your VPN provider sent you. If it’s the only link in the message, you can copy the whole message. Open Glitch and click **Paste link or config**.
 
-    ??? question "Where is the link?"
-        Look for an address starting with `https://` in your provider’s message or dashboard. Keep it private. Anyone with the link may be able to use your subscription.
+    ??? question "Where do I get a link?"
+        Check your messages from your provider or sign in to your account on their website. Look for a link that starts with `https://`. Keep it private — someone else could use it to access your subscription.
 
-    ### Load servers
+    ### Add the subscription
 
-    Choose **Paste**, check the address and select **Add**. Once the servers appear, select **Done**.
+    Click **Paste**. Check that the address matches your provider’s link, then click **Add**. Once Glitch has loaded the server list, click **Done**.
 
-    ??? question "What does Glitch download?"
-        Your provider’s server list. The subscription card also shows any expiry date and traffic limit the provider supplies.
+    ??? question "Where can I check my data usage?"
+        The subscription card shows your usage, data limit and expiry date if your provider shares those details.
 
-    ### Home and settings
+    ### Finish setup
 
-    Choose **Next**. Leave **Button** selected and choose **Next**. Keep **Standard** and choose **Done**.
+    Click **Next**. For a large connect button on the home screen, keep **Button** selected and click **Next**. Leave the settings on **Standard** and click **Done**.
 
-    [Compare Button, List and Table](layouts.md)
+    ??? question "Can I see my servers on the home screen instead?"
+        Yes. [Choose a list or table](layouts.md) during setup or change it later in **Settings**.
 
-    ??? question "Can I change these later?"
-        Yes. You can change the Home layout and turn on advanced settings in **Settings**.
+    ### Turn on the VPN
 
-    ### Connect
+    Click **CONNECT** on the home screen.
 
-    On Home, click **CONNECT**.
+    ??? question "Do I need to pick a server first?"
+        With **Auto** selected, Glitch picks one for you. If you need a particular country, [choose a server there](change-server.md).
 
-    ??? question "Which server will it use?"
-        **Auto** picks a server. You can also [choose one yourself](change-server.md).
+    ### Check your connection
 
-    ### Check the connection
+    Once the button says **DISCONNECT**, open the website you want to visit.
 
-    The button reads **DISCONNECT**. Open the site you need.
-
-    ??? question "Where does Glitch go when I close the window?"
-        Look in the system tray next to the clock.
+    ??? question "How do I get back to Glitch after closing the window?"
+        By default, Glitch stays in the system tray. Click the Glitch icon next to the clock. If it’s hidden, click the up arrow to see the other icons.
 
     <!-- /film -->
 
 === "Android TV"
 
-    Can’t install Glitch on your TV or console? [Share the VPN over Wi-Fi from Windows](hotspot.md).
+    First, [send your subscription from a phone or computer](tv.md) or [type the link using your remote](tv.md#remote).
 
-    [Send your subscription from a phone or computer](tv.md) or [enter the link on TV](tv.md#remote).
+    If you can’t install Glitch on your TV or streaming box, you can [share a VPN connection from Windows over Wi-Fi](hotspot.md).
 
-    ## Connect on the TV { #tv-vpn }
+    ## Connect on your TV { #tv-vpn }
 
-    <!-- film connect-tv 0 1 3 -->
+    <!-- film connect-tv -->
 
     ### Start the VPN
 
-    With the power icon focused and **Not connected** below it, press OK once.
+    Highlight the power icon on the home screen. When you see **Not connected** underneath, press OK once on your remote.
 
     ### Allow the connection
 
-    Choose **Continue**. Check that the Android VPN request names Glitch. Select **OK** if you agree.
+    Select **Continue**. When Android asks for permission to set up a VPN, check that the request is from Glitch. Select **OK** if you agree.
 
-    ??? question "What am I allowing?"
-        Glitch can create a VPN connection on the TV. Traffic routed through it goes to your provider’s server. Only approve if you trust both Glitch and your provider.
+    ??? question "What does this permission do?"
+        It lets Glitch set up a VPN connection. Anything you send over the VPN goes through your provider’s server. Only approve the request if you trust both Glitch and your provider.
 
-    ### Check the connection
+    ### Check your connection
 
-    Wait for the ring to turn green and for **Connected** and a timer to appear below the icon. Pressing OK again disconnects the VPN. Open the TV app you want to use.
+    The ring turns green and you’ll see **Connected** and a timer below the icon. Open the app you want to use. Pressing OK on the power icon again turns the VPN off.
 
     <!-- /film -->
 
-[Install Glitch](install.md)
+## Other ways to add a subscription
 
-??? question "Adding another subscription on Android or Windows?"
-    [Add another provider](subscriptions.md). If a button on your provider’s site opens Glitch, check the address and select **Add**.
+??? question "My provider sent me a QR code. How do I use it?"
+    The first time you open Glitch on your phone, tap **Scan QR code**. If you’ve already set up Glitch, tap the QR icon at the top of the home screen.
 
-??? question "Have a QR code from your provider?"
-    On the phone’s first screen tap **Scan QR code**, allow camera access and point the camera at the code.
+    Allow camera access if prompted, then point your camera at the code. Check the subscription address and tap **Add**.
 
-??? question "Glitch can’t read the link?"
-    - **Only one link is allowed** — paste just the subscription link.
-    - **No link or config found** — copy the full link.
-    - For an encrypted Happ or INCY link, use the provider’s plain subscription link.
+??? question "How do I add a second subscription?"
+    Copy the new link. On your phone or computer, go to the Glitch home screen and select **+**{ title="Add configuration" }, then **Paste** and **Add**. [Manage your subscriptions](subscriptions.md)
 
-??? question "No servers after Add?"
-    | Message | On a phone or computer |
+    If you used the button on your provider’s website to open Glitch, the link is already there. Check the address and select **Add**.
+
+??? question "A link opened Glitch. What should I check?"
+    If you didn’t mean to add anything, close the window. Otherwise, check that the address matches the one your provider gave you before you select **Add**. For a single server, check the protocol too.
+
+    If you see an unexpected warning about a local address or an unencrypted HTTP link, ask your provider for an HTTPS subscription link.
+
+??? question "Can I use a link for just one server?"
+    Yes. [Add it to My own servers](own-servers.md). For a list of links and files Glitch can read, open **Supported formats** when adding a configuration. Providers can also check the [subscription format reference](../providers/subscription.md).
+
+## Trouble connecting?
+
+??? question "Why won’t Glitch accept my link?"
+    - **Only one link is allowed** — copy just the subscription link from the message.
+    - **No link or config found** — check that you copied the entire link.
+    - *Happ links are not supported* or *INCY links are not supported* — ask your provider for a regular subscription link.
+
+??? question "I added my subscription. Why aren’t there any servers?"
+    On your phone or computer, look for the message below the link.
+
+    | Message | What to do |
     |---|---|
-    | **No internet** | Check the connection, then select **Try again** |
-    | **Address unreachable** | Check the address and select **Try again** |
-    | Server unavailable (503) or Too many requests (429) | Wait for the next attempt or select **Try again** |
-    | Not found (404) or Rejected by the provider (403) | Copy the new link, select **Paste link**, check the address and select **Add** |
-    | **Device limit reached** | Open **Account** or **Support** to [free a device slot](subscriptions.md#hwid) |
-    | **Subscription expired** or **Traffic used up** | Select **Renew** to open the provider’s page |
-    | **Unsupported server format** or **No servers** | Open **Support** or **Account** |
-    | **Download blocked by Kill switch** | The link hasn’t been saved. [Allow one download on Windows](kill-switch.md#download) |
+    | **No internet** | Check that you’re online, then select **Try again**. |
+    | **Address unreachable** | Check the address against your provider’s link and select **Try again**. |
+    | Server unavailable (503) or Too many requests (429) | Select **Try again**. If the error persists, select **Later**. Glitch will request the list again automatically. |
+    | Not found (404) or Rejected by the provider (403) | Get a fresh link from your provider. Copy it, select **Paste link**, check the address and select **Add**. |
+    | **Device limit reached** | Select **Account** to [remove an old device](subscriptions.md#hwid). If you see **Support** instead, ask your provider to remove it for you. |
+    | **Subscription expired** or **Traffic used up** | Select **Renew** to visit your provider’s website. |
+    | **Unsupported server format** or **No servers** | Select **Support** to ask which link to use with Glitch. If you see **Account** instead, look for the link on your account page. |
+    | **Download blocked by Kill switch** | Glitch hasn’t saved the link yet. On Windows, you can [allow a single download outside the VPN](kill-switch.md#download). |
 
-    If there’s no link or the provider’s page won’t open, use the other button offered or select **Try again**.
+    If Glitch can’t open your provider’s page, the button changes. Select it again to open another page. If it says **Try again**, Glitch will request the server list instead.
 
-    If **Later** appears, select it to keep the subscription. On first launch, choose **Next** to finish setup. [No servers on Home or TV?](subscriptions.md#no-servers)
+    If **Later** appears, Glitch has already saved your subscription. Select it to continue without waiting for the servers. If you’re setting up Glitch for the first time, select **Next** to finish setup.
 
-??? question "Another VPN is always on?"
-    On an Android phone or tablet, tap **VPN settings** in the Glitch message and turn off **Always-on VPN** for the other app.
+    [What to do if the server list is empty on the home screen or TV](subscriptions.md#no-servers)
 
-[Connected, but sites won’t open](not-working.md)
+??? question "Why does Android keep using another VPN?"
+    If Glitch says **Always-on VPN: another app**, tap **VPN settings**. Open the other app’s VPN settings and turn off **Always-on VPN** for that app.
 
-## Other ways to connect
+[The VPN won’t connect or websites won’t load](not-working.md)
 
-??? question "How do I check an import before adding it?"
-    Before choosing **Add**, check the address and, for a server, the protocol. Close any import you didn’t request. If you didn’t expect an unencrypted HTTP link or a local address, get an HTTPS link from your provider.
+## After your first connection
 
-??? question "Which formats work?"
-    Open **Supported formats** when adding a config. See [subscription formats](../providers/subscription.md) for the full list. For one link, use [My own servers](own-servers.md).
+??? question "Can I connect without opening Glitch?"
+    On Android, edit the Quick Settings panel and add the Glitch tile. Tap it once to connect and again to disconnect.
 
-??? question "A guide shows more settings than I see. Why?"
-    **Advanced settings** in **Settings** (on Windows, **General**) shows rule groups, more DNS options and engine controls. Turning it off hides those controls and keeps their values. [Home style](layouts.md) is independent.
+    You can also touch and hold the Glitch icon, then tap **Connect**. If the tile and shortcut disappeared when you changed the app icon, [restore the Glitch icon](disguise.md).
 
-??? question "Can I connect from Android Quick Settings?"
-    Choose a server and grant VPN permission in Glitch first. Edit Quick Settings, add the Glitch tile, then tap it to connect or disconnect. You can also hold the launcher icon and select the connection shortcut. If neither appears, [restore the Glitch icon](disguise.md).
+    On Windows, right-click the Glitch icon next to the clock and choose **Connect**.
+
+??? question "Why do I see fewer options than the guide shows?"
+    Open **Settings** and turn on **Advanced settings**. On Windows, the switch is under **General**. This gives you access to rule groups, more DNS options and a choice of engines. If you turn the switch off, Glitch remembers your choices.
+
+    You can change the [home screen layout](layouts.md) separately.
+
+[Install or update Glitch](install.md)

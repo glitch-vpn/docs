@@ -1,4 +1,19 @@
 {
+ "not-working": [
+  ["nav.settings", "settings.diagnostics"],
+  ["diagnostics.run"],
+  ["report.share"]
+ ],
+ "not-working-windows": [
+  ["nav.settings", "settings.about", "about.diagnostics"],
+  ["diagnostics.run"],
+  ["report.save"]
+ ],
+ "not-working-tv": [
+  ["nav.settings", "settings.about", "about.diagnostics"],
+  ["diagnostics.run", "report.send"],
+  ["phone/nav.settings", "-About / О приложении", "phone/settings.receive", "~phone/receive.address", "~phone/receive.code", "phone/receive.connect"]
+ ],
  "connect": [
   ["start.paste"],
   ["add.paste", "~add.address", "add.add", "add.done"],
@@ -20,40 +35,40 @@
   ["tv.connected"]
  ],
  "kill-switch": [
-  ["nav.settings", "settings.connection", "connection.killSwitch"],
+  ["nav.settings", "settings.connection", "connection.killSwitch", "?connection.vpn", "?killSwitch.continue"],
   ["-Settings / Настройки", "@film"],
   ["@film"],
   ["@film"]
  ],
  "kill-switch-windows": [
   ["nav.settings", "settings.connection", "connection.vpn"],
-  ["connection.killSwitch", "killSwitch.turnOn", "-Launch at sign-in / Запускать при входе в систему"],
-  ["killSwitch.keep"],
-  ["settings.connection"]
+  ["connection.killSwitch", "killSwitch.turnOn", "killSwitch.signIn"],
+  ["killSwitch.keep", "?killSwitch.cancel"],
+  ["settings.connection", "^killSwitch.on", "!killSwitch.download"]
  ],
  "bypass": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
   ["kind.site", "wizard.bank", "wizard.bypass", "wizard.add"],
   ["standard.bankBypass"]
  ],
  "bypass-windows": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
   ["kind.site", "wizard.bank", "wizard.bypass", "wizard.add"],
   ["standard.bankBypass"]
  ],
  "bypass-tv": [
   ["nav.settings", "settings.routing", "routing.all", "routing.split"],
-  ["split.app", "split.bypass"],
+  ["split.before", "split.bypass"],
   ["split.app"]
  ],
  "bypass-app": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
   ["kind.app", "wizard.app", "wizard.bypassApp"],
   ["wizard.addOne"],
   ["standard.appBypass"]
  ],
  "bypass-app-windows": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
   ["kind.app", "wizard.app", "wizard.bypassApp"],
   ["wizard.addOne"],
   ["standard.appBypass"]
@@ -72,12 +87,12 @@
  ],
  "block-ads": [
   ["nav.settings", "settings.routing", "standard.block"],
-  ["standard.ads"],
+  ["standard.ads", "!geo.refresh"],
   ["~standard.adsOn"]
  ],
  "block-ads-windows": [
   ["nav.settings", "settings.routing", "standard.block"],
-  ["standard.ads"],
+  ["standard.ads", "!geo.refresh"],
   ["~standard.adsOn"]
  ],
  "block-ads-tv": [
@@ -99,7 +114,7 @@
  ],
  "only-selected-tv": [
   ["nav.settings", "settings.routing", "routing.mode", "mode.selected"],
-  ["routing.split", "split.app", "split.through"],
+  ["routing.split", "split.before", "split.through"],
   ["split.app"]
  ],
  "only-site": [
@@ -117,52 +132,397 @@
  "dns-tv": [
   ["nav.settings", "settings.routing"],
   ["routing.dns", "dns.adguard"],
-  ["~routing.dnsChosen"]
+  ["^routing.dnsChosen"]
  ],
  "dns": [
   ["nav.settings", "settings.routing", "dns.server"],
-  ["dns.adguard"],
-  ["-DNS server / DNS-сервер", "~dns.mark"]
+  ["dns.adguard", "!dns.group", "!dns.fields", "!dns.add", "!dns.hosts"],
+  ["-DNS server / DNS-сервер", "^dns.mark"]
  ],
  "dns-windows": [
   ["nav.settings", "settings.routing", "dns.server"],
-  ["dns.adguard"],
-  ["~dns.mark"]
+  ["dns.adguard", "!dns.group", "!dns.fields", "!dns.add", "!dns.hosts"],
+  ["^dns.mark"]
  ],
  "route-address": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
-  ["kind.address", "wizard.address", "wizard.bypass", "wizard.add"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
+  ["kind.address", "wizard.address", "wizard.bypass", "wizard.add", "!wizard.network"],
   ["standard.addressBypass"]
  ],
  "route-address-windows": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
-  ["kind.address", "wizard.address", "wizard.bypass", "wizard.add"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
+  ["kind.address", "wizard.address", "wizard.bypass", "wizard.add", "!wizard.network"],
   ["standard.addressBypass"]
  ],
  "route-country": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
   ["kind.country", "wizard.country", "wizard.bypass"],
   ["wizard.add"],
   ["standard.countryBypass"]
  ],
  "route-country-windows": [
-  ["nav.settings", "settings.routing", "standard.addRule", "standard.all"],
+  ["nav.settings", "settings.routing", "standard.all", "standard.addRule"],
   ["kind.country", "wizard.country", "wizard.bypass"],
   ["wizard.add"],
   ["standard.countryBypass"]
  ],
  "route-to-server": [
-  ["nav.settings", "settings.advanced", "settings.routing", "routing.myRules"],
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
   ["routing.addRule", "rule.domain", "rule.value"],
-  ["-Action / Действие", "rule.server", "rule.chooseServer", "target.provider", "target.server"],
+  ["-Action / Действие", "rule.server", "rule.chooseServer", "target.provider", "target.server", "?target.auto"],
   ["rule.add"],
   ["routing.rule"]
  ],
  "route-to-server-windows": [
-  ["nav.settings", "settings.general", "settings.advanced", "settings.routing", "routing.myRules"],
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
   ["routing.addRule", "rule.domain", "rule.value"],
-  ["-Action / Действие", "rule.server", "rule.chooseServer", "target.provider", "target.server"],
+  ["-Action / Действие", "rule.server", "rule.chooseServer", "target.provider", "target.server", "?target.auto"],
   ["rule.add"],
   ["routing.rule"]
+ ],
+ "install": [
+  [],
+  [],
+  ["nav.settings", "-About / О приложении", "settings.checkNow", "settings.whatsNew", "update.update"],
+  ["update.settings", "update.install"]
+ ],
+ "install-windows": [
+  [],
+  [],
+  ["nav.settings", "settings.about", "about.checkNow", "about.whatsNew", "update.update"]
+ ],
+ "install-tv": [
+  [],
+  [],
+  ["nav.settings", "settings.about", "about.check", "update.update"],
+  ["update.settings", "update.install"]
+ ],
+ "change-server": [
+  ["home.auto", "providers.provider"],
+  ["servers.server", "home.switching", "?servers.auto"],
+  ["~home.server", "-CONNECT / ПОДКЛЮЧИТЬ", "home.disconnect"]
+ ],
+ "change-server-windows": [
+  ["home.change", "providers.provider"],
+  ["servers.server", "home.switching", "?servers.auto"],
+  ["~home.server", "-CONNECT / ПОДКЛЮЧИТЬ", "home.disconnect"]
+ ],
+ "change-server-tv": [
+  ["home.provider"],
+  ["servers.server", "?servers.auto"],
+  ["~home.server", "-Not connected / Не подключено", "tv.connected"]
+ ],
+ "own-servers": [
+  ["own.plus", "own.paste", "~own.links", "own.add"],
+  ["own.open", "providers.own", "own.row.rename", "own.rename", "own.name"],
+  ["own.row.edit", "own.edit", "edit.paste", "edit.save"],
+  ["own.open", "providers.own", "own.row.delete", "own.delete", "own.confirm"]
+ ],
+ "own-servers-windows": [
+  ["own.plus", "own.paste", "~own.links", "own.add"],
+  ["own.open", "providers.own", "own.row.rename", "own.rename", "own.name"],
+  ["own.row.edit", "own.edit", "edit.paste", "edit.save"],
+  ["own.open", "providers.own", "own.row.delete", "own.delete", "own.confirm"]
+ ],
+ "own-servers-tv": [
+  ["tv.other", "home.add", "empty.add", "add.file", "add.add", "?add.type"],
+  ["home.own", "own.server", "own.rename", "own.save"],
+  ["phone/own.source", "own.renamed", "own.edit", "~replace.code"],
+  ["phone/own.open", "phone/own.source", "phone/own.row.send", "phone/own.sendToTv", "phone/own.address", "phone/own.code", "phone/own.connect", "phone/own.send"],
+  ["replace.save"],
+  ["own.south", "own.delete", "own.confirm"]
+ ],
+ "subscriptions": [
+  ["sub.open", "sub.provider", "sub.update", "^sub.stamp", "?sub.all", "!all.list", "!all.tablet"],
+  ["sub.plus", "sub.paste", "~sub.link", "sub.add", "sub.done"],
+  ["sub.open", "sub.menu", "provider.delete", "delete.delete"]
+ ],
+ "subscriptions-windows": [
+  ["sub.open", "sub.provider", "sub.update", "~sub.stamp", "sub.close", "?sub.all", "!all.list", "!all.table"],
+  ["sub.plus", "sub.paste", "~sub.link", "sub.add", "sub.done"],
+  ["sub.open", "sub.menu", "provider.delete", "delete.delete"]
+ ],
+ "subscriptions-tv": [
+  ["sub.tile", "provider.details"],
+  ["details.update", "!all.tv"],
+  ["sub.tile", "provider.delete", "delete.delete"]
+ ],
+ "downloads": [
+  ["nav.settings", "settings.advanced"],
+  ["downloads.connection", "connection.updates", "updates.server", "updates.choose", "~updates.provider", "~updates.germany", "updates.auto", "updates.proxy", "updates.address"],
+  ["~downloads.server", "downloads.proxy", "^sub.stamp"]
+ ],
+ "downloads-windows": [
+  ["nav.settings", "settings.general", "settings.advanced"],
+  ["downloads.connection", "connection.updates", "updates.server", "updates.choose", "~updates.provider", "~updates.germany", "updates.auto", "updates.proxy", "updates.address"],
+  ["~downloads.server", "downloads.proxy", "^sub.stamp"]
+ ],
+ "tv": [
+  ["tv.qr", "home.add", "empty.add", "add.receive"],
+  ["phone/send.connect"],
+  ["phone/send.subscription", "phone/send.send"],
+  ["tv.add"],
+  ["tv.summary", "-Subscription details / Подробности подписки", "tv.done", "tv.arrived"]
+ ],
+ "tv-windows": [
+  ["tv.qr", "home.add", "empty.add", "add.receive"],
+  ["windows/send.open", "windows/send.menu", "windows/send.command"],
+  ["windows/send.address", "windows/send.code", "windows/send.connect"],
+  ["windows/send.send"],
+  ["tv.add"],
+  ["tv.summary", "-Subscription details / Подробности подписки", "tv.done", "tv.arrived"]
+ ],
+ "route-chain": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.domain", "rule.portal"],
+  ["-Action / Действие", "rule.server", "rule.chooseServer", "route.chain"],
+  ["route.line1", "route.provider1", "route.server1"],
+  ["route.line2", "route.provider2", "route.server2", "route.done"],
+  ["route.add"],
+  ["routing.chainRule"]
+ ],
+ "route-chain-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["routing.addRule", "rule.domain", "rule.portal"],
+  ["-Action / Действие", "rule.server", "rule.chooseServer", "route.chain"],
+  ["route.line1", "route.provider1", "route.server1"],
+  ["route.line2", "route.provider2", "route.server2", "route.done"],
+  ["route.add"],
+  ["routing.chainRule"]
+ ],
+ "rule-domain": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.domain", "rule.library"],
+  ["-Action / Действие", "rule.library.action", "rule.library.add"],
+  ["routing.library"]
+ ],
+ "rule-domain-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["routing.addRule", "rule.domain", "rule.library"],
+  ["-Action / Действие", "rule.library.action", "rule.library.add"],
+  ["routing.library"]
+ ],
+ "rule-full": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.catalog.type", "rule.catalog"],
+  ["-Action / Действие", "rule.catalog.action", "-Direct / Напрямую", "-Block / Блокировка", "rule.catalog.add"],
+  ["routing.catalog"]
+ ],
+ "rule-full-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["routing.addRule", "rule.catalog.type", "rule.catalog"],
+  ["-Action / Действие", "rule.catalog.action", "-Direct / Напрямую", "-Block / Блокировка", "rule.catalog.add"],
+  ["routing.catalog"]
+ ],
+ "rules": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.playtest.type", "rule.playtest"],
+  ["-Action / Действие", "rule.playtest.action", "rule.playtest.add"],
+  ["routing.playtest"]
+ ],
+ "rules-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["-Rules / Правила", "routing.addRule", "rule.playtest.type", "rule.playtest"],
+  ["-Action / Действие", "rule.playtest.action", "rule.playtest.add"],
+  ["routing.playtest"]
+ ],
+ "rule-regexp": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.pattern.type", "rule.pattern"],
+  ["-Action / Действие", "rule.pattern.action", "rule.pattern.add"],
+  ["routing.pattern"]
+ ],
+ "rule-regexp-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["routing.addRule", "rule.pattern.type", "rule.pattern"],
+  ["-Action / Действие", "rule.pattern.action", "rule.pattern.add"],
+  ["routing.pattern"]
+ ],
+ "rule-geosite": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.adsList.type", "rule.adsList"],
+  ["-Action / Действие", "rule.adsList.action", "rule.adsList.add"],
+  ["routing.adsList"]
+ ],
+ "rule-geosite-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["routing.addRule", "rule.adsList.type", "rule.adsList"],
+  ["-Action / Действие", "rule.adsList.action", "rule.adsList.add"],
+  ["routing.adsList"]
+ ],
+ "rule-ip": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "-Catch All / По умолчанию", "routing.catchAllDirect", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.range.type", "rule.range"],
+  ["-Action / Действие", "rule.range.action", "rule.range.add"],
+  ["routing.range"]
+ ],
+ "rule-ip-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "-Catch All / По умолчанию", "routing.catchAllDirect", "routing.myRules"],
+  ["routing.addRule", "rule.range.type", "rule.range"],
+  ["-Action / Действие", "rule.range.action", "rule.range.add"],
+  ["routing.range"]
+ ],
+ "rule-geoip": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.germany.type", "rule.germany"],
+  ["-Action / Действие", "rule.germany.action", "rule.germany.add"],
+  ["routing.germany"]
+ ],
+ "rule-geoip-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["routing.addRule", "rule.germany.type", "rule.germany"],
+  ["-Action / Действие", "rule.germany.action", "rule.germany.add"],
+  ["routing.germany"]
+ ],
+ "rule-app": [
+  ["nav.settings", "settings.advanced", "advanced.routing", "-Catch All / По умолчанию", "routing.catchAllProxy", "routing.myRules", "routing.section"],
+  ["routing.addRule", "rule.app", "rule.choose", "picker.app"],
+  ["-Action / Действие", "rule.directApp", "rule.app.add"],
+  ["routing.app"]
+ ],
+ "rule-process-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.routing", "routing.myRules"],
+  ["routing.addRule", "rule.process", "rule.choose", "picker.running", "picker.app"],
+  ["-Action / Действие", "rule.blockProcess", "rule.process.add"],
+  ["routing.process"]
+ ],
+ "layouts": [
+  ["layout.change"],
+  ["nav.settings", "settings.interface", "-Home style / Стиль главной", "style.list", "nav.listHome"],
+  ["list.server", "^list.play", "^list.stop"],
+  ["list.settings", "settings.interface", "-Home style / Стиль главной", "style.button", "nav.home"]
+ ],
+ "layouts-windows": [
+  ["layout.change", "layout.close"],
+  ["nav.settings", "settings.general", "-Home style / Стиль главной", "style.list", "nav.listHome", "!general.theme", "!tv/interface.button"],
+  ["list.server", "^list.play", "^list.stop"],
+  ["nav.settings", "settings.general", "-Home style / Стиль главной", "style.table", "nav.home"],
+  ["table.server", "table.connect", "table.disconnect"],
+  ["table.settings", "settings.general", "-Home style / Стиль главной", "style.button", "nav.home"]
+ ],
+ "disguise": [
+  ["disguise.weather", "disguise.camera", "^disguise.server"],
+  ["nav.settings", "settings.interface", "interface.disguise", "disguise.glitch", "disguise.switch", "restored.glitch"],
+  ["~restored.camera", "restored.switch", "^changed.camera"]
+ ],
+ "notifications": [
+  ["+home.bell", "centre.filter", "~centre.provider", "?centre.menu", "?centre.clearAll"],
+  ["nav.settings", "settings.notifications", "notices.announcements", "!notices.manual", "^announcements.enabled", "^announcements.muted", "?notifications.system"]
+ ],
+ "notifications-windows": [
+  ["+home.bell", "centre.filter", "~centre.provider", "?centre.menu", "?centre.clearAll"],
+  ["nav.settings", "settings.general", "-Notifications / Уведомления", "notices.announcements", "!notices.manual", "^announcements.enabled", "^announcements.muted"]
+ ],
+ "notifications-tv": [
+  ["nav.settings", "settings.notifications", "centre.filter", "~centre.provider"],
+  ["centre.settings", "notices.announcements", "!notices.manual", "^announcements.enabled", "^announcements.muted"]
+ ],
+ "keep-connected": [
+  ["nav.settings", "settings.connection"],
+  ["startup.battery", "-Allow / Разрешить", "startup.unrestricted"],
+  ["startup.start", "startup.launch"],
+  ["startup.access", "startup.allowed", "startup.status", "-Off / Выкл"]
+ ],
+ "keep-connected-windows": [
+  ["nav.settings", "settings.general"],
+  ["startup.signIn", "startup.launch"],
+  ["startup.connected", "home.connect"]
+ ],
+ "keep-connected-tv": [
+  ["nav.settings", "settings.connection"],
+  ["startup.launch", "startup.start", "^startup.both"],
+  ["startup.access", "startup.allowed"]
+ ],
+ "proxy": [
+  ["nav.settings", "settings.connection", "-Connection mode / Режим подключения", "connection.local"],
+  ["proxy.home", "proxy.start"],
+  ["proxy.running", "proxy.copyUrl", "!proxy.port", "!proxy.portResult"],
+  []
+ ],
+ "proxy-windows": [
+  ["nav.settings", "settings.connection", "-Connection mode / Режим подключения", "connection.systemProxy"],
+  ["proxy.home", "proxy.start", "^proxy.system", "!connection.local", "!proxy.running", "!proxy.copyUrl", "!proxy.port", "!proxy.portResult"],
+  []
+ ],
+ "hotspot-windows": [
+  ["hotspot.home", "home.connect", "home.disconnect", "?connection.vpn"],
+  ["nav.settings", "settings.connection", "connection.hotspot"],
+  ["hotspot.icon", "hotspot.running", "hotspot.share", "?hotspot.block"],
+  ["+hotspot.password", "?hotspot.band"],
+  ["hotspot.close", "hotspot.devices", "hotspot.final", "!hotspot.blocked", "!hotspot.direct"]
+ ],
+ "compatibility": [
+  ["nav.settings", "settings.advanced", "advanced.connection", "connection.engine", "engine.missing", "engine.auto"],
+  ["advanced.connection", "connection.fingerprint", "fingerprint.server", "!tls.menu", "!tls.details", "!tls.override"],
+  ["advanced.connection", "connection.ipv6", "connection.udp"]
+ ],
+ "compatibility-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "advanced.engine", "engine.auto"],
+  ["advanced.connection", "connection.fingerprint", "fingerprint.server", "!tls.menu", "!tls.details", "!tls.override"],
+  ["advanced.connection", "connection.ipv6", "connection.udp"]
+ ],
+ "compatibility-tv": [
+  ["nav.settings", "settings.connection", "connection.fingerprint", "fingerprint.server"]
+ ],
+ "priority": [
+  ["nav.settings", "settings.advanced", "groups.routing", "groups.mine", "group.appliesTo", "applies.selected", "applies.all", "^applies.ticks", "!groups.default"],
+  ["^group.move", "^group.moved"],
+  ["routing.preview", "~preview.server", "~preview.dns", "preview.else"]
+ ],
+ "priority-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "groups.routing", "groups.mine", "group.appliesTo", "applies.selected", "applies.all", "^applies.ticks", "!groups.default"],
+  ["^group.move", "^group.moved"],
+  ["routing.preview", "preview.server", "~preview.dns", "preview.else"]
+ ],
+ "profiles": [
+  ["nav.settings", "settings.advanced", "groups.routing", "groups.mine", "group.menu", "menu.export", "!profile.geo", "!profile.refresh", "!profile.files"],
+  ["routing.newGroup", "~profile.file.name", "profile.file", "profile.link", "profile.file.create", "^profile.imported"],
+  ["profile.again", "profile.copy.name", "profile.copy", "~profile.source", "profile.copy.create", "~profile.copied", "profile.applies"]
+ ],
+ "profiles-windows": [
+  ["nav.settings", "settings.general", "settings.advanced", "groups.routing", "groups.mine", "group.menu", "menu.export", "!profile.geo", "!profile.refresh", "!profile.files"],
+  ["routing.newGroup", "~profile.file.name", "profile.file", "profile.link", "profile.file.create", "^profile.imported"],
+  ["profile.again", "profile.copy.name", "profile.copy", "~profile.source", "profile.copy.create", "~profile.copied", "profile.applies"]
+ ],
+ "connection-info": [
+  ["nav.info", "info.card", "-Protocol / Протокол", "-IPv4 / IPv4", "-IPv6 / IPv6", "-Downloaded / Загружено", "-Uploaded / Отправлено", "!info.tablet"]
+ ],
+ "connection-info-windows": [
+  ["nav.info", "info.strip", "-IPv6 / IPv6", "!info.wide"]
+ ],
+ "connection-info-tv": [
+  ["nav.info", "info.card", "-Protocol / Протокол", "-IPv4 / IPv4", "-IPv6 / IPv6"]
+ ],
+ "inspector": [
+  ["nav.info", "info.inspector", "~~inspector.clear", "inspector.start", "inspector.stop"],
+  ["inspector.search", "inspector.tabs", "-direct / direct", "-reject / reject", "~inspector.match", "request.rule"],
+  ["~inspector.share", "inspector.share.hide", "inspector.share.share"]
+ ],
+ "inspector-windows": [
+  ["nav.info", "info.inspector", "inspector.clear", "inspector.start", "inspector.stop"],
+  ["inspector.search", "inspector.tabs", "-direct / direct", "-reject / reject", "~inspector.match", "request.rule"],
+  ["~inspector.share", "inspector.share.hide", "inspector.share.share"]
+ ],
+ "inspector-tv": [
+  ["nav.info", "info.inspector", "inspector.start", "inspector.stop", "inspector.tabs", "-direct / direct", "-reject / reject", "request.rule"],
+  ["inspector.all", "inspector.send", "send.hide", "phone/nav.settings", "-About / О приложении", "phone/settings.receive", "~phone/receive.address", "~phone/receive.code", "phone/receive.connect", "^phone/receive.share"]
+ ],
+ "logs": [
+  ["nav.info", "info.logs", "logs.clear", "-Log level / Уровень", "logs.info"],
+  ["-Logs / Логи", "logs.off", "logs.pause", "logs.search", "logs.match", "^logs.message", "?logs.resume"],
+  ["logs.clearSearch", "logs.share", "share.hide"],
+  ["share.share", "share.copy"]
+ ],
+ "logs-windows": [
+  ["nav.info", "info.logs", "logs.clear", "-Log level / Уровень", "logs.info"],
+  ["-Logs / Логи", "logs.off", "logs.pause", "logs.search", "logs.match", "^logs.message", "?logs.resume"],
+  ["record.close", "logs.clearSearch", "logs.share", "share.hide"],
+  ["share.share", "share.copy"]
+ ],
+ "logs-tv": [
+  ["nav.info", "info.logs", "-Log level / Уровень", "logs.info"],
+  ["-Logs / Логи", "logs.off", "^logs.match"],
+  ["logs.send", "send.hide"],
+  ["phone/nav.settings", "-About / О приложении", "phone/settings.receive", "phone/receive.address", "phone/receive.code", "phone/receive.connect", "phone/receive.share"]
  ]
 }

@@ -1,4 +1,4 @@
-"""Make the directory's WOFF2 files with fonttools[woff] from the app's assets/fonts."""
+"""Make guide WOFF2 files with fonttools[woff] from the app's assets/fonts."""
 
 from pathlib import Path
 from shutil import copyfile
@@ -9,12 +9,16 @@ from fontTools import subset
 
 def build(source):
     destination = Path(__file__).resolve().parents[1] / "docs/assets/fonts"
-    # Keep the ranges in sync with guide-directory.css.
+    # Keep the ranges in sync with reader.css and guide-directory.css.
     scripts = {
         "latin": ("U+0020-007E,U+00A0,U+2010-2014,U+2018-201D,U+2026", "latn"),
         "cyrillic": ("U+0401,U+0410-044F,U+0451", "cyrl"),
     }
-    for family, face in (("tektur", "Tektur-Medium"), ("fira_sans", "FiraSans-Regular")):
+    for family, face in (
+        ("tektur", "Tektur-Medium"),
+        ("fira_sans", "FiraSans-Regular"),
+        ("fira_sans", "FiraSans-Medium"),
+    ):
         folder = destination / family
         folder.mkdir(parents=True, exist_ok=True)
         copyfile(source / family / "OFL.txt", folder / "OFL.txt")

@@ -3,93 +3,118 @@ hide:
   - toc
 ---
 
-# Change the server
+# How to switch servers
 
-Already see servers on Home? Select one in the list or table, or [switch back to Button](layouts.md).
+If you already see a list or table on the home screen, pick a server there. The steps below show how to switch servers with the [large button layout](layouts.md) or a TV remote.
+
+If you added the server using its own link, choose **My own servers** instead of a provider.
 
 === "Android"
 
-    <!-- film change-server 0 2 3 -->
+    <!-- film change-server -->
 
-    ### Server list
+    ### Open your provider’s server list
 
-    Tap the server under the connection button, then your provider. The example uses **Auto** and *Example VPN*.
+    Tap the server name below the connect button. In the example it says **Auto**. Tap your provider’s name, such as *Example VPN*.
 
     ### Pick a server
 
-    Tap a server, such as *Germany*. If the VPN is on, wait for **Switching** to finish.
+    Tap a server, such as *Germany*. If the VPN is on and you see **Switching**, wait for that message to disappear.
 
-    ### Check your choice
+    ### Check your connection
 
-    Look for the server name under the button. If the VPN is off, tap **CONNECT**.
+    Look for the new server name below the button. If the VPN is off, tap **CONNECT**. Once you’re connected, the button says **DISCONNECT**.
 
-    ??? question "How do I switch back?"
+    ??? question "How do I let Glitch pick a server again?"
         Open the server list again and choose **Auto**.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film change-server-windows 0 2 3 -->
+    <!-- film change-server-windows -->
 
-    ### Server list
+    ### Open your provider’s server list
 
-    On Home click **Change** beside the server, then your provider, here *Example VPN*.
+    On the home screen, click **Change** next to the server name. Click your provider’s name, such as *Example VPN*.
 
     ### Choose a server
 
-    Click the server you want, such as *Germany*. If the VPN is on, wait for **Switching** to finish.
+    Click a server, such as *Germany*. If the VPN is on and you see **Switching**, wait for that message to disappear.
 
-    ### Check the server
+    ### Check your connection
 
-    Check the name below the button. To let Glitch choose again, open the server list and select **Auto**.
+    Look for the new server name below the button. If the VPN is off, click **CONNECT**. Once you’re connected, the button says **DISCONNECT**.
+
+    ??? question "How do I let Glitch pick a server again?"
+        Click **Change** and select **Auto**.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film change-server-tv 0 1 2 -->
+    <!-- film change-server-tv -->
 
-    ### Open a provider
+    ### Find your provider { #tv }
 
-    From the connection button press Right. Move along the tiles to your provider, here *Example VPN*.
+    Highlight the power icon and press Right on your remote. Use the arrow keys to move to your provider’s tile. In the example, that’s *Example VPN*.
 
     ### Choose a server
 
     Press Down to enter the list. Move to a server, such as *Germany*, and press OK.
 
-    ### Check the selection
+    ### Check your connection
 
-    Look for the selected server on Home. To let Glitch choose again, open the server list and select **Auto**.
+    Look for the new server name under the power icon. If you see **Not connected**, [turn on the VPN](connect.md#tv-vpn). Once you’re connected, you’ll see **Connected** in the server’s row.
+
+    ??? question "How do I let Glitch pick a server again?"
+        In your provider’s list, press Up until you reach the **Auto** row above the servers. Press OK.
 
     <!-- /film -->
 
-??? question "How do I keep a server handy?"
-    On your phone or computer select the star next to it. The server appears in **Favourites**. On TV, move to the star in the server row and press OK.
+??? question "How can I find a favourite server quickly?"
+    On a phone or computer, select the star next to the server. On a TV, highlight the star in the server’s row and press OK. You’ll find the server under **Favourites**.
 
 ??? question "What does TLS unverified mean?"
     Glitch does not verify the server’s identity. Ask your provider why verification is off.
 
 [No servers? Add a subscription](connect.md)
 
-## Find the right list
+## Find a server in a long list
 
-On a wide tablet, select a provider on Home and pick from its servers alongside. If the window narrows, open the server under the button or use the list on Home. On Android and Windows, search by name, protocol or country. Clear the search to see **Auto** again.
+On a phone or Windows, search for part of the name, a protocol or a country code such as `DE` for Germany. To search within one subscription, open that provider’s list first.
 
-The first **Auto** chooses from all providers. To stay with one provider, select **Auto** in that provider’s list. By default, Glitch picks a server with a low ping and switches if it stops responding.
+On a tablet with a wide screen, tap your provider’s tile at the top of the home screen, then pick a server from the list below. In a narrow window, follow the phone instructions.
 
-## Check ping again { #ping }
+??? question "Why can’t I see Auto?"
+    Clear the search box first. **Auto** needs at least two servers. If an update leaves just one server in your subscription, you may still see a second one that you’re connected to. That server doesn’t count towards **Auto**.
 
-Hold a server on Android or right-click it on Windows. Choose **Check ping**. To check all servers, press the ping button above the list. On TV, press OK on the ping button in a server row or on **Ping all** above the list. Press the same button again to stop the check.
+??? question "Can I limit Auto to one provider?"
+    Yes. Select **Auto** inside that provider’s server list. If you select **Auto** in the list of providers, Glitch can switch between providers. By default, Glitch picks a server with a low ping and switches if it stops responding.
 
-Ping is the response time in milliseconds. Lower is faster. With the default ping address, a manual check can also detect connections that drop partway through loading a page. This extra check doesn’t run for WireGuard or AmneziaWG.
+## Run a manual ping test { #ping }
+
+- On a phone, touch and hold the server. On Windows, right-click it. Choose **Check ping**.
+- On a TV, highlight the pulse icon in the server’s row and press OK.
+- To test the whole list, select the pulse icon above it. On a TV, highlight the pulse icon above the list (**Ping all**) and press OK. Select the same button again to stop the test.
+
+Ping tells you how long a server took to respond, in milliseconds. Lower numbers mean faster responses. With the default ping address, a manual test can also detect connections that drop partway through a download. This extra check doesn’t run for WireGuard or AmneziaWG.
 
 **n/a** means there’s no result yet or the check failed. If it’s still there after the check, choose another server.
 
-??? question "All checks fail on a working connection?"
-    On a phone or Windows enable **Advanced settings**. Open **Connection** › **Ping address** › **Custom**. Enter a reachable HTTPS test URL and choose **Save**. Repeat the test. This address also checks connection health. Choose **Default** and **Save** to restore it.
+??? question "My internet works, but every ping test fails. Can I test a different address?"
+    Yes. Open **Settings** and turn on **Advanced settings**. On Windows, the switch is under **General**. Go to **Connection** › **Ping address** › **Custom**. Enter the HTTPS address of a page you can reach, select **Save** and run the test again.
+
+    Glitch also uses this address to check your connection. To go back to the original address, select **Default**, then **Save**.
 
 ??? question "Auto keeps switching. Can I change how it chooses?"
-    With **Advanced settings** on, look under **Engine** in **Connection** on Android or **General** on Windows. For **Mihomo balancer**, choose **Fallback** to prefer the first available server. For **Xray balancer**, **Round robin** takes turns across servers for new connections. Glitch reconnects automatically when the choice affects the current group. To reset, choose **URL test** for Mihomo or **Default** for Xray. For a fixed exit, pick one server manually.
+    To stay on one server, pick it manually. To change how Glitch picks a server, open **Settings** and turn on **Advanced settings**. On Windows, you’ll find the switch under **General**.
 
-[Check the actual exit](connection-info.md)
+    Open **Connection** on Android or **General** on Windows. Look below **Engine** for the settings for your chosen engine. If Glitch picks the engine, you’ll see settings for both.
+
+    - Under **Mihomo balancer**, choose **Fallback** to use the first available server. Choose **URL test** to go back to choosing by ping.
+    - Under **Xray balancer**, **Round robin** uses each server in turn for new connections. Select **Default** to restore the original setting.
+
+    If the change affects your current connection, Glitch reconnects automatically.
+
+[Check your exit IP address](connection-info.md)

@@ -3,61 +3,63 @@ hide:
   - toc
 ---
 
-# Block a site while connected
+# Block a site while the VPN is on
 
-Glitch blocks the site in apps that use the VPN.
+One rule blocks the site and its subdomains. On Android, a browser you’ve excluded from the VPN can still open the site.
+
+Glitch can’t block individual sites on Android TV.
 
 === "Android"
 
-    <!-- film block-site 0 3 5 7 pending -->
+    <!-- film block-site -->
 
-    ### Routing
+    ### Start a new rule
 
-    Open **Settings** › **Routing** and choose **Add rule**.
+    Open **Settings** › **Routing** and tap **Add rule**.
 
-    ### Site and subdomains
+    ### Enter the domain
 
-    Choose **Site** and enter the domain you want to block, for example `games.example.com`. This includes `play.games.example.com`.
+    Tap **Site** and enter the domain you want to block. For example, `games.example.com` also covers `play.games.example.com`.
 
-    ### Block connections
+    ### Block the site
 
-    Choose **Block**, then **Add**.
+    Select **Block**, then tap **Add**.
 
-    ### Check the list
+    ### Check that the site is blocked
 
-    Find the domain under **Block**. In a browser that uses the VPN, the site should no longer open.
+    The domain should appear under **Block**. Open the site in a browser that uses the VPN. The page should fail to load.
 
     <!-- /film -->
 
 === "Windows"
 
-    <!-- film block-site-windows 0 3 5 7 pending -->
+    <!-- film block-site-windows -->
 
-    ### Routing
+    ### Start a new rule
 
-    Open **Settings** › **Routing** and choose **Add rule**.
+    Open **Settings** › **Routing** and click **Add rule**.
 
-    ### Site and subdomains
+    ### Enter the domain
 
-    Choose **Site** and enter the domain you want to block, for example `games.example.com`. This includes `play.games.example.com`.
+    Click **Site** and enter the domain you want to block. For example, `games.example.com` also covers `play.games.example.com`.
 
-    ### Block connections
+    ### Block the site
 
-    Choose **Block**, then **Add**.
+    Select **Block**, then click **Add**.
 
-    ### Check the list
+    ### Check that the site is blocked
 
-    Find the domain under **Block**. In a browser that uses the VPN, the site should no longer open.
+    The domain should appear under **Block**. Open the site in a browser that uses the VPN. The page should fail to load.
 
     <!-- /film -->
 
-??? question "No Add rule button at the top?"
-    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+??? question "Where’s the Add rule button?"
+    If you don’t see it at the top, turn off **Advanced settings**. You’ll find the switch in **Settings** on your phone or **Settings** › **General** on Windows. Then go back to **Routing**.
 
 ??? question "What if the site already bypasses the VPN?"
-    Adding the same site to **Block** moves it out of the other list. To restore the previous route, remove the block and add the [bypass rule](bypass.md) again.
+    Glitch moves the domain from **Bypass VPN** to **Block**. To open the site directly again, [add it back to your exceptions](bypass.md).
 
-??? question "How do I remove it?"
-    Select **×** next to the entry.
+??? question "How do I unblock the site?"
+    Under **Block**, select **×** next to the domain.
 
-[Find another routing rule](routing.md)
+[Other routing rules](routing.md)

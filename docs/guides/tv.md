@@ -3,87 +3,90 @@ hide:
   - toc
 ---
 
-# Move servers to a TV
+# Send a subscription to Android TV
 
-Can’t install Glitch on your TV or console? [Share the VPN over Wi-Fi from Windows](hotspot.md).
+Connect your TV and your phone or computer to the same network. Open Glitch on both devices. You’ll need a [subscription in Glitch](connect.md) on the device you’re sending from.
 
-Open Glitch on the TV and on the phone or computer that has your subscription. Connect both devices to the same network.
+If you have a link or file, you can [add it with the remote](#remote). If you can’t install Glitch on your TV or streaming box, you can [share a VPN connection from Windows over Wi-Fi](hotspot.md).
 
 === "From a phone"
 
-    <!-- film tv 0 1 3 5 6 -->
+    <!-- film tv -->
 
     ### TV · display the code
 
-    On Home select the **+** tile at the end of the row. If you have no subscriptions or servers, choose **Add configuration**. Then select **Receive from phone or computer**. On first launch the QR code appears automatically.
+    The *QR code* appears automatically during setup. To open it from the home screen, select the **+** tile at the end of the row or **Add configuration** if there are no tiles. Then select **Receive from phone or computer**.
 
     ### Phone · scan the TV code
 
-    Point the phone camera at the TV code. Open the link and tap **Connect** in Glitch.
+    Point your phone’s camera at the QR code on the TV. Open the link your camera offers and tap **Connect** in Glitch.
 
-    ??? question "Camera won’t scan the code?"
-        On the phone, tap the server on Home. Open **⋮** next to your subscription and choose **Send to TV**. Enter the full address, including the port, and the code from the TV. Tap **Connect**, then **Send**. The subscription is already selected.
+    ??? question "How do I send a subscription if my camera can’t read the code?"
+        On the Glitch home screen, tap the server name below the connect button. Open **⋮** next to your subscription and tap **Send to TV**. Look below the QR code on the TV. Enter the full address, including the number after the colon, and the six-character code. Tap **Connect**. You’ve already picked the subscription, so tap **Send** and continue on the TV.
 
     ### Phone · send the subscription
 
-    Select the subscription (here *Example VPN*), even if there is only one. Then tap **Send**.
+    Tap your subscription, even if it’s the only one listed. In the example, it’s *Example VPN*. Check that the TV name is yours, then tap **Send**.
 
     ### TV · add the subscription
 
-    Check the provider on the TV and choose **Add** with the remote.
+    Check that the domain on the TV matches the one in your provider’s link. Glitch hides the rest of the link with asterisks. Highlight **Add** and press OK on your remote.
 
-    ### TV · check the result
+    ### TV · find your servers
 
-    On **Subscription added** or **Subscription details**, check the server count and choose **Done**. Find your provider on Home. On first launch, the power icon is selected and **Not connected** appears below it.
+    On **Subscription added** or **Subscription details**, check the server count and select **Done**. Look for your provider’s tile on the home screen. If you’re setting up Glitch for the first time, you’ll see **Not connected** below the power icon.
 
     <!-- /film -->
 
 === "From a computer"
 
-    <!-- film tv-windows 0 1 4 7 8 9 -->
+    <!-- film tv-windows -->
 
     ### TV · find the address and code
 
-    On Home select the **+** tile at the end of the row. If you have no subscriptions or servers, choose **Add configuration**. Then select **Receive from phone or computer**. On first launch the code appears automatically. Leave the address and code below the QR code on screen.
+    The *QR code* appears automatically during setup. To open it from the home screen, select the **+** tile at the end of the row or **Add configuration** if there are no tiles. Then select **Receive from phone or computer**. Leave the address and code below the QR code on screen.
 
     ### Windows · choose a subscription
 
-    On Home click **Change** beside the server. Click **⋮**{ title="More options" } next to your provider and choose **Send to TV**.
+    On the home screen, click **Change** next to the server name. Click **⋮**{ title="More options" } next to your subscription and choose **Send to TV**.
 
-    ### Windows · enter the TV details
+    ### Windows · enter the address and code
 
     In **Address**, type the full address from the TV, including the colon and port. In **Code**, enter the six characters. Click **Connect**.
 
-    ??? question "Can’t click Connect?"
-        Check the number after the colon in the address. You can omit the hyphen in the code.
+    ??? question "Why is Connect greyed out?"
+        Check both fields against the TV screen. The address needs a port number after the colon and the code needs six characters. You can leave out the hyphen.
 
     ### Windows · send the subscription
 
-    Check the TV name and the subscription, then click **Send**.
+    Make sure you see the right TV name and subscription, then click **Send**.
 
-    ??? question "Why is there no list?"
+    ??? question "Why don’t I see a list of subscriptions?"
         You already chose the subscription when you opened the provider’s menu.
 
     ### TV · add the subscription
 
-    Check the provider on the TV and choose **Add** with the remote.
+    Check that the domain on the TV matches the one in your provider’s link. Glitch hides the rest of the link with asterisks. Highlight **Add** and press OK on your remote.
 
-    ### TV · check the result
+    ### TV · find your servers
 
-    On **Subscription added** or **Subscription details**, check the server count and choose **Done**. Find your provider on Home. On first launch, the power icon is selected and **Not connected** appears below it.
+    On **Subscription added** or **Subscription details**, check the server count and select **Done**. Look for your provider’s tile on the home screen. If you’re setting up Glitch for the first time, you’ll see **Not connected** below the power icon.
 
     <!-- /film -->
 
 [Start the VPN on TV](connect.md#tv-vpn) · [Subscription on TV but no servers?](subscriptions.md#no-servers)
 
-??? question "Code expired?"
-    The code lasts two minutes. Choose **New code** on the TV.
+??? question "What if the code expires?"
+    Select **New code** on the TV. You have two minutes to scan the new QR code or enter the address and code shown below it.
 
-??? question "TV not reached?"
-    Check that the devices share a network. Guest Wi-Fi can isolate devices. Connect both devices to the main network.
+??? question "Why can’t Glitch reach my TV?"
+    Check that both devices are on the same network. If one is on guest Wi-Fi, switch it to the main network and connect again.
 
 ## Add a link or file with the remote { #remote }
 
-On the first QR screen select **Other ways**. On Home select the last tile, **+**, or **Add configuration** if you have no subscriptions or servers. Choose **Type a link**, enter the complete address with the on-screen keyboard and choose **Save**. For a file, select **Import from file** if available, open the drive and choose the file.
+During setup, select **Other ways** below the QR code. On the home screen, select the **+** tile at the end of the row. If there are no tiles, select **Add configuration**.
 
-Check the address, then choose **Add**. For a subscription, check the server count and choose **Done**. For [your own links](own-servers.md), check **My own servers** on Home.
+- For a link, select **Type a link**. Enter the full address with the on-screen keyboard and select **Save**.
+- For a file, plug the drive into the TV. Select **Import from file**, open the drive and choose the file. If that option is missing, type the link or send the subscription from another device.
+
+Check the domain or server list on the TV and select **Add**. For a subscription, check the server count and select **Done**. If you added [individual servers](own-servers.md), look for them under **My own servers** on the home screen.

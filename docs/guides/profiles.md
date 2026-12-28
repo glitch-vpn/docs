@@ -3,60 +3,75 @@ hide:
   - toc
 ---
 
-# Copy, import or export routing profiles
+# Copy or transfer routing rules
+
+To move rules to another device, export a profile and import the file into Glitch on the other device. To reuse rules on the same device, copy them to a new group.
 
 === "Android"
 
+    <!-- film profiles -->
+
+    ### Export a profile
+
     Open **Settings**, turn on **Advanced settings** and open **Routing**.
 
-    ### Copy rules
-
-    Choose **New group** and enter a **Name**. Choose **Copy rules from another group**, select the group and choose **Create**. The copy is active for all servers. Change this under **Applies to**.
+    Export one group at a time. For rules you added in standard settings, open **My rules**. Tap **⋮** next to its name, then tap **Export**. Use the Android share menu to send or save the file.
 
     ### Import a profile
 
-    In **New group**, enter a name. Choose **Import from file** and open the JSON profile, or choose **Import from link** and paste the link. Choose **Create** to enable the group for all servers.
+    Tap **New group** and give it a name. For a JSON profile, tap **Import from file** and open the file. If you have a profile link, tap **Import from link** and paste it. Tap **Create**. Glitch turns the group on for all servers.
 
-    ### Export
+    ### Copy rules to a new group
 
-    Select the group, open **⋮** beside its name and choose **Export**. Choose where to send or save the file in Android.
+    Tap **New group** and enter a **Name** for the copy. Select **Copy rules from another group**, pick the original group and tap **Create**. The copy applies to all servers. You can [limit it to one provider](priority.md) under **Applies to**.
+
+    <!-- /film -->
 
 === "Windows"
 
+    <!-- film profiles-windows -->
+
+    ### Export a profile
+
     In **Settings** › **General**, turn on **Advanced settings**. Open the **Routing** tab.
 
-    ### Copy rules
-
-    Choose **New group** and enter a **Name**. Choose **Copy rules from another group**, select the group and choose **Create**. The copy is active for all servers. Change this under **Applies to**.
+    Export one group at a time. For rules you added in standard settings, open **My rules**. Click **⋮** next to its name and choose **Export**. Pick a folder and save the file.
 
     ### Import a profile
 
-    In **New group**, enter a name. Choose **Import from file** and open the JSON profile, or choose **Import from link** and paste the link. Choose **Create** to enable the group for all servers.
+    Click **New group** and give it a name. For a JSON profile, click **Import from file** and open the file. If you have a profile link, click **Import from link** and paste it. Click **Create**. Glitch turns the group on for all servers.
 
-    ### Export
+    ### Copy rules to a new group
 
-    Select the group, click **⋮** beside its name and choose **Export**. Choose the folder and save the file.
+    Click **New group** and enter a **Name** for the copy. Select **Copy rules from another group**, pick the original group and click **Create**. The copy applies to all servers. You can [limit it to one provider](priority.md) under **Applies to**.
 
-The file leaves out rules with the **Server** action. To keep them in another group on this device, copy the rules. **Custom DNS records** are exported but won’t be imported.
+    <!-- /film -->
 
-??? question "What isn’t copied?"
-    DNS settings and geo file addresses. Later changes to the original group won’t affect the copy.
+??? question "Will all my rules transfer to the other device?"
+    No. Glitch leaves rules with the **Server** action out of the file. [Create them again](route-to-server.md) on the other device. The file includes **Custom DNS records**, but Glitch skips them during import. [Add them manually](dns.md#advanced).
 
-??? question "Did the link open Import routing profile?"
-    Fill in the group name if it’s blank. Check the marked rules that bypass the VPN, DNS servers and geo file sources. If you trust the source, choose **Add** to enable the group for all servers. Otherwise close the window.
+??? question "What does Glitch copy on the same device?"
+    Glitch copies all rules, including those with the **Server** action. Set up DNS and geo file addresses separately. Later changes to the original group won’t affect the copy.
+
+??? question "I opened a link and see “Import routing profile”. What should I check?"
+    Review the rules marked as bypassing the VPN, the DNS servers and the sources of the geo files. If you don’t trust the source, close the window. To accept the profile, fill in the group name if it’s blank and select **Add**. The group will apply to all servers.
 
 ## Geo files
 
-### Home shows **Downloading…**
+Rules for site categories and countries use lists of domains and IP addresses. Glitch downloads those lists separately from the profile.
 
-You can connect. Rules that need the file will take effect automatically when it arrives. In **Selected only**, a site may open directly until then.
+Open **Settings** on your phone or **Settings** › **General** on Windows. Turn on **Advanced settings** and go to **Routing** › **My rules** › **Geo files**. For an imported profile, select the group you created during import instead of **My rules**. <!-- view profiles profile.geo,profiles-windows profile.geo -->
 
-### Home shows **Not downloaded yet**
+### Can I connect while the home screen says **Downloading…**?
 
-Press the refresh arrow beside **Geo files**. If there’s no arrow, open **Geo files** in the group and press the arrow beside **Geosite.dat** for domains or **Geoip.dat** for IP addresses. The group shows the date and size when the file is ready.
+Yes, but rules that need the file only take effect once the download finishes. Until then, a site may open directly in **Selected only** mode.
+
+### What if the home screen says **Not downloaded yet**?
+
+Press the refresh arrow beside **Geo files**. If there’s no arrow, open **Geo files** in the group and press the arrow beside **Geosite.dat** for domains or **Geoip.dat** for IP addresses. The group shows the date and size when the file is ready. <!-- view profiles profile.refresh,profiles-windows profile.refresh -->
 
 ### Use your own file
 
-Open **My rules** › **Geo files**. Groups without their own address also use this file while **My rules** is on. Enter the file address or clear it to restore the built-in list. Tap or click outside the field, then press the refresh arrow. If the address is unreachable directly, [use a server or proxy](downloads.md).
+Open **My rules** › **Geo files**. Enter the file address or clear the field to restore the built-in list. Tap or click outside the field, then select the refresh arrow. While **My rules** is on, groups without their own address also use this file. If the file won’t download directly, [use a server or proxy](downloads.md). <!-- view profiles profile.files,profiles-windows profile.files -->
 
 [Check the group’s priority and scope](priority.md)

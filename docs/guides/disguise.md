@@ -7,17 +7,21 @@ hide:
 
 === "Android"
 
+    <!-- film disguise -->
+
     ### Find Glitch
 
-    In your launcher look for **Fast Weather** or **Easy Cam**, whichever you chose. Open that icon. You’ll see your usual servers.
+    Look for **Fast Weather** or **Easy Cam** in your app list. Tap the name you chose to open Glitch with your usual servers.
 
     ### Restore the icon
 
-    Open **Settings** › **Interface** › **Disguise as app**. Choose **Glitch**, then **Switch**. The window closes. An active VPN stays connected. Open **Glitch** from the launcher.
+    Go to **Settings** › **Interface** › **Disguise as app**. Tap **Glitch**, then **Switch**. The app closes, but if the VPN is on, it stays connected. Look for **Glitch** in your app list and open it again.
 
     ### Change it again
 
-    In the same menu choose the name you want and tap **Switch**. Remember that name before you confirm. This changes the launcher entry. It doesn’t hide Glitch everywhere on Android.
+    In the same menu, choose a new name. Make a note of it before you tap **Switch**. The name and icon change in your app list. You may still see the name Glitch elsewhere in Android.
+
+    <!-- /film -->
 
     ??? question "Where did the quick controls go?"
-        Android’s tile and launcher shortcut are unavailable while disguised. After restoring Glitch, add its tile to Quick Settings again if needed.
+        The Quick Settings tile and the shortcut to connect are unavailable while Glitch uses another name. Restore the Glitch icon first. If the tile is still missing, edit your Android Quick Settings panel and add it again.

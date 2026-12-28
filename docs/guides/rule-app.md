@@ -3,39 +3,42 @@ hide:
   - toc
 ---
 
-# Exclude an Android app in a rule group
+# Bypass the VPN for an Android app
 
-Exclude one browser from the VPN. If you don’t need a [rule group](priority.md), use the [app list](bypass-app.md).
+An Android `app` rule can exclude an entire browser from the VPN. Glitch’s site rules won’t apply in that browser. You can also [add an app exception](bypass-app.md) without turning on **Advanced settings**.
 
 === "Android"
 
-    <!-- film rule-app 0 2 6 8 pending -->
+    <!-- film rule-app -->
 
-    ### Advanced settings
+    ### Check the default route
 
-    In **Settings**, turn on **Advanced settings** if needed, then open **Routing** › **My rules**. Check that **Catch All** is set to **proxy**.
+    In **Settings**, turn on **Advanced settings**. Open **Routing**. To use the VPN for all apps except those you exclude, make sure **Catch All** is set to **proxy**. Tap **My rules** and scroll down to **Rules**.
 
-    ### Choose an installed app
+    ### Choose an app
 
-    Choose **Add rule** › `app`, tap **Choose apps** and select *Chrome*.
+    Tap **Add rule** and select `app`. Tap **Choose apps** and pick a browser such as *Chrome*.
 
-    ### Exclude this browser
+    ### Bypass the VPN for this browser
 
-    Set **Action** to **Direct** and tap **Add**.
+    Under **Action**, select **Direct** and tap **Add**.
 
     ### Check the rule
 
-    Look for `direct` beside *Chrome* or `com.android.chrome`. Site rules won’t affect this browser.
+    In the table, `direct` next to *Chrome* means the browser bypasses the VPN. You may see the package name `com.android.chrome` in place of the browser’s name.
 
     <!-- /film -->
 
-    ??? question "Does the rule say “Not supported in Proxy mode”?"
-        In **Settings** › **Connection** › **Connection mode**, choose **VPN**.
+??? question "Why isn’t my Android app on the list?"
+    Clear **Hide system apps** below the search box.
+
+??? question "Why does my app say “Not supported in Proxy mode”?"
+    Android needs a VPN connection to apply app rules. Open **Settings** › **Connection** › **Connection mode** and choose **VPN**.
 
 ??? question "Why can’t I choose Block or Server?"
     Android app rules can only include an app in the VPN or exclude it.
 
-??? question "Why did the excluded app go offline on Android?"
-    Android’s **Block connections without VPN** also blocks excluded apps. Check the [kill switch settings](kill-switch.md).
+??? question "Why did my Android app lose internet access when I excluded it?"
+    When **Block connections without VPN** is on, Android won’t let excluded apps go online. [Check your kill switch settings](kill-switch.md).
 
-[Find another routing rule](routing.md)
+[Other routing rules](routing.md)

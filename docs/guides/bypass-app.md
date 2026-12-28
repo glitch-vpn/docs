@@ -5,80 +5,86 @@ hide:
 
 # Exclude an app from the VPN
 
-Use one browser for local sites and keep your other apps on the VPN. If only one site needs this, [exclude its domain](bypass.md).
+Exclude a browser and every site you open in it will bypass the VPN. Other apps keep their usual routes. For just one site, [exclude its domain](bypass.md).
 
 === "Android"
 
-    <!-- film bypass-app 0 3 5 6 pending -->
+    <!-- film bypass-app -->
 
-    ### Routing
+    ### Start a new rule
 
-    Open **Settings** › **Routing** and choose **Add rule** in **All through VPN** mode.
+    Open **Settings** › **Routing**. Make sure **All through VPN** is selected, then tap **Add rule**.
 
-    ### Choose the app
+    ### Choose an app
 
-    Choose **App**, tick *Chrome* and keep **Bypass VPN** selected.
+    Tap **App**. Check the box next to an app such as *Chrome*. Leave **Bypass VPN** selected.
 
-    ### Save the exception
+    ### Save your selection
 
-    Choose **Add 1**.
+    Tap **Add 1**. If you picked more than one app, the number on the button shows how many you selected.
 
     ### Check the list
 
-    Find *Chrome* under **Bypass VPN**.
+    You should see *Chrome* under **Bypass VPN**.
 
     <!-- /film -->
 
-    ??? question "Does the rule say “Not supported in Proxy mode”?"
-        In **Settings** › **Connection** › **Connection mode**, choose **VPN**.
+    ??? question "Why does Glitch say “Not supported in Proxy mode”?"
+        Android needs a VPN connection to apply app rules. Open **Settings** › **Connection** › **Connection mode** and choose **VPN**.
 
 === "Windows"
 
-    <!-- film bypass-app-windows 0 3 5 6 pending -->
+    <!-- film bypass-app-windows -->
 
-    ### Routing
+    ### Start a new rule
 
-    Open **Settings** › **Routing** and choose **Add rule** in **All through VPN** mode.
+    Open **Settings** › **Routing**. Make sure **All through VPN** is selected, then click **Add rule**.
 
-    ### Choose the app
+    ### Choose an app
 
-    Choose **App**, tick *Microsoft Edge* and keep **Bypass VPN** selected.
+    Click **App**. Check the box next to an app such as *Microsoft Edge*. Leave **Bypass VPN** selected.
 
-    ### Save the exception
+    ### Save your selection
 
-    Choose **Add 1**.
+    Click **Add 1**. If you picked more than one app, the number on the button shows how many you selected.
 
     ### Check the list
 
-    Find `msedge.exe` under **Bypass VPN**.
+    Look for the filename under **Bypass VPN**. For Microsoft Edge, it’s `msedge.exe`.
 
     <!-- /film -->
 
 === "Android TV"
 
-    <!-- film bypass-tv 0 3 4 -->
+    <!-- film bypass-tv -->
 
-    ### App routing
+    ### Open the app list { #tv }
 
-    Open **Settings**, move to **Routing**, press Right and open **Split tunneling** with **All through VPN** selected.
+    Open **Settings**, highlight **Routing** and press Right on your remote. With **All through VPN** selected, open **Split tunneling**.
 
-    ### Pick apps
+    ### Choose an app
 
-    Tick each app with OK, for example *Chrome*. **Bypass VPN** is already selected on the left, so these apps will connect directly.
+    Highlight an app such as *Chrome* and press OK. With **Bypass VPN** selected on the left, Chrome connects directly to every site you visit.
 
-    ### Check the list
+    ### Check your selection
 
-    Check the tick beside *Chrome*, then press Back.
+    Look for a check mark next to *Chrome*, then press Back on your remote to apply the change.
 
     <!-- /film -->
 
-??? question "No Add rule button at the top?"
-    Turn off **Advanced settings** in **Settings** on your phone or **Settings** › **General** on Windows.
+??? question "Why isn’t my Android app on the list?"
+    Clear **Hide system apps** below the search box on your phone or to the left of the list on your TV.
 
-??? question "Why did the excluded app go offline on Android?"
-    Android’s **Block connections without VPN** also blocks excluded apps. Check the [kill switch settings](kill-switch.md).
+??? question "Where’s the Add rule button?"
+    If you don’t see it at the top, turn off **Advanced settings**. You’ll find the switch in **Settings** on your phone or **Settings** › **General** on Windows. Then go back to **Routing**.
 
-??? question "Can’t find a Windows program?"
-    Choose **Running** while the program is open, or use **Browse…** to pick its `.exe` file. Glitch matches the filename in any folder.
+??? question "What if my Windows program isn’t listed?"
+    Start the program and click **Running**, or click **Browse…** and choose its `.exe` file. The rule applies to every program with that filename, in any folder.
 
-[Find another routing rule](routing.md)
+??? question "How do I remove an exception?"
+    Select **×** next to the app under **Bypass VPN**. On your TV, open **Split tunneling**, highlight the app and press OK to clear the check mark. Then press Back.
+
+??? question "Why did my Android app lose internet access when I excluded it?"
+    When **Block connections without VPN** is on, Android won’t let excluded apps go online. [Check your kill switch settings](kill-switch.md).
+
+[Other routing rules](routing.md)
