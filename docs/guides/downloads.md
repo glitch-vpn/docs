@@ -48,7 +48,10 @@ If your network blocks your provider’s address, Glitch can download updates th
     <!-- /film -->
 
 ??? question "Which downloads use this setting?"
-    Glitch uses your choice for all subscriptions, routing profiles and geo files, even if you turn off **Advanced settings**. On Windows, if you [allow a one-time download with Kill switch on](kill-switch.md#download), that download goes directly. Glitch checks for [app updates](install.md) separately.
+    Glitch uses your choice for all subscriptions, routing profiles and geo files, even if you turn off **Advanced settings**. Glitch checks for [app updates](install.md) separately.
+
+??? question "What if Kill switch is on and the VPN is disconnected on Windows?"
+    With **Through a server** selected, Glitch updates subscriptions and geo files without asking, both manually and on schedule. With **Direct** selected, **Update** tries the subscription’s own servers first. If none returns the list, Glitch asks whether to [download it once without the VPN](kill-switch.md#download).
 
 ??? question "How do I switch back to direct downloads?"
     Open **Connection** › **Download updates** and choose **Direct**. If a download fails or stops halfway, Glitch can retry it through a server.

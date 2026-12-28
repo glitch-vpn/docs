@@ -111,7 +111,7 @@ On the setup screen or home screen, find your subscription, highlight **Update**
     If Glitch couldn’t read part of the list, the update message tells you how many entries it skipped. Send your provider the name of the missing server and the message you saw.
 
 ??? question "What if Kill switch blocks the download on Windows?"
-    Connect to the VPN and update the subscription. If you can’t connect, [allow a single download outside the VPN](kill-switch.md#download).
+    With **Direct** selected and the VPN disconnected, click **Update**. Glitch tries the subscription’s own servers first. If none returns the list, Glitch asks whether to [download once without the VPN](kill-switch.md#download). **Update all** asks once for all subscriptions. **Add** asks before downloading a new subscription.
 
 ## Check data usage and renew your subscription { #traffic }
 

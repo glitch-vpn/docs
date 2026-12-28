@@ -141,14 +141,14 @@ Choosing **Later** in Add leaves the subscription saved for automatic retries.
 On Android TV, Glitch shows `support-url` as text for a refusal and for the reasons in the
 table above. Keep the address short. On Home the user can choose **Update** or **Delete**.
 
-If the Windows Kill switch blocks the request, Add shows **Download blocked by Kill switch**.
-If offered, **Allow** lets Glitch download the subscription once without the VPN.
-Serve the list at the subscription URL itself. A redirect to a different scheme, host or port
-needs separate approval. If the old address supplies no servers, the new subscription address
-also needs a separate **Allow**, even on the same host. If the old address supplies servers,
-the move waits for a regular update.
-This request skips the fallback, cache validators, routing profile
-and geo files. Glitch requests the subscription again after connecting.
+On Windows with Kill switch on, the VPN disconnected and downloads set to **Direct**,
+**Update** first tries the subscription’s own servers. If none returns the list, Glitch asks
+whether to [download without the VPN](../guides/kill-switch.md#download). **Update all** asks once
+for all subscriptions. **Add** asks before the first request.
+
+Approval covers one download per subscription, including HTTPS redirects and a new HTTPS
+address you supply, even on another host. This direct download skips the fallback, cache
+validators, routing profile and geo files. Glitch requests the subscription again after connecting.
 
 ## What the client shows of your answer
 
@@ -228,7 +228,8 @@ attempt. Glitch skips quick retries when it detects that the device is offline.
 ## Redirects and timeouts
 
 Glitch follows up to five `301`, `302`, `303`, `307` or `308` redirects, including changes of host.
-It refuses HTTPS to HTTP and public to local redirects.
+Glitch refuses a redirect from HTTPS to HTTP and shows **Link leads to insecure http**.
+It also refuses redirects from public to local addresses.
 
 Over HTTPS, a `301` or `308` to another host can [move the subscription](subscription.md#moving-a-subscription)
 from the primary or a proposed address. Move headers take priority. A same-host redirect or

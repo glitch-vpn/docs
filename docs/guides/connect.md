@@ -160,7 +160,8 @@ hide:
     | **Device limit reached** | Select **Account** to [remove an old device](subscriptions.md#hwid). If you see **Support** instead, ask your provider to remove it for you. |
     | **Subscription expired**, **Traffic used up** or **Payment required** | Select **Renew** to visit your provider’s website. |
     | **Unsupported server format** or **No servers** | Select **Support** to ask which link to use with Glitch. If you see **Account** instead, look for the link on your account page. |
-    | **Download blocked by Kill switch** | Glitch hasn’t saved the link yet. On Windows, you can [allow a single download outside the VPN](kill-switch.md#download). |
+    | **Add subscription bypassing Kill switch?** | On Windows, select **Add** to [download once without the VPN](kill-switch.md#download) or **Cancel** to connect first. |
+    | **Download blocked by Kill switch** | Glitch hasn’t saved the link yet. Connect to the VPN and try again. |
 
     If Glitch can’t open your provider’s page, the button changes. Select it again to open another page. If it says **Try again**, Glitch will request the server list instead.
 

@@ -15287,7 +15287,7 @@
        "killSwitch.download"
       ],
       "time": 15.2,
-      "label": "Разрешить",
+      "label": "Обновить",
       "alternative": true
      },
      {
@@ -15420,7 +15420,7 @@
        "killSwitch.download"
       ],
       "time": 15.2,
-      "label": "Allow",
+      "label": "Update",
       "alternative": true
      },
      {

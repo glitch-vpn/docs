@@ -71,14 +71,13 @@ If the VPN disconnects, the kill switch blocks internet access. You can get back
 
 ## Download a subscription on Windows { #download }
 
-If you see **Download blocked by Kill switch** and already have a saved server, connect to it in VPN mode and retry the download.
+With **Kill switch** on and the VPN disconnected, click **Update**. If [**Download updates**](downloads.md) is set to **Direct**, Glitch first tries the subscription’s own servers. If none returns the list, Glitch asks **Update "Example VPN" bypassing Kill switch?**
 
-If you need this subscription to connect, you can let Glitch download it once without the VPN. The site will see your IP address. If the link starts with `http://`, others on the network can also read the link.
+Click **Update** to download once without the VPN. To use the VPN, click **Cancel**, connect and try again. <!-- view kill-switch-windows killSwitch.download -->
 
-Check that the domain above the button matches the domain in your provider’s link. If you trust the site, click **Allow**. If the site redirects you to a different domain, port or protocol, Glitch will ask again. Check the new address before allowing it. <!-- view kill-switch-windows killSwitch.download -->
+- **Update all subscriptions bypassing Kill switch?** Click **Update all** to confirm once for all subscriptions.
+- **Add subscription bypassing Kill switch?** Click **Add** to download the new subscription.
 
-If your provider sends a new subscription link and the old link returns no servers, Glitch asks you to allow the new download separately, even on the same domain.
+The kill switch stays on. Your approval covers one direct download per subscription, including HTTPS redirects and a new HTTPS link from your provider. Each site sees your IP address. With `http://`, others on the network can also read the link.
 
-Glitch downloads the subscription directly, regardless of your [download settings](downloads.md). The kill switch stays on. Update subscriptions one at a time. Glitch won’t offer **Allow** when you update several at once.
-
-If you see **Kill switch** instead of **Allow**, you’ll need to turn off the block to download without a VPN. While it’s off, all apps can connect directly to the internet. Click **Kill switch**, turn it off under **Connection** and retry the download. Turn the kill switch back on as soon as the download finishes.
+If you select **Through a server**, Glitch uses that server for manual and scheduled updates to subscriptions and geo files without asking.
