@@ -19,7 +19,7 @@ To move rules to another device, export a profile and import the file into Glitc
 
     ### Import a profile
 
-    Tap **New group** and give it a name. For a JSON profile, tap **Import from file** and open the file. If you have a profile link, tap **Import from link** and paste it. Tap **Create**. Glitch turns the group on for all servers.
+    Tap **New group** and give it a name. For a JSON profile, tap **Import from file** and open the file. **New group** shows everything the file sets. Review it before you continue. If you have a profile link, tap **Import from link** and paste it. Tap **Create**.
 
     ### Copy rules to a new group
 
@@ -39,7 +39,7 @@ To move rules to another device, export a profile and import the file into Glitc
 
     ### Import a profile
 
-    Click **New group** and give it a name. For a JSON profile, click **Import from file** and open the file. If you have a profile link, click **Import from link** and paste it. Click **Create**. Glitch turns the group on for all servers.
+    Click **New group** and give it a name. For a JSON profile, click **Import from file** and open the file. **New group** shows everything the file sets. Review it before you continue. If you have a profile link, click **Import from link** and paste it. Click **Create**.
 
     ### Copy rules to a new group
 
@@ -48,7 +48,9 @@ To move rules to another device, export a profile and import the file into Glitc
     <!-- /film -->
 
 ??? question "Will all my rules transfer to the other device?"
-    No. Glitch leaves rules with the **Server** action out of the file. [Create them again](route-to-server.md) on the other device. The file includes **Custom DNS records**, but Glitch skips them during import. [Add them manually](dns.md#advanced).
+    Rules that send traffic to a server, **Auto** or a chain stay out of the file. If you have four such rules, Glitch asks **Export without 4 rules?** before saving. [Create those rules again](route-to-server.md) on the other device.
+
+    Importing the file restores the other rules and settings, including [**Custom DNS records**](dns.md#advanced), DNS servers and geo file addresses on your home network. The file also records whether the group is on and which providers it applies to.
 
 ??? question "What does Glitch copy on the same device?"
     Glitch copies all rules, including those with the **Server** action. Set up DNS and geo file addresses separately. Later changes to the original group won’t affect the copy.
