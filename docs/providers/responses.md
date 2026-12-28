@@ -5,16 +5,23 @@
 | Response | Saved servers | Next automatic request |
 |---|---|---|
 | `200` with servers | Replace the list with the readable entries | Subscription interval |
-| Empty `200` or `204` with [metadata](subscription.md#metadata) | Clear the list | [Empty list schedule](#retry-schedule) |
+| Empty `200` or `204` with [metadata](subscription.md#metadata) | Clear the list unless a move is pending | [Retry schedule](#retry-schedule) |
 | `304 Not Modified` | Keep the list and metadata, update the fetch time | Depends on whether there are servers |
 | [`402 Payment Required`](#402-payment-required) | Depends on the body | Depends on whether there are servers |
-| `401`, `403`, `404` | Keep the list | With servers, wait at least a day |
-| `410 Gone` | Keep the list | After a previous success, stop scheduled updates |
+| `401`, `403`, `404` | Keep the list | With servers and no pending move, wait at least a day |
+| `410 Gone` | Keep the list | Stop scheduled updates after a previous success unless a move is pending |
 | `408`, `429`, `5xx`, other unhandled codes or a network error | Keep the list | [Retry schedule](#retry-schedule) |
 
-For `401`, `403` and `404`, the status reads **The provider rejected the update**.
-For `410` it reads **This subscription has ended**. A temporary failure shows
-**Update failed, will retry**. Glitch tries a saved [fallback URL](#fallback-url) first.
+Glitch tries a saved [fallback URL](#fallback-url) before reporting a failure.
+With saved servers, `401`, `403`, `404` and `410` normally show **The provider rejected the update**.
+If the plan’s expiry date has passed, Glitch shows **Expired**. A temporary failure shows
+**Update failed, will retry**. A device limit or exhausted allowance can explain a refusal instead.
+
+While a [move](subscription.md#moving-a-subscription) is pending, an empty list keeps the saved
+servers, even on `204` or `402`. A `410` does not stop updates and `401`, `403` and `404` do not
+slow them down. Glitch tries the new address on each update. Until it supplies servers,
+Glitch uses the accepted response from the primary or backup, even a `304` or an empty `402`.
+
 No response deletes the subscription. A server removed during a session can stay in use until
 that session ends. Enforce access on your servers.
 
@@ -24,7 +31,11 @@ normally requests a second copy if a nonempty list omits saved servers.
 
 ## Serving no servers
 
-To clear a list deliberately, send a recognized subscription field even when there is no body.
+If you’ve announced a move, first return `200` at the old address with the full server list
+and no move header. Until the device receives that list, an empty response leaves a pending
+move and the saved servers in place, even after expiry.
+
+To clear the list, send `204` with a recognized subscription field on the next update.
 
 ```http
 HTTP/1.1 204 No Content
@@ -42,13 +53,14 @@ To clear the list and show a message, leave the body empty and put the message i
 | Other response | Result |
 |---|---|
 | Empty `200` or `204` without metadata | Failed update. Keep the list and try the fallback |
-| `200` with an HTML page or plain message, no server links and no metadata | Failed update. Keep the list |
-| `200` with an HTML page or plain message, no server links and recognized metadata | Glitch accepts the update, keeps the list and never shows the body |
-| `200` with recognized metadata and a single empty YAML `proxies: []` list, without `proxy-providers` | Clear the list |
+| `200` with an HTML page, regardless of headers | Failed update. Keep the list and try the fallback. Glitch saves only the support and account URLs |
+| `200` with a plain message and no metadata | Failed update. Keep the list and try the fallback |
+| `200` with a plain message and recognized headers | Keep the list. With no saved servers, Glitch can show [the message](#what-the-client-shows-of-your-answer) |
+| `200` with recognized metadata and a single empty YAML `proxies: []` list, without `proxy-providers` | Clear the list unless a move is pending |
 | `200` with `[]`, `{}` or an empty Xray `outbounds` array | Keep the list, even with metadata |
 | Only links Glitch does not read, such as `ssr://` or `socks4://` | Keep the list. Glitch accepts the update if it recognizes a scheme or finds metadata |
 | Only malformed links such as `vless://example.com` | Keep the list, with metadata or without |
-| `304` without a saved list | Still no servers. Glitch asks again without cache validators |
+| `304` without a saved list | **No servers**. Glitch ignores any reason or message in the headers and asks again without cache validators |
 
 Glitch recognizes but skips `ssr`, `hy`, `socks4`, `socks4a`, `snell`, `naive`, `brook`,
 `juicity` and `masque` links. A valid `hysteria://` link counts as a server and can replace
@@ -60,7 +72,7 @@ When the list contains no real servers, Glitch shows the names of these placehol
 - SOCKS at `127.0.0.1:1080` if the response’s `subscription-userinfo` shows expiry or exhausted traffic.
 - An Xray configuration with only `blackhole` outbounds if `announce` matches its name.
 
-A list of placeholders with no unreadable entries clears the
+Unless a move is pending, a list of placeholders with no unreadable entries clears the
 saved list if the subscription URL uses HTTPS or the response has recognized metadata.
 Other addresses, even `127.0.0.1:1` or `0.0.0.0:443`, count as real servers and can replace the list.
 
@@ -76,13 +88,21 @@ A placeholder named “Device limit reached” supplies text only. Send the
 
 | Body | Result |
 |---|---|
-| Usable servers | Update the list and show the payment status |
-| Empty, even without metadata | Clear the list |
+| Usable servers | Update the list and show the plan status |
+| Empty, even without metadata | Clear the list unless a move is pending |
 | Only links Glitch does not read, such as `ssr://` or `socks4://` | Keep the list |
-| Plain message without metadata in the body | Keep the list and show the message if no servers remain |
+| Plain message without metadata in the body | Keep the list. With no saved servers, Glitch can show [your message](#what-the-client-shows-of-your-answer) |
 
-Glitch reads the metadata and shows **Payment required. Contact the provider**.
-Send `200` with servers after payment. A `304` also clears the payment status but cannot restore servers.
+If the response supplies no servers, a [device limit](devices.md#device-limits) comes first.
+With or without servers, Glitch checks `subscription-userinfo` in this response for expiry,
+then exhausted traffic. If none applies, Glitch shows **Payment required**. With saved servers,
+the provider page reads **Payment required. Contact the provider**.
+
+If the allowance resets, send a future `subscription-refill-date`. At the reset, the provider
+page and list switch from exhausted traffic to payment required without waiting for an update,
+unless the plan has expired. Glitch ignores reset dates already past when the response arrives.
+
+Send `200` with servers after payment. A `304` clears the payment status only with a saved list.
 
 ## When Add finds no servers
 
@@ -94,24 +114,28 @@ On the **Add configuration** screen, the first matching condition determines the
 | `408` or `5xx` | **Server unavailable (408)** or the corresponding `5xx` code |
 | `429` | **Too many requests (429)** |
 | [Device-limit header](devices.md#device-limits) | **Device limit reached** |
-| `402`, expiry reached, or upload plus download at or above a positive total | **Subscription expired**, or **Traffic used up** if the saved allowance is exhausted and the date has not passed |
+| Expiry reached in this response | **Subscription expired** |
+| Upload plus download equals or exceeds a positive total in this response | **Traffic used up** |
+| `402` | **Payment required** |
+| Other `4xx` with no expiry date and a past saved expiry | **Subscription expired** |
 | Other `4xx` | **Not found (404)** or a refusal with the code, such as **Rejected by the provider (403)** |
 | Unreadable server entries, including unsupported protocols | **Unsupported server format** |
+| An HTML page, or a plain message with no subscription metadata | **No subscription at this link** |
 | None of the above | **No servers** |
 
-For a refusal, Glitch can use the saved expiry if the response supplies none. When traffic runs out,
-a future `subscription-refill-date` gives the user the reset date.
+When traffic runs out, a future `subscription-refill-date` gives the user the reset date.
 
 On a phone or computer, Add and Home offer the same provider links when there are no servers.
 
 | Reason | First choice | If absent |
 |---|---|---|
-| Expired or out of traffic | **Renew** opens `profile-web-page-url` | **Renew** opens `support-url` |
+| Payment required, expired or out of traffic | **Renew** opens `profile-web-page-url` | **Renew** opens `support-url` |
 | Device limit | **Account** | **Support** |
 | Empty or unreadable list | **Support** | **Account** |
 
-A refusal offers **Paste link**. For network failures or missing links, Add offers **Try again**
-and Home offers **Update**. Returning from the provider’s page triggers another request.
+A refusal or **No subscription at this link** offers **Paste link**. For network failures or
+missing links, Add offers **Try again** and Home offers **Update**. Returning from the provider’s
+page triggers another request.
 Choosing **Later** in Add leaves the subscription saved for automatic retries.
 
 On Android TV, Glitch shows `support-url` as text for a refusal and for the reasons in the
@@ -120,7 +144,10 @@ table above. Keep the address short. On Home the user can choose **Update** or *
 If the Windows Kill switch blocks the request, Add shows **Download blocked by Kill switch**.
 If offered, **Allow** lets Glitch download the subscription once without the VPN.
 Serve the list at the subscription URL itself. A redirect to a different scheme, host or port
-needs separate approval. This request skips the fallback, cache validators, routing profile
+needs separate approval. If the old address supplies no servers, the new subscription address
+also needs a separate **Allow**, even on the same host. If the old address supplies servers,
+the move waits for a regular update.
+This request skips the fallback, cache validators, routing profile
 and geo files. Glitch requests the subscription again after connecting.
 
 ## What the client shows of your answer
@@ -133,17 +160,25 @@ support-url: https://example.com/support
 {"detail":"This link was replaced. Copy the new link from your account."}
 ```
 
-When there are no servers, Add and Home show up to 300 UTF-16 code units.
-Glitch takes `announce` first, then placeholder names,
-then the body of an HTTP error (`400` or higher). Send UTF-8 plain text or a JSON object.
-Glitch checks for a string in `message`, `detail` and `error`, in that order.
-HTML pages and JSON arrays supply no message here. For `402`, send the message alone in the body
-and put metadata in the headers.
+With no servers, Add and Home show up to 300 UTF-16 code units. Glitch takes `announce` first,
+then placeholder names, then a message from the response body. For `402` or a `200` with
+subscription metadata, put the metadata in the headers and the message alone in the body.
 
-The notification centre records a `4xx` refusal except `402`, `408` and `429`. It shows the code
-and up to 200 UTF-16 code units of the body, stripping HTML tags, scripts and styles. JSON appears as text.
-Glitch records only the first refusal until an update succeeds. Leave out credentials
-and internal error details.
+Send UTF-8 plain text or a JSON object. Glitch reads the body regardless of `Content-Type`.
+For JSON it takes the first string in `message`, `detail` or `error`, in that order.
+Glitch skips text starting with `<`, JSON arrays and malformed JSON objects. It strips inline
+tags, scripts and styles. A message can start with `#`, as in `#403 Account paused`.
+
+Glitch keeps links, including their query strings. It omits the whole message if it repeats
+a requested path outside a link, as in `Cannot GET /sub/abc123token`. This includes paths
+requested during redirects. Glitch also skips subscription metadata and anything it recognizes
+as a server list or configuration, even in base64. Leave out credentials and internal error details.
+
+For a `4xx` refusal except `402`, `408` and `429`, the notification centre shows the code and,
+when known, the reason (**Device limit reached**, **Subscription expired** or **Traffic used up**).
+It includes up to 200 UTF-16 code units of filtered body text.
+Each refusal updates the same notice without reopening it. After a successful update, the next
+refusal creates a new notice.
 
 ## Fallback URL
 
@@ -155,25 +190,27 @@ Glitch tries the saved address once after a failed request, including timeouts, 
 unrecognized empty responses and `401`, `403`, `404` or `410`. It sends the same `x-hwid` if enabled,
 without cache validators. An accepted `200`, `204`, `304` or `402` skips the fallback.
 
-The fallback result applies unless one of these conditions holds.
+An accepted backup response takes precedence. If the backup also fails, its result applies
+with these exceptions.
 
-- The primary returned an HTTP response and the fallback did not respond.
-- The primary returned a temporary HTTP failure and the fallback returned `401`, `403` or `404`.
-- Both responses were temporary failures and the primary supplied a valid `Retry-After`.
+- If the backup is unreachable, the primary’s response stands. For a primary `410`, Glitch
+  retries both addresses on the usual schedule.
+- A backup `401`, `403` or `404` leaves a temporary HTTP failure from the primary in effect.
+- A failed backup, even a `410`, respects the primary’s `Retry-After`. Without that wait or
+  a pending move, a backup `410` can stop scheduled updates after a previous success.
 
-If the primary returned `410` and the fallback was unreachable, Glitch treats the failure
-as temporary and retries both addresses on the usual schedule. A `410` from the fallback
-always takes effect.
-
-Repeat `fallback-url` in each replacement response, including one served by the fallback.
-A `304` keeps the address. See [address restrictions](routing.md#addresses-you-name).
+Only an accepted `200`, `204` or `402` from the primary sets or replaces `fallback-url`.
+Repeat it to keep the backup. Omitting it withdraws the backup unless a move is pending.
+A `304`, a failed request or the backup’s own response leaves it unchanged, even if the backup
+sends `fallback-url`. A move clears the old backup. Send `fallback-url` with the new primary’s first list.
+See [address restrictions](routing.md#addresses-you-name).
 
 ## Retry schedule
 
 With servers, the user chooses Auto, 1, 4, 12 or 24 hours. Auto uses `profile-update-interval`
-or 12 hours. A `401`, `403` or `404` raises the interval to at least 24 hours. Glitch checks for due
-updates at startup and every 15 minutes while running. Android also schedules a background check
-about once an hour.
+or 12 hours. Unless a move is pending, `401`, `403` and `404` raise the interval to at least 24 hours.
+Glitch checks for due updates at startup and every 15 minutes while running. Android also schedules
+a background check about once an hour.
 
 Without servers, Glitch waits 1, 5, 15 and 30 minutes between attempts, then retries hourly.
 It can retry when the network returns or the user reopens the app, even after a `410`
@@ -191,10 +228,18 @@ attempt. Glitch skips quick retries when it detects that the device is offline.
 ## Redirects and timeouts
 
 Glitch follows up to five `301`, `302`, `303`, `307` or `308` redirects, including changes of host.
-It refuses HTTPS to HTTP and public to local redirects. Redirects leave the saved URL unchanged.
-To move permanently, send [`new-url` or `new-domain`](subscription.md#metadata) for confirmation.
+It refuses HTTPS to HTTP and public to local redirects.
+
+Over HTTPS, a `301` or `308` to another host can [move the subscription](subscription.md#moving-a-subscription)
+from the primary or a proposed address. Move headers take priority. A same-host redirect or
+a redirect from a backup alone cannot move the subscription.
+
+For a chain of `301` and `308` redirects, Glitch remembers the last target if its host differs
+from the starting host. The first `302`, `303` or `307` and all later redirects apply only to this
+download. If the download supplies servers, Glitch saves the permanent target without a second
+request. Otherwise it retries that target on each update unless an earlier move is pending.
 
 Allow at most ten seconds to connect, receive the response headers or wait between body chunks.
 Glitch allows five minutes for the whole download, including redirects and attempts through
-your servers. With a saved fallback, each address gets half that time.
+your servers. Each request gets an equal share of the time left among known addresses still to try.
 The [body limit](subscription.md#body-formats) is 8 MiB.

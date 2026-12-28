@@ -40,7 +40,8 @@ Remove an old device from your account to free a slot.
 On a phone or computer, **Add configuration** and Home show **Device limit reached** when there
 are no servers. They offer **Account** or, if there is no account link, **Support**. A `403` keeps
 any saved servers. To [clear the list](responses.md#serving-no-servers), send `204` with
-`profile-title` as well as the device-limit header.
+`profile-title` as well as the device-limit header. While a [move](subscription.md#moving-a-subscription)
+is pending, even a `204` keeps the saved servers.
 
 | Response headers | Device limit detected |
 |---|---|

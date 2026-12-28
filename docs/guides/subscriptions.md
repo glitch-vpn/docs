@@ -80,7 +80,10 @@ Glitch updates subscriptions automatically. If you’ve renewed but still see th
     [Send the subscription from your phone or computer](tv.md) or [enter a link with the remote](tv.md#remote).
 
 ??? question "What if I add the same link twice?"
-    Glitch updates the existing subscription.
+    Glitch updates the existing subscription. If two subscriptions end up with the same link, Glitch combines them when the VPN is off and it can keep your routing settings.
+
+??? question "My provider changed the subscription link. Do I need to add it again?"
+    Glitch switches automatically if your provider sends it the new link and both links start with `https://`. Glitch tries the new link on each update. Until it gets servers there, it keeps your old link, backup address and server list.
 
 ??? question "My provider changed the servers. Why am I still on the old one?"
     Glitch can keep your existing connection running after the server list changes. [Choose a server](change-server.md) from the updated list. If you’re using **Auto**, disconnect and reconnect so Glitch picks from the new list.
@@ -151,6 +154,3 @@ If one update fails, open that subscription and select **Update** or [change how
 
 ??? question "Which downloads can wait for Wi-Fi?"
     On Android, open **Settings** › **Connection** and turn on **Background downloads on Wi-Fi only**. Glitch will postpone automatic geo file downloads on networks Android marks as metered. Subscription updates and downloads you start yourself can still use mobile data.
-
-??? question "A new subscription address appeared. What changes?"
-    Compare the domains under **Current** and **New**. Ask your provider about any unfamiliar domain, especially if the offer came over HTTP. Select **Move** to download the subscription from the new address and use it for future updates. To keep using the original link, select **Keep current address**.

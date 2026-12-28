@@ -192,6 +192,7 @@ profile, including a null or oversized list, an invalid target, a repeated hop n
 Use public HTTPS URLs with ASCII hostnames for `geoip`, `geosite`, `autorouting` and `fallback-url`.
 If the subscription or a redirect used HTTPS, Glitch refuses HTTP URLs. An HTTPS request cannot
 redirect to HTTP. A separately fetched profile also inherits restrictions from its own redirects.
+[Subscription moves](subscription.md#moving-a-subscription) require HTTPS at both addresses.
 
 A local address is allowed only when the subscription and the route that delivered the setting
 stayed on the user’s network. Glitch checks the written host, including loopback, private,
@@ -206,7 +207,8 @@ link-local and shared ranges, single-label names and the following suffixes.
 | `geoip` or `geosite` | The URL is dropped. The rules inherit the [default file](geo.md#which-file-a-rule-uses) |
 | DNS resolver | Glitch skips that resolver |
 | `autorouting` | The subscription still loads. The previous rules stay |
-| `fallback-url` | Glitch stores no fallback |
+| `fallback-url` | Glitch ignores the address. The [primary’s fallback rules](responses.md#fallback-url) apply as if omitted |
+| `new-url` or `new-domain` | Glitch ignores the proposed address |
 
 ## Apps in and out of the tunnel
 

@@ -156,9 +156,9 @@ hide:
     | **No internet** | Check that you’re online, then select **Try again**. |
     | **Address unreachable** | Check the address against your provider’s link and select **Try again**. |
     | Server unavailable (503) or Too many requests (429) | Select **Try again**. If the error persists, select **Later**. Glitch will request the list again automatically. |
-    | Not found (404) or Rejected by the provider (403) | Get a fresh link from your provider. Copy it, select **Paste link**, check the address and select **Add**. |
+    | Not found (404), Rejected by the provider (403) or **No subscription at this link** | Get a fresh link from your provider. Copy it, select **Paste link**, check the address and select **Add**. |
     | **Device limit reached** | Select **Account** to [remove an old device](subscriptions.md#hwid). If you see **Support** instead, ask your provider to remove it for you. |
-    | **Subscription expired** or **Traffic used up** | Select **Renew** to visit your provider’s website. |
+    | **Subscription expired**, **Traffic used up** or **Payment required** | Select **Renew** to visit your provider’s website. |
     | **Unsupported server format** or **No servers** | Select **Support** to ask which link to use with Glitch. If you see **Account** instead, look for the link on your account page. |
     | **Download blocked by Kill switch** | Glitch hasn’t saved the link yet. On Windows, you can [allow a single download outside the VPN](kill-switch.md#download). |
 

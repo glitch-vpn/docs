@@ -29,7 +29,7 @@ Glitch is a VPN client. Add a subscription link from your provider, or a config 
 ## What the app connects to
 
 - Your servers.
-- The subscription addresses you add and any fallback, redirect or routing profile addresses the provider supplies. Subscription requests include a random [installation ID](guides/subscriptions.md#hwid) by default.
+- The subscription addresses you add and any replacement, fallback, redirect or routing profile addresses the provider supplies. Subscription requests include a random [installation ID](guides/subscriptions.md#hwid) by default.
 - GitHub for updates to the built-in v2fly geo files your rules use, about every 30 days for IP lists and every 7 days for domain lists. If an update fails, Glitch checks again daily. Glitch also checks geo file addresses you or your provider specify for active rules.
 - The DNS servers you choose or your routing profile specifies. The default is Cloudflare’s `1.1.1.1`. An IPv6-only WireGuard tunnel also uses `2606:4700:4700::1111` by default.
 - Glitch looks up VPN server names outside the tunnel. It can ask your device’s DNS server, the one you or a routing profile set, Cloudflare or Google. If a server link specifies a DNS server for an ECH key, Glitch asks it outside the tunnel.

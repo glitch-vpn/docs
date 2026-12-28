@@ -15,15 +15,15 @@ The user can change [`x-hwid`](devices.md) or turn off sharing. Serve the subscr
 Glitch warns about HTTP and addresses on the user’s network.
 
 If the connection fails or breaks during a download, Glitch can retry through up to three
-of your saved servers by default. If your site returns an HTTP error, Glitch skips those retries.
+of your saved servers by default. An HTTP error on a direct request stops those retries.
 Allow requests for the subscription, routing profile and geo files from your servers’ IP addresses.
 
 With a saved list, Glitch sends `If-None-Match` for a stored `ETag` and `If-Modified-Since` for
 `Last-Modified`. These headers go only to the initial URL, never to redirect targets or the fallback.
 Return `304` only when the subscription, including its metadata, is unchanged.
 
-Glitch can send the [fallback](responses.md#fallback-url) server’s validators to the main address.
-Derive `ETag` from the content on both hosts so different lists never share a tag.
+After a list from a redirect or [fallback](responses.md#fallback-url), Glitch requests the full
+list on the next update.
 
 ## Body formats
 
@@ -222,8 +222,8 @@ trojan://example-one@de.example.com:443?security=tls&sni=de.example.com#Frankfur
 | `routing` | [Routing profile](routing.md) as JSON, base64 JSON, a routing link or `off` |
 | `routing-enable` | `0`, `false` or `off` withdraws the profile |
 | `per-app-proxy-mode`, `per-app-proxy-list` | [Android app rules](routing.md#apps-in-and-out-of-the-tunnel) |
-| `new-url` | Complete replacement subscription URL. The user confirms the move |
-| `new-domain` | Replace just the host, keeping the scheme, port, path and query. Send a bare host. `new-url` takes priority |
+| `new-url` | Each user’s own [new HTTPS subscription URL](#moving-a-subscription) |
+| `new-domain` | Bare ASCII host for the whole panel. Keeps the scheme, port, path and query. `new-url` takes priority |
 | `fallback-url` | [Backup subscription URL](responses.md#fallback-url) for failed requests |
 
 For the name, Glitch tries `profile-title`, then `subscription-name`, then the filename in
@@ -231,18 +231,48 @@ For the name, Glitch tries `profile-title`, then `subscription-name`, then the f
 For titles and announcements, Glitch reads UTF-8 in headers and `#` lines. For example,
 `base64:RXhhbXBsZSBWUE4=` decodes to “Example VPN”.
 
-Repeat the fields you want to keep on each accepted `200`, `204` or `402` response. Missing traffic, dates,
-support and account URLs, update interval and fallback are cleared.
+Repeat the fields you want to keep on each accepted `200`, `204` or `402` response. Glitch clears
+missing traffic figures, dates, support and account URLs and the update interval.
+Only the primary can change the [fallback](responses.md#fallback-url).
 Omitting `announce` leaves the message in the user’s notification centre.
 An omitted name keeps the existing name. [Routing has separate withdrawal rules](routing.md#withdrawing-your-rules).
-A `304` keeps the metadata. On a failed update, valid support and account URLs can still update
-those two buttons.
+A `304` keeps the metadata but can still [name a new address](#moving-a-subscription).
+On a failed update, valid support and account URLs can still update those two buttons.
 
-To move a subscription, return `200` with `new-url` and the current server list at the old address.
-Keep sending this response until requests to that address stop. Glitch asks each user to confirm.
-If they decline, Glitch asks again only after the app restarts.
-Accepting the move preserves the list and settings. A redirect leaves the subscription URL unchanged.
-Glitch refuses HTTPS to HTTP and public to local moves. See [address restrictions](routing.md#addresses-you-name).
+## Moving a subscription
+
+1. Serve each user’s list at the new HTTPS address.
+2. At the old HTTPS address, return `200` with the current list. If only the host changes,
+   send `new-domain: new.example.com` for the whole panel. Otherwise, send each user’s own
+   link, for example `new-url: https://new.example.com/sub/abc123token`. One shared URL
+   gives everyone the same account.
+3. Keep sending the list and header for several weeks, and longer than any
+   `profile-update-interval` you’ve sent. A closed app or an offline device learns of the move
+   only at its next [update](responses.md#retry-schedule). Once you retire the old address,
+   users whose devices missed the header need the new link.
+
+Glitch ignores non-ASCII hosts in either header. Use Punycode, for example `.xn--p1ai` for `.рф`.
+On a backup response, `new-domain` replaces the host in the primary URL.
+Glitch ignores moves from or to HTTP and from a public address to the user’s network.
+See [address restrictions](routing.md#addresses-you-name).
+
+Glitch tries the new address on each update, even after a `304` or a restart. It switches
+without asking the user as soon as the new address supplies servers. Until then it keeps the
+old address, backup and server list. An [empty list](responses.md#what-happens-to-the-server-list)
+does not clear the servers and a `410` does not stop retries.
+
+To cancel a pending move, serve the list at the old address without a move header.
+To bring back devices that already moved, send the old address in a move header from the new one.
+
+Glitch checks the final response for move headers first, even on a refusal or a backup request,
+then the first redirect. Without a valid move header, a
+[permanent redirect to another host](responses.md#redirects-and-timeouts) can move the subscription.
+Glitch tries up to five distinct addresses per update and moves once. If the new list names
+another address, Glitch tries it on the next update.
+
+Give each subscription a distinct URL. Glitch merges subscriptions with the same full URL,
+including the path and query. It ignores host case, the default port and the name after `#`.
+The merge waits until the VPN is idle and Glitch can preserve the user’s routes and edits.
 
 ## Traffic and expiry
 

@@ -77,6 +77,8 @@ If you need this subscription to connect, you can let Glitch download it once wi
 
 Check that the domain above the button matches the domain in your provider’s link. If you trust the site, click **Allow**. If the site redirects you to a different domain, port or protocol, Glitch will ask again. Check the new address before allowing it. <!-- view kill-switch-windows killSwitch.download -->
 
+If your provider sends a new subscription link and the old link returns no servers, Glitch asks you to allow the new download separately, even on the same domain.
+
 Glitch downloads the subscription directly, regardless of your [download settings](downloads.md). The kill switch stays on. Update subscriptions one at a time. Glitch won’t offer **Allow** when you update several at once.
 
 If you see **Kill switch** instead of **Allow**, you’ll need to turn off the block to download without a VPN. While it’s off, all apps can connect directly to the internet. Click **Kill switch**, turn it off under **Connection** and retry the download. Turn the kill switch back on as soon as the download finishes.
