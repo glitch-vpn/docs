@@ -8,7 +8,11 @@ hide:
 To install Glitch for the first time, open [Glitch releases](https://github.com/glitch-vpn/glitch/releases) and expand *Assets* under the latest release. If you already have Glitch, you can check for updates in the app.
 
 ??? question "What does Pre-release mean?"
-    It’s a test version. Glitch checks for stable updates only. Download test versions from the releases page.
+    It’s a test version. If you have rc.5 or earlier, you need one manual update. Download and install rc.6 from the releases page.
+
+    To get notified about release candidates as well as stable releases, open [**Settings** › **Notifications**](notifications.md#updates) and turn on **Test versions** below **App updates**.
+
+    The switch is on by default in a release candidate and off in a stable release. If you change it, Glitch remembers your choice.
 
 === "Android"
 
@@ -16,7 +20,10 @@ To install Glitch for the first time, open [Glitch releases](https://github.com/
 
     ### Choose an APK
 
-    For most phones, download the file ending in `-arm64-v8a.apk`. If Android reports that it’s incompatible, download `-armeabi-v7a.apk` for 32-bit ARM. For 64-bit Intel or AMD, use `-x86_64.apk`.
+    If you’re unsure which file to choose, download `Glitch-<version>-universal.apk` (about 120 MB). It works on any supported Android phone. On your first in-app update, Glitch automatically downloads the smaller APK for your phone.
+
+    ??? question "Which smaller file can I use?"
+        For most phones, download the file ending in `-arm64-v8a.apk`. If Android reports that it’s incompatible, download `-armeabi-v7a.apk` for 32-bit ARM. For 64-bit Intel or AMD, use `-x86_64.apk`.
 
     ### Install Glitch
 
@@ -77,7 +84,10 @@ To install Glitch for the first time, open [Glitch releases](https://github.com/
 
     ### Choose an APK for your TV
 
-    If you’re unsure which file to download, start with `-armeabi-v7a.apk`. Even TVs with a 64-bit processor can run 32-bit Android. If Android says the file is incompatible, download `-arm64-v8a.apk` for ARM or `-x86_64.apk` for Intel or AMD.
+    If you’re unsure which file to download, choose `Glitch-<version>-universal.apk` (about 120 MB). If your TV is low on space, try `-armeabi-v7a.apk` first. Even TVs with a 64-bit processor can run 32-bit Android.
+
+    ??? question "What if the smaller APK is incompatible?"
+        If Android says the file is incompatible, download `-arm64-v8a.apk` for ARM or `-x86_64.apk` for Intel or AMD.
 
     ### Open the file on the TV
 

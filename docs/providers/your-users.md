@@ -33,7 +33,7 @@ Leave `{{SUBSCRIPTION_LINK}}` as written. Remnawave fills it in for each user.
       "blocks": [
         {
           "title": {"en": "Set up Glitch", "ru": "Настройка Glitch", "zh": "设置 Glitch", "fa": "راه‌اندازی Glitch", "fr": "Configurer Glitch"},
-          "description": {"en": "Install the APK for your device, then open the link in Glitch.", "ru": "Установите APK для своего устройства, затем откройте ссылку в Glitch.", "zh": "安装适合您设备的 APK，然后在 Glitch 中打开链接。", "fa": "فایل APK مناسب دستگاه خود را نصب کنید، سپس پیوند را در Glitch باز کنید.", "fr": "Installez l’APK adapté à votre appareil, puis ouvrez le lien dans Glitch."},
+          "description": {"en": "If you’re unsure which APK to install, choose the file ending in -universal.apk. Then open the link in Glitch.", "ru": "Если не знаете, какой APK установить, выберите файл с окончанием -universal.apk. Затем откройте ссылку в Glitch.", "zh": "安装适合您设备的 APK，然后在 Glitch 中打开链接。", "fa": "فایل APK مناسب دستگاه خود را نصب کنید، سپس پیوند را در Glitch باز کنید.", "fr": "Installez l’APK adapté à votre appareil, puis ouvrez le lien dans Glitch."},
           "svgIconKey": "CloudDownload",
           "svgIconColor": "blue",
           "buttons": [
@@ -109,6 +109,7 @@ For an existing installation, link to [Add another subscription](../guides/subsc
 
     ```text
     1. Install Glitch from https://github.com/glitch-vpn/glitch/releases
+       On Android, if you’re unsure which file to choose, download the one ending in -universal.apk.
     2. Copy the subscription link in the previous message.
     3. Open Glitch and choose Paste link or config. Select Paste, then Add.
     4. When the servers appear, select Done. Finish setup and choose CONNECT.
@@ -122,6 +123,7 @@ For an existing installation, link to [Add another subscription](../guides/subsc
 
     ```text
     1. Установите Glitch с https://github.com/glitch-vpn/glitch/releases
+       Если не знаете, какой файл скачать для Android, выберите файл с окончанием -universal.apk.
     2. Скопируйте ссылку на подписку из предыдущего сообщения.
     3. Откройте Glitch и выберите «Вставить ссылку или конфиг». Нажмите «Вставить», затем «Добавить».
     4. Когда появятся серверы, нажмите «Готово». Завершите настройку и нажмите «ПОДКЛЮЧИТЬ».

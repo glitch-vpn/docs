@@ -62,8 +62,12 @@ hide:
 
     <!-- /film -->
 
-## Turn off automatic update checks { #updates }
+## App updates { #updates }
 
 Open **Settings** and find **Notifications**. On Windows it’s under **General**. On TV, open **Notification settings** under **Notifications**.
 
-Turn off **App updates**. You can still [check manually](install.md). <!-- view notifications notices.manual,notifications-windows notices.manual,notifications-tv notices.manual -->
+To get notified about release candidates as well as stable releases, turn on **Test versions** below **App updates**. It’s on by default in a release candidate and off in a stable release. If you change it, Glitch remembers your choice.
+
+If you have rc.5 or earlier, [install rc.6 manually](install.md) once.
+
+To stop automatic checks, turn off **App updates**. You can still [check manually](install.md). <!-- view notifications notices.manual,notifications-windows notices.manual,notifications-tv notices.manual -->

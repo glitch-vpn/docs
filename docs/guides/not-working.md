@@ -39,9 +39,11 @@ If Glitch shows an error, [look up the message](#messages).
 
 If you see **System keychain not responding**, unlock your device and select **Try again**. On Home, select **Try again** below **The local database could not be opened.** On Windows, make sure you’re signed in to the same Windows account and using the same copy of Glitch you used to add the servers.
 
-If you see **Saved data unavailable on this device** and a **Try again** button, sign back in to Windows and click it. If your Windows password was reset, changing it back may restore access.
+If you see **Saved data unavailable on this device** with **Try again** and **Start over**, the data file may be damaged.
 
-Before you select **Start over**, make sure you have a copy of your links or configs. **Start over** asks for confirmation. Choose **Cancel** to keep your data. **Delete data** deletes all Glitch data on this device, including subscriptions, servers, rules and settings.
+If Glitch mentions your Windows password, sign back in to Windows. If your Windows password was reset, changing it back may restore access.
+
+Select **Try again** if available. Before you select **Start over**, make sure you have a copy of your links or configs. **Start over** asks for confirmation. Choose **Cancel** to keep your data. **Delete data** deletes all Glitch data on this device, including subscriptions, servers, rules and settings.
 
 ??? question "What if Glitch can’t save changes?"
     Check how much storage is left on your device. If you use the portable version on Windows, make sure you can save files in the folder that contains Glitch. Don’t clear the app’s data — it may contain your only copy of the server list.

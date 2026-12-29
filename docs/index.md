@@ -35,7 +35,7 @@ Glitch is a VPN client. Add a subscription link from your provider, or a config 
 - Glitch looks up VPN server names outside the tunnel. It can ask your device’s DNS server, the one you or a routing profile set, Cloudflare or Google. If a server link specifies a DNS server for an ECH key, Glitch asks it outside the tunnel.
 - The [ping address](guides/change-server.md#ping), also used to check the connection, through the server. The default is `https://www.google.com/generate_204`.
 - Cloudflare through the server to show your exit IP and country when you connect, change server or get the connection back. If Cloudflare doesn’t answer, Glitch asks ipify for the IP alone.
-- GitHub Releases for [app updates](guides/install.md). Glitch normally checks at most once a day. On Windows, if the automatic check fails outside the VPN, Glitch tries once more when the VPN connects. [Turn off automatic checks](guides/notifications.md#updates).
+- GitHub Releases for [app updates](guides/install.md). With **Test versions** on, Glitch also reads the list of releases on GitHub. These requests carry no identifier. Glitch normally checks at most once a day. On Windows, if the automatic check fails outside the VPN, Glitch tries once more when the VPN connects. [Turn off automatic checks](guides/notifications.md#updates).
 - Your other device when you transfer a config, logs, a report or routes from the [Routing Inspector](guides/inspector.md) over the local network.
 - When you run [diagnostics](guides/not-working.md#report), the servers you’re testing and, through them, the check addresses you can see and change.
 
