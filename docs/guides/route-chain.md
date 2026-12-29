@@ -76,7 +76,7 @@ Pick two different servers from your list. Requests to the site and its subdomai
     <!-- /film -->
 
 ??? question "Why does Back ask “Discard changes?”"
-    If you go back after changing the servers or their order, you’ll see **The chain won't be saved.** Select **Cancel** to keep editing, then **Done** and **Add** or **Save**. **Discard** takes you back without the changes. Closing the whole panel skips the question.
+    You changed the servers or their order and haven’t saved the chain. At the warning “**The chain won't be saved.**” select **Cancel** to keep editing. To save the chain, select **Done**, then **Add** or **Save**. **Discard** takes you back without the changes. Closing the whole panel skips the question.
 
 ??? question "How do I add a third server?"
     Select **Add server**, choose a different server in row 3, then select **Done**. The site will see the third server’s IP address.

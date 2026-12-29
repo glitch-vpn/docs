@@ -44,7 +44,7 @@ If you see **Saved data unavailable on this device** and a **Try again** button,
 Before you select **Start over**, make sure you have a copy of your links or configs. **Start over** asks for confirmation. Choose **Cancel** to keep your data. **Delete data** deletes all Glitch data on this device, including subscriptions, servers, rules and settings.
 
 ??? question "What if Glitch can’t save changes?"
-    If Glitch can’t save changes, check how much storage is left on your device. If you use the portable version on Windows, make sure you can save files in the folder that contains Glitch. Don’t clear the app’s data — it may contain your only copy of the server list.
+    Check how much storage is left on your device. If you use the portable version on Windows, make sure you can save files in the folder that contains Glitch. Don’t clear the app’s data — it may contain your only copy of the server list.
 
 ## Messages on the home screen { #messages }
 
@@ -55,7 +55,7 @@ Before you select **Start over**, make sure you have a copy of your links or con
 | **Reconnecting** | If Android started the VPN while Glitch was closed, open Glitch so [Auto can check more servers](change-server.md#auto). If the connection doesn’t come back, [switch servers](change-server.md). |
 | **VPN is off, connecting** | On Windows with **Kill switch** off, apps can connect directly. Wait for **Connected** before using them. [How to block traffic outside the VPN](kill-switch.md) |
 | **VPN stopped by the system** | Connect again. If the VPN stops when you switch to another app, [check your startup and battery settings](keep-connected.md). |
-| **VPN failed to start** | If you see **RETRY**, press it. On Android, this can happen if the system can’t check which [selected apps](only-selected.md) are installed, including apps your provider picked. If the VPN still won’t start, [choose a different server](change-server.md). |
+| **VPN failed to start** | If you see **RETRY**, press it. On Android, this can happen if the system can’t [check the list of selected apps](only-selected.md#apps). For other startup problems, [try another server](change-server.md). |
 | **VPN permission denied** | Start the VPN again. When Android asks if Glitch can set up a VPN connection, approve the request. |
 | **Another VPN is active** | Disconnect the other VPN, then connect in Glitch. |
 | **Always-on VPN: another app** | Tap **VPN settings**. Open the settings for the other VPN app and turn off **Always-on VPN**. |
@@ -150,8 +150,8 @@ On Windows, if **Kill switch** is on, wait until you see **Connected**. If you c
 
     Skip the list of addresses at the top of the file. Find your server by name under `servers`, then look for your site’s domain in that server’s `checks` list.
 
-    - `"passed": true` means the site returned a status code between 200 and 299.
-    - `"passed": false` means the check failed. If you see `status` next to the address, the site responded. For example, `301` means the site redirected the request. Your browser may follow the redirect and load the page. Glitch stops at the redirect. If there’s no status code, look under `failure` for the reason.
+    - `"passed": true` means the check passed. A code from 200 to 299 counts as a pass. For an address you added, a redirect to a valid public HTTP or HTTPS address can also pass. Glitch records the code without following the redirect.
+    - `"passed": false` means the check failed. Look for the response code in `status` or, if there’s no code, the reason in `failure`. A redirect at a default address always fails the check.
 
     Glitch saves the addresses you add. After the test, go back to **Check addresses** and remove the one you added. On a phone, tap **Edit**, then **×** next to the address.
 

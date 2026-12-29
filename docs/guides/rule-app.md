@@ -39,7 +39,7 @@ An Android `app` rule can exclude an entire browser from the VPN. Glitch’s sit
     Android app rules can only include an app in the VPN or exclude it.
 
 ??? question "Why do I see a DNS warning?"
-    With **Catch All** set to **direct**, a rule that sends an app through the VPN can trigger the warning. In **Routing**, check [**Enable FakeIp**](dns.md#advanced).
+    The app’s DNS requests can bypass the VPN even when a rule sends the app through it. This can happen when **Catch All** is **direct** and **Enable FakeIp** is off. In **Routing**, check [**Enable FakeIp**](dns.md#advanced).
 
 ??? question "Why did my Android app lose internet access when I excluded it?"
     When **Block connections without VPN** is on, Android won’t let excluded apps go online. [Check your kill switch settings](kill-switch.md).

@@ -80,7 +80,9 @@ For another server, choose **Custom** and enter its address, for example `9.9.9.
 Open **Settings** on your phone or **Settings** › **General** on Windows. Turn on **Advanced settings** and go to **Routing** › **My rules** › **DNS**. If you picked a server such as AdGuard, you’ll see its address in **DNS through VPN**. With **Automatic** or **Provider**, the field starts out empty. <!-- view dns dns.group,dns-windows dns.group -->
 
 ??? question "Why is there a DNS warning under Enable FakeIp?"
-    The warning “**DNS leak: your internet provider will see the sites of the chosen apps**” appears when **Enable FakeIp** is off, **Catch All** is **direct** and an active, supported `app` or `process` rule sends traffic through the VPN or to a server. The app can use the VPN while its DNS requests go directly.
+    An app can use the VPN while its DNS requests bypass it. Your internet provider may then see which sites the app visits.
+
+    Glitch shows “**DNS leak: your internet provider will see the sites of the chosen apps**” when **Enable FakeIp** is off, **Catch All** is **direct** and an active, supported `app` or `process` rule sends traffic through the VPN or to a server.
 
     In **Routing**, check **Enable FakeIp** above the groups. The warning disappears.
 
@@ -91,7 +93,7 @@ Use **DNS through VPN** for sites that go through the VPN and **DNS bypassing VP
 Glitch checks the active groups from top to bottom for each field and uses the first supported setting it finds. [See which group supplies DNS for your server](priority.md).
 
 ??? question "Why does a call fail with my own DNS server?"
-    For UDP traffic, Mihomo can look up a site’s name through the VPN server carrying the traffic. If your DNS server is only reachable from home, try **Automatic** under **DNS server** in standard settings.
+    Your VPN server may not be able to reach your DNS server. For UDP traffic, Mihomo can send DNS requests through the same VPN server as the call. If your DNS server is only reachable from home, try **Automatic** under **DNS server** in standard settings.
 
 ??? question "Why are some DNS servers missing from my provider’s group?"
     Glitch takes up to 16 entries from each DNS list. It skips addresses longer than 512 characters.

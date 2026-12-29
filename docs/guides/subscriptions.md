@@ -83,15 +83,17 @@ Glitch updates subscriptions automatically. If you’ve renewed but still see th
     Glitch updates the existing subscription. If two subscriptions end up with the same link, Glitch combines them when the VPN is off and it can keep your routing settings.
 
 ??? question "My provider changed the subscription link. Do I need to add it again?"
-    Glitch switches automatically if your provider sends it the new link and both links start with `https://`. Glitch tries the new link on each update. Until it gets servers there, it keeps your old link, backup address and server list.
+    You don’t need to add it again if your provider sends the new link to Glitch and both links start with `https://`. Glitch tries the new link on each update. If [HWID sharing](#hwid) is on, the first request already includes your ID, even if the move fails.
+
+    Glitch switches when the new address returns servers. Until then it can still update the list from the old or backup address. An empty response won’t erase your saved servers while the move is pending.
 
 ??? question "My provider changed the servers. Why am I still on the old one?"
     Glitch can keep your existing connection running after the server list changes. [Choose a server](change-server.md) from the updated list. If you’re using **Auto**, disconnect and reconnect so Glitch picks from the new list.
 
 ??? question "The provider rejected the update. Where can I read the reply?"
-    Glitch keeps your servers. If the provider sent an explanation, look for it next to the warning above the server list. Glitch shows up to 300 characters. On a tablet or on Windows, select the warning with an arrow to read the rest. On Windows you can also hover over the reply. On TV, hold OK on the provider’s tile and select **Details**.
+    Look next to the warning above your saved servers. If the provider sent an explanation, you may see just the beginning. On a tablet or on Windows, select the warning with an arrow to expand it. On Windows you can also hover over the reply. On TV, hold OK on the provider’s tile and select **Details**.
 
-    Glitch shows the provider’s announcement first. After a restart you may see the message from the notification instead, even if you dismissed it. Once the provider resolves the problem, select **Update**.
+    Glitch keeps your saved servers. Once the provider resolves the problem, select **Update**.
 
 ## Subscription is too large { #size }
 
@@ -134,7 +136,9 @@ If you see **Renew** in place of the servers, select it to open your provider’
 
 If you see **Device limit reached**, select **Account** and remove a device you no longer use. If you see **Support** instead, ask your provider to remove it. On a TV, or if neither option appears, open your provider’s website on your phone. Then update the subscription on the device that showed the message.
 
-An HWID is a random identifier Glitch creates when you install it. By default, Glitch sends the same ID to all your subscription providers. The same ID goes to backup and replacement subscription addresses and to each site the request is redirected to. Reinstalling Glitch or changing the ID can count as adding another device.
+Glitch creates a random ID (HWID) the first time it needs one and saves it with the app’s data. Reinstalling Glitch or changing the ID can count as adding another device.
+
+By default, Glitch sends the same ID to all your subscription providers. Backup addresses and redirect targets also receive it. Glitch sends it on the first request to a proposed subscription address, even on another site.
 
 ### Find your HWID
 

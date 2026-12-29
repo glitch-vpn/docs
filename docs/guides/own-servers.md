@@ -99,7 +99,7 @@ Deleting a server you’re using disconnects the VPN. On a phone or computer, yo
 On a phone or computer, you can paste the entire config, including `[Interface]` and `[Peer]`, in place of a server link. Keep the private key in the config and don’t share it.
 
 ??? question "Why does my AmneziaWG server see a packet to a reserved address?"
-    When you connect or check ping with AmneziaWG 3 and `S4` above zero, Glitch sends one empty UDP packet inside each tunnel before your data. It goes to port 9 at `192.0.2.1`, or `2001:db8::1` if the tunnel has no IPv4 address. The server may forward it.
+    Glitch sends an empty UDP packet first so the server won’t drop your first data packet. This happens once per tunnel when you connect or check ping with AmneziaWG 3 and `S4` above zero. The packet goes to port 9 at `192.0.2.1`, or `2001:db8::1` if the tunnel has no IPv4 address. The server may forward it.
 
 ??? question "How do I add a server during setup?"
     On a phone or Windows, select **Paste link or config**. Select **Paste**, check the link and select **Add**. Choose **Next** to [set up your home screen](layouts.md).

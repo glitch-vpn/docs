@@ -94,12 +94,14 @@ On a tablet with a wide screen, tap your provider’s tile at the top of the hom
 
 ### Why does Auto take a few seconds to connect? { #auto }
 
-**Auto** uses up to 50 servers on [one engine](compatibility.md). If some eligible servers are left out, Glitch pings the list first. It skips this check if at least ten servers answered in the last six hours, or every eligible server if there are fewer than ten.
+**Auto** can spend up to six seconds checking which servers respond. If none respond, Glitch keeps the saved pings and still tries to connect. To skip this check, choose a single server.
 
-Glitch waits up to six seconds for replies. If none arrive, it keeps the saved pings and still tries to connect. If you disconnect while the servers aren’t responding, Glitch checks again whenever it has to leave servers out, even with recent pings. This continues until a server answers. Pick a single server to skip the check.
+Glitch can use up to 50 servers at a time on [one engine](compatibility.md). It checks ping first if more than 50 servers qualify or if no single engine supports them all. It normally skips the check if ten of those servers answered in the last six hours, or all of them if there are fewer than ten.
 
-??? question "Why does Auto say Reconnecting?"
-    If the device is online but the connection hasn’t responded for ten seconds, Glitch checks other servers from your list that it isn’t using. It waits up to 30 seconds for a reply. It can switch to those that answer if the connection is still down and your routing groups and geo rules can stay in effect. If the problem continues, Glitch waits five minutes before checking again.
+If you disconnect while the servers aren’t responding, Glitch ignores recent pings for this check until a server answers.
+
+??? question "What should I do if Auto keeps saying Reconnecting?"
+    Open Glitch and check that your device is online. After ten seconds without a working connection, **Auto** can check other servers on your list for up to 30 seconds. If the connection is still down, Glitch can switch to servers that answered. It waits five minutes before checking again. To avoid the wait, choose a server yourself.
 
 ??? question "Why does the first page take longer to open?"
     After connecting or switching networks, **Auto** can wait for a server to answer before sending the first request. With the default settings, this can take up to three seconds on Mihomo or one second on Xray.

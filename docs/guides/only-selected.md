@@ -82,12 +82,16 @@ You can use the VPN in one browser and let other apps connect directly by defaul
     Once you choose an installed app for the VPN, apps outside the list connect directly. Add the other browser to **Through VPN** too. [Your provider](priority.md) can also choose apps for the VPN.
 
 ??? question "Can my internet provider see which sites the selected apps visit?"
-    If FakeIp is off, DNS requests can bypass the VPN. On a phone or Windows, turn on **Advanced settings** and [check Enable FakeIp under Routing](dns.md#advanced).
+    It can if FakeIp is off and the apps’ DNS requests bypass the VPN. On a phone or Windows, turn on **Advanced settings** and [check Enable FakeIp under Routing](dns.md#advanced).
 
 ??? question "What if my Windows program isn’t listed?"
     Start the program and click **Running**, or click **Browse…** and choose its `.exe` file. The rule applies to every program with that filename, in any folder.
 
 ??? question "How do I use the VPN for everything again?"
     Select **All through VPN** under **Routing**. On TV, you’ll find it under **Routing** › **Routing mode**. On your phone and on Windows, Glitch hides the **Through VPN** list but keeps your rules. Select **Selected only** to see the list again. If a site or app still connects directly, [check which rules apply](priority.md).
+
+## VPN failed to start on Android { #apps }
+
+Try connecting again. In **Selected only** mode, Android checks which apps on your list and your provider’s list are installed. Glitch skips missing apps. If Android can’t check even one app, Glitch won’t start the VPN.
 
 [Other routing rules](routing.md)

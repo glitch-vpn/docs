@@ -162,9 +162,10 @@ that list, then prefers servers from **Auto** by ping. Glitch pings the first ad
 **Check addresses** through the servers, then tests one server at a time. In this second
 step the requests to the check pages carry `User-Agent: GlitchVPN-Diagnostics/1`.
 
-In the report, a `2xx` response passes. For a user-added address, a redirect to a valid
-public HTTP or HTTPS address can also pass. Glitch records the status without following
-the redirect. The report identifies each check address by scheme, host and port only.
+In the report, a `2xx` response passes. Only a custom check can also pass on `301`, `302`, `303`,
+`307` or `308` with a single `Location` that resolves to a valid public HTTP or HTTPS address.
+Glitch records the status without following the redirect. The report identifies each check
+address by scheme, host and port only.
 
 ### WireGuard and AmneziaWG
 
@@ -307,8 +308,8 @@ without the old address’s cache validators. Repeat any `autorouting` URL you w
 keep fetching. The previous profile stays in place until you replace or withdraw it.
 
 Glitch tries the new address on each update, even after a `304` or a restart. It switches
-without asking the user as soon as the new address supplies servers. Until then it keeps the
-old address, backup and server list. An [empty list](responses.md#what-happens-to-the-server-list)
+without asking the user as soon as the new address supplies servers. While the move is pending,
+the old address or its backup can still update the list. An [empty list](responses.md#what-happens-to-the-server-list)
 does not clear the servers and a `410` does not stop retries.
 
 To cancel a pending move, serve the list at the old address without a move header.

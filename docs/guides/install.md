@@ -64,7 +64,7 @@ To install Glitch for the first time, open [Glitch releases](https://github.com/
     ??? question "Can I run Glitch without installing it?"
         Yes. Download the file ending in `-portable.zip` and extract the whole archive to a folder you can save files to. Leave the `portable` file next to `glitch.exe` and run `glitch.exe`. You’ll need administrator rights to connect to the VPN, even if the service is installed.
 
-        The portable copy stores its data without encryption. Anyone who can open its `userdata` folder can read your server keys. Keep that folder private. Glitch overwrites deleted rows in the portable database. The installed copy encrypts its database.
+        The portable copy stores its data without encryption. Anyone who can open its `userdata` folder can read your server keys. Keep that folder private. The installed copy encrypts its database.
 
     ??? question "How do I update the portable copy without losing my servers?"
         Disconnect the VPN. Look for the Glitch icon next to the clock. If it’s hidden, click the arrow there. Right-click the icon and choose *Quit Glitch*.

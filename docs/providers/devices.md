@@ -6,7 +6,8 @@
 x-hwid: e76b4f291d803a5c67f2b9190dc43ea8
 ```
 
-Glitch generates a random ID of 32 lowercase hex digits and stores it with the app’s data.
+The first time Glitch needs an ID, it generates 32 random lowercase hex digits and stores the ID
+with the app’s data.
 It uses the same ID for all subscriptions, redirects and [fallback requests](responses.md#fallback-url).
 The [proposed address](subscription.md#moving-a-subscription) also receives it on the first request,
 even on another host and before the move takes effect.

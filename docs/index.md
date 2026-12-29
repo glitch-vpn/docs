@@ -28,14 +28,14 @@ Glitch is a VPN client. Add a subscription link from your provider, or a config 
 
 ## What the app connects to
 
-- Your servers. [Auto](guides/change-server.md#auto) can ping them before connecting and while reconnecting.
+- Your servers. Glitch can ping the whole list when you add a subscription, even before you turn on the VPN. [Auto](guides/change-server.md#auto) can check servers before connecting and while reconnecting.
 - The subscription addresses you add and any replacement, fallback, redirect or routing profile addresses the provider supplies. Subscription requests include a random [installation ID](guides/subscriptions.md#hwid) by default.
 - GitHub for updates to the built-in v2fly geo files your rules use, about every 30 days for IP lists and every 7 days for domain lists. If an update fails, Glitch checks again daily. Glitch also checks geo file addresses you or your provider specify for active rules.
 - The DNS servers you choose or your routing profile specifies. The default is Cloudflare’s `1.1.1.1`. An IPv6-only WireGuard tunnel also uses `2606:4700:4700::1111` by default.
 - Glitch looks up VPN server names outside the tunnel. It can ask your device’s DNS server, the one you or a routing profile set, Cloudflare or Google. If a server link specifies a DNS server for an ECH key, Glitch asks it outside the tunnel.
 - The [ping address](guides/change-server.md#ping), also used to check the connection, through the server. The default is `https://www.google.com/generate_204`.
 - Cloudflare through the server to show your exit IP and country when you connect, change server or get the connection back. If Cloudflare doesn’t answer, Glitch asks ipify for the IP alone.
-- GitHub Releases for [app updates](guides/install.md). Automatic checks run at most once a day, with one exception. On Windows, if the check fails outside the VPN, Glitch tries once more when the VPN connects. [Turn off automatic checks](guides/notifications.md#updates).
+- GitHub Releases for [app updates](guides/install.md). Glitch normally checks at most once a day. On Windows, if the automatic check fails outside the VPN, Glitch tries once more when the VPN connects. [Turn off automatic checks](guides/notifications.md#updates).
 - Your other device when you transfer a config, logs, a report or routes from the [Routing Inspector](guides/inspector.md) over the local network.
 - When you run [diagnostics](guides/not-working.md#report), the servers you’re testing and, through them, the check addresses you can see and change.
 

@@ -70,7 +70,7 @@ hide:
     <!-- /film -->
 
 ??? question "Android started the VPN, but sites won’t load with Auto. What should I do?"
-    Open Glitch. With **Always-on VPN** and the app closed, **Auto** can’t [look for a working server outside its current list](change-server.md#auto) until you open the app.
+    Open Glitch. If Android started the VPN while the app was closed, **Auto** can [check other servers on your list](change-server.md#auto) once you open it.
 
 ??? question "Why did Glitch disconnect when I started another VPN?"
     Android allows only one VPN at a time. Disconnect in the other app, then reconnect in Glitch.

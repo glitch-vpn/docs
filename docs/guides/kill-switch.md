@@ -73,7 +73,7 @@ If the VPN disconnects, the kill switch blocks internet access. You can get back
 
 When the VPN starts, Glitch tries to close outgoing TCP connections over IPv4 that would use the tunnel. Programs can then reconnect through the VPN. Even a download you’ve set to bypass the VPN may stop once. Local network connections stay open.
 
-For UDP and for TCP over IPv6, Glitch blocks existing internet connections for 40 seconds. A program can then continue outside the VPN if it keeps the same UDP socket or its IPv6 connection was idle for all 40 seconds. Restart the program after you see **Connected** to make it open a fresh connection.
+Wait for **Connected**, then restart the program so it opens a fresh connection. Glitch tries to block existing UDP and IPv6 TCP connections to the internet for 40 seconds. After that, a program can still bypass the VPN if it keeps using the same UDP socket or if its IPv6 connection was idle for all 40 seconds.
 
 If the VPN goes down, **VPN is off, connecting** means programs can go online directly while Glitch restores the VPN. The message appears on Home and in the system tray. If the window is hidden, Glitch also shows a notification.
 

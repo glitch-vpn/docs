@@ -243,9 +243,10 @@ or 12 hours. Unless a move is pending, `401`, `403` and `404` raise the interval
 Glitch checks for due updates at startup and every 15 minutes while running. Android also schedules
 a background check about once an hour.
 
-Without servers, Glitch waits 1, 5, 15 and 30 minutes between attempts, then retries hourly.
+Without servers, Glitch normally waits 1, 5, 15 and 30 minutes between attempts, then retries hourly.
 It can retry when the network returns or the user reopens the app, even after a `410`
-stops scheduled checks. The user can always request an update.
+stops scheduled checks. Neither event shortens the 24-hour wait after an
+[oversized response](#oversized-responses). The user can always request an update.
 
 `Retry-After` accepts seconds or an HTTP date on temporary HTTP failures such as `429` and `503`.
 It postpones automatic attempts for up to 24 hours, including across restarts. It does not shorten
