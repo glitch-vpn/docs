@@ -81,6 +81,9 @@ You can use the VPN in one browser and let other apps connect directly by defaul
 ??? question "Why does the same site use the VPN in one Android browser but not another?"
     Once you choose an installed app for the VPN, apps outside the list connect directly. Add the other browser to **Through VPN** too. [Your provider](priority.md) can also choose apps for the VPN.
 
+??? question "Can my internet provider see which sites the selected apps visit?"
+    If FakeIp is off, DNS requests can bypass the VPN. On a phone or Windows, turn on **Advanced settings** and [check Enable FakeIp under Routing](dns.md#advanced).
+
 ??? question "What if my Windows program isn’t listed?"
     Start the program and click **Running**, or click **Browse…** and choose its `.exe` file. The rule applies to every program with that filename, in any folder.
 

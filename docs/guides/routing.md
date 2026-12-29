@@ -24,6 +24,9 @@ To use the VPN for most sites and apps, select **All through VPN** and add excep
 
 On your phone or Windows, open a group under **Provider rules** to see the rules your provider sent. The switch beside its name turns the whole group on or off.
 
+??? question "Why are some of my provider’s rules missing?"
+    Glitch leaves out some rules that bypass the VPN for too many sites, including single-character keywords and patterns that match unrelated sites. Glitch keeps the other usable entries.
+
 If you and your provider have different rules for the same site, use **Priority** to choose which list Glitch checks first. Select **My rules** for your list or **Provider rules** for theirs. [Check which rules apply to a server](priority.md).
 
 ## Use a different server

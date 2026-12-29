@@ -88,6 +88,17 @@ Glitch updates subscriptions automatically. If you’ve renewed but still see th
 ??? question "My provider changed the servers. Why am I still on the old one?"
     Glitch can keep your existing connection running after the server list changes. [Choose a server](change-server.md) from the updated list. If you’re using **Auto**, disconnect and reconnect so Glitch picks from the new list.
 
+??? question "The provider rejected the update. Where can I read the reply?"
+    Glitch keeps your servers. If the provider sent an explanation, look for it next to the warning above the server list. Glitch shows up to 300 characters. On a tablet or on Windows, select the warning with an arrow to read the rest. On Windows you can also hover over the reply. On TV, hold OK on the provider’s tile and select **Details**.
+
+    Glitch shows the provider’s announcement first. After a restart you may see the message from the notification instead, even if you dismissed it. Once the provider resolves the problem, select **Update**.
+
+## Subscription is too large { #size }
+
+Ask your provider for a list of at most 20,000 servers that fits in 8 MiB. Glitch keeps your saved servers and waits at least a day before trying again automatically. Once the list is smaller, select **Update** or, while adding the subscription, **Try again**.
+
+If only the routing profile is too large, Glitch keeps the previous rules and can still update the servers. A profile can have up to 50,000 rules. A profile downloaded separately must also fit in 8 MiB.
+
 ## What to do if the subscription has no servers { #no-servers }
 
 ### On a phone or computer
@@ -123,7 +134,7 @@ If you see **Renew** in place of the servers, select it to open your provider’
 
 If you see **Device limit reached**, select **Account** and remove a device you no longer use. If you see **Support** instead, ask your provider to remove it. On a TV, or if neither option appears, open your provider’s website on your phone. Then update the subscription on the device that showed the message.
 
-An HWID is a random identifier Glitch creates when you install it. By default, Glitch sends the same ID to all your subscription providers. Reinstalling Glitch or changing the ID can count as adding another device.
+An HWID is a random identifier Glitch creates when you install it. By default, Glitch sends the same ID to all your subscription providers. The same ID goes to backup and replacement subscription addresses and to each site the request is redirected to. Reinstalling Glitch or changing the ID can count as adding another device.
 
 ### Find your HWID
 
