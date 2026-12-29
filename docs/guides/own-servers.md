@@ -94,6 +94,13 @@ Once you’ve added a server, you can [connect to it](change-server.md) straight
 
 Deleting a server you’re using disconnects the VPN. On a phone or computer, you can restore the server by selecting **Undo** before the message disappears.
 
+## WireGuard and AmneziaWG { #wireguard }
+
+On a phone or computer, you can paste the entire config, including `[Interface]` and `[Peer]`, in place of a server link. Keep the private key in the config and don’t share it.
+
+??? question "Why does my AmneziaWG server see a packet to a reserved address?"
+    When you connect or check ping with AmneziaWG 3 and `S4` above zero, Glitch sends one empty UDP packet inside each tunnel before your data. It goes to port 9 at `192.0.2.1`, or `2001:db8::1` if the tunnel has no IPv4 address. The server may forward it.
+
 ??? question "How do I add a server during setup?"
     On a phone or Windows, select **Paste link or config**. Select **Paste**, check the link and select **Add**. Choose **Next** to [set up your home screen](layouts.md).
 

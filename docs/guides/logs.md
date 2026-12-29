@@ -86,4 +86,9 @@ Close unrelated apps and record just long enough to reproduce the problem. This 
 
     <!-- /film -->
 
+??? question "What does Glitch hide before sharing?"
+    Glitch masks known server addresses, including WireGuard and AmneziaWG peers, the host in a Shadowsocks plugin and the IP address in a TUIC link. To hide app names too, turn on **Hide app names**. Sites you visited can still appear in the preview.
+
+    With an [Android disguise](disguise.md), filenames for logs, routes and diagnostic reports omit `glitch-`.
+
 [Check the route for a request](inspector.md)
