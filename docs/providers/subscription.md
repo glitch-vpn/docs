@@ -35,7 +35,10 @@ list on the next update.
 | Xray JSON | One configuration or a list of configurations with `outbounds` |
 | WireGuard or AmneziaWG `.conf` | One configuration with `[Interface]` and at least one `[Peer]` |
 
-The response body limit is 8 MiB. Each server link or raw WireGuard configuration must fit
+The response body limit is 8 MiB. Send at most 20,000 servers per response, including
+[placeholders](responses.md#serving-no-servers). Exceeding either limit
+[rejects the whole list](responses.md#oversized-responses).
+Each server link or raw WireGuard configuration must fit
 in 65,536 UTF-16 code units. Glitch skips unreadable entries when others work.
 See [responses without usable servers](responses.md#serving-no-servers).
 
@@ -116,13 +119,52 @@ VLESS over TCP with REALITY instead.
 
 ### Mixing protocols
 
-The user can select a server or choose **Auto**, which by default uses the server with
-the lowest ping from a pool of up to 50 servers on one engine.
+The user can select a server or choose **Auto**, which by default favours low ping.
+One pool holds up to 50 servers on one engine, even across several subscriptions.
+When the list exceeds 50, Glitch normally gives up to ten places to the fastest servers that
+answered within six hours of the latest reply, then fills the remaining places by saved ping.
 
 When Glitch chooses the engine, it prefers one that supports the whole pool, favouring xray
 if both do. Otherwise it usually picks the engine that supports more of your servers.
 Servers that need the other engine remain available for manual selection.
 For example, an HTTP proxy and a `wg://` link cannot share a pool.
+
+### Automatic pings
+
+You may see connections from one IP address to many of your servers before the user connects
+to the VPN.
+Glitch can ping the whole list when the user adds a subscription. A ping requests the user’s
+**Ping address** through the server, by default `https://www.google.com/generate_204`.
+
+Before connecting, **Auto** can ping more than 50 servers. It checks when the servers
+it can use won’t all fit in one pool, even on a short list split between engines.
+It skips the check if ten of those servers (all of them on a shorter list) answered in
+the last six hours.
+After a disconnect with the link down, it ignores saved replies for this check until a server
+answers. Glitch allows six seconds for replies and can connect without one.
+
+Both engines can check the whole pool at once when the VPN starts or connections reset.
+While Glitch is open and the device is online, ten seconds without a working connection
+can prompt **Auto** to ping servers outside the current pool for up to 30 seconds.
+If the link stays down,
+Glitch can switch to servers that answer while keeping the active routing groups and geo rules.
+It waits five minutes before checking outside the pool again.
+
+Glitch can also ping several servers to choose one for a [download](../guides/downloads.md).
+While the Windows Kill switch blocks traffic, Glitch skips the ping after adding a
+subscription. **Auto** can still check servers whose settings Glitch recognises as safe.
+
+### Diagnostics
+
+When the user [runs diagnostics](../guides/not-working.md#report), Glitch tests up to
+50 servers from the chosen list. It includes the user’s selected server if it belongs to
+that list, then prefers servers from **Auto** by ping. Glitch pings the first address in
+**Check addresses** through the servers, then tests one server at a time. In this second
+step the requests to the check pages carry `User-Agent: GlitchVPN-Diagnostics/1`.
+
+In the report, a `2xx` response passes. For a user-added address, a redirect to a valid
+public HTTP or HTTPS address can also pass. Glitch records the status without following
+the redirect. The report identifies each check address by scheme, host and port only.
 
 ### WireGuard and AmneziaWG
 
@@ -152,6 +194,10 @@ but cannot connect. For multiple peers, give each a distinct public key and its 
 A nonempty `jc`, `jmin`, `jmax`, `s1`–`s4`, `h1`–`h4` or `i1`–`i5` identifies an AmneziaWG link.
 In a `.conf`, put AmneziaWG settings in `[Interface]` or `[Device]`. Values in `[Device]`
 take precedence. With a nonzero `HeaderProtectionKey`, set each of `S1` through `S4` to at least 12.
+
+With AmneziaWG 3 and `S4` above zero, your server may receive one empty UDP datagram
+inside each tunnel, including during a ping. It goes to `192.0.2.1` on port 9, or
+`2001:db8::1` on port 9 if the tunnel has no IPv4 address.
 
 Glitch cannot connect if you combine `J1`–`J3` or `ITime` from AmneziaWG 1.5 with any
 of the 3.x settings `HeaderProtectionKey`, `ContentPaddingAddition`,
@@ -255,6 +301,10 @@ Glitch ignores non-ASCII hosts in either header. Use Punycode, for example `.xn-
 On a backup response, `new-domain` replaces the host in the primary URL.
 Glitch ignores moves from or to HTTP and from a public address to the user’s network.
 See [address restrictions](routing.md#addresses-you-name).
+
+The first request to the proposed address carries the same [`x-hwid`](devices.md) if enabled,
+without the old address’s cache validators. Repeat any `autorouting` URL you want Glitch to
+keep fetching. The previous profile stays in place until you replace or withdraw it.
 
 Glitch tries the new address on each update, even after a `304` or a restart. It switches
 without asking the user as soon as the new address supplies servers. Until then it keeps the

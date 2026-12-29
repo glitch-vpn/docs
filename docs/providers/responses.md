@@ -8,6 +8,7 @@
 | Empty `200` or `204` with [metadata](subscription.md#metadata) | Clear the list unless a move is pending | [Retry schedule](#retry-schedule) |
 | `304 Not Modified` | Keep the list and metadata, update the fetch time | Depends on whether there are servers |
 | [`402 Payment Required`](#402-payment-required) | Depends on the body | Depends on whether there are servers |
+| [Oversized `200` or `402`](#oversized-responses) | Keep the list | Wait at least a day |
 | `401`, `403`, `404` | Keep the list | With servers and no pending move, wait at least a day |
 | `410 Gone` | Keep the list | Stop scheduled updates after a previous success unless a move is pending |
 | `408`, `429`, `5xx`, other unhandled codes or a network error | Keep the list | [Retry schedule](#retry-schedule) |
@@ -28,6 +29,22 @@ that session ends. Enforce access on your servers.
 For `200` and `402`, send `Content-Length` or use chunked transfer encoding. Otherwise Glitch
 cannot tell whether the download finished. It keeps saved servers on an empty answer and
 normally requests a second copy if a nonempty list omits saved servers.
+When the download may be incomplete, Glitch adds servers only up to a total of 20,000.
+
+## Oversized responses
+
+If the primary returns a `200` or `402` with a body over 8 MiB or more than 20,000 servers,
+Glitch discards that response’s body and headers. A move from an earlier redirect can still apply.
+Glitch tries a saved [fallback](#fallback-url) or a pending move. Only a response
+with servers can replace the oversized answer.
+
+If no address supplies servers, **Add configuration** and **Update** show **Subscription is too large**.
+The saved servers and rules stay in place. Glitch skips quick retries and waits at least
+24 hours, even after a restart or with no servers. After reducing the list, ask the user
+to select **Try again** or **Update** to fetch it sooner.
+
+For `4xx` other than `402` and for `5xx`, Glitch keeps the status and headers even if the
+body exceeds 8 MiB. It ignores the body. A [routing profile](routing.md#format) has its own limits.
 
 ## Serving no servers
 
@@ -110,9 +127,12 @@ On the **Add configuration** screen, the first matching condition determines the
 
 | Condition | Message on Add |
 |---|---|
+| [Response over the limit](#oversized-responses) | **Subscription is too large** |
+| Redirect from HTTPS to HTTP | **Link leads to insecure http** |
 | No response | **No internet** if the device is offline, otherwise **Address unreachable** |
 | `408` or `5xx` | **Server unavailable (408)** or the corresponding `5xx` code |
 | `429` | **Too many requests (429)** |
+| `200` with an HTML page | **No subscription at this link** |
 | [Device-limit header](devices.md#device-limits) | **Device limit reached** |
 | Expiry reached in this response | **Subscription expired** |
 | Upload plus download equals or exceeds a positive total in this response | **Traffic used up** |
@@ -120,7 +140,7 @@ On the **Add configuration** screen, the first matching condition determines the
 | Other `4xx` with no expiry date and a past saved expiry | **Subscription expired** |
 | Other `4xx` | **Not found (404)** or a refusal with the code, such as **Rejected by the provider (403)** |
 | Unreadable server entries, including unsupported protocols | **Unsupported server format** |
-| An HTML page, or a plain message with no subscription metadata | **No subscription at this link** |
+| A plain message with no subscription metadata | **No subscription at this link** |
 | None of the above | **No servers** |
 
 When traffic runs out, a future `subscription-refill-date` gives the user the reset date.
@@ -133,9 +153,9 @@ On a phone or computer, Add and Home offer the same provider links when there ar
 | Device limit | **Account** | **Support** |
 | Empty or unreadable list | **Support** | **Account** |
 
-A refusal or **No subscription at this link** offers **Paste link**. For network failures or
-missing links, Add offers **Try again** and Home offers **Update**. Returning from the provider’s
-page triggers another request.
+A refusal, **Link leads to insecure http** or **No subscription at this link** offers **Paste link**.
+For network failures or missing links, Add offers **Try again** and Home offers **Update**.
+Returning from the provider’s page triggers another request.
 Choosing **Later** in Add leaves the subscription saved for automatic retries.
 
 On Android TV, Glitch shows `support-url` as text for a refusal and for the reasons in the
@@ -174,9 +194,16 @@ a requested path outside a link, as in `Cannot GET /sub/abc123token`. This inclu
 requested during redirects. Glitch also skips subscription metadata and anything it recognizes
 as a server list or configuration, even in base64. Leave out credentials and internal error details.
 
+With saved servers, Glitch also shows up to 300 UTF-16 code units beside the list for
+`401`, `403`, `404` or `410`. It omits the message if it treats the failure as temporary,
+for example during a pending move. Put the reason first. Some layouts show only
+a preview. On Windows, hover over it to read the full message. On TV, open **Details**.
+
 For a `4xx` refusal except `402`, `408` and `429`, the notification centre shows the code and,
 when known, the reason (**Device limit reached**, **Subscription expired** or **Traffic used up**).
-It includes up to 200 UTF-16 code units of filtered body text.
+The notice uses up to 300 UTF-16 code units of filtered body text. Beside saved servers,
+Glitch prefers `announce` from the current response. After a restart or a background update,
+it can show the matching notice’s text there even if the user dismissed the notice.
 Each refusal updates the same notice without reopening it. After a successful update, the next
 refusal creates a new notice.
 
@@ -190,8 +217,12 @@ Glitch tries the saved address once after a failed request, including timeouts, 
 unrecognized empty responses and `401`, `403`, `404` or `410`. It sends the same `x-hwid` if enabled,
 without cache validators. An accepted `200`, `204`, `304` or `402` skips the fallback.
 
-An accepted backup response takes precedence. If the backup also fails, its result applies
-with these exceptions.
+A backup that supplies servers takes precedence. If the primary response is
+[too large](#oversized-responses) or redirects from HTTPS to HTTP, a backup without servers
+cannot replace that result. An oversized backup or one that redirects from HTTPS to HTTP
+leaves the primary result in effect. Otherwise an accepted backup takes precedence.
+
+If the backup also fails, its result applies with these exceptions.
 
 - If the backup is unreachable, the primary’s response stands. For a primary `410`, Glitch
   retries both addresses on the usual schedule.

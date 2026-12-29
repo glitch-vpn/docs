@@ -8,6 +8,8 @@ x-hwid: e76b4f291d803a5c67f2b9190dc43ea8
 
 Glitch generates a random ID of 32 lowercase hex digits and stores it with the app’s data.
 It uses the same ID for all subscriptions, redirects and [fallback requests](responses.md#fallback-url).
+The [proposed address](subscription.md#moving-a-subscription) also receives it on the first request,
+even on another host and before the move takes effect.
 Requests for separate routing profiles and geo files omit the header.
 
 **Share HWID with providers** is on by default. Turning it off stops Glitch sending the header
@@ -60,3 +62,5 @@ Count distinct values within each subscription. One device can use several slots
 changes the HWID, clears app data or reinstalls with fresh data. The request gives you no way to
 pair a new value with the old one. Handle requests without `x-hwid` separately.
 Enforce any limit on simultaneous connections on your servers.
+Allow for [automatic pings](subscription.md#automatic-pings) from one device to many servers
+before the user connects.
