@@ -21,20 +21,29 @@ If Glitch shows an error, [look up the message](#messages).
 
     If the page loaded without the VPN, reconnect and [update your subscription](subscriptions.md). If it didn’t, check your Wi-Fi or mobile data and disconnect any other VPN.
 
+??? question "My call or download stopped when I connected on Windows"
+    With **Kill switch** off, Glitch can interrupt [connections that were already open](kill-switch.md#open). Wait for **Connected**, then restart the program. This also closes any old connection that could still bypass the VPN.
+
 ??? question "Only one site or app has trouble connecting"
     If the site works without the VPN, [add an exception for that site](bypass.md). You can also [exclude an entire app](bypass-app.md).
 
 ??? question "Pages stop loading halfway even though ping is low"
     [Run a manual ping test](change-server.md#ping). If you see **n/a** instead of a number when the test finishes, choose a different server.
 
-    With the default ping address, Glitch can also detect a connection that drops partway through a download. This extra check doesn’t run for WireGuard or AmneziaWG.
+    With the default ping address, Glitch can also detect a connection that drops partway through a download. This extra check doesn’t run for WireGuard or AmneziaWG. If pages still stop loading even with a good ping, [try another server](change-server.md).
 
 ??? question "I can’t connect to any server"
     Check [your data allowance and subscription expiry date](subscriptions.md#traffic). If you’ve already renewed, [update the subscription in Glitch](subscriptions.md).
 
-??? question "Saved servers could not be loaded"
-    Unlock your device and select **Try again**. On Windows, make sure you’re signed in to the same Windows account and using the same copy of Glitch you used to add the servers.
+## Saved servers could not be loaded { #saved }
 
+If you see **System keychain not responding**, unlock your device and select **Try again**. On Home, select **Try again** below **The local database could not be opened.** On Windows, make sure you’re signed in to the same Windows account and using the same copy of Glitch you used to add the servers.
+
+If you see **Saved data unavailable on this device** and a **Try again** button, sign back in to Windows and click it. If your Windows password was reset, changing it back may restore access.
+
+Before you select **Start over**, make sure you have a copy of your links or configs. **Start over** asks for confirmation. Choose **Cancel** to keep your data. **Delete data** deletes all Glitch data on this device, including subscriptions, servers, rules and settings.
+
+??? question "What if Glitch can’t save changes?"
     If Glitch can’t save changes, check how much storage is left on your device. If you use the portable version on Windows, make sure you can save files in the folder that contains Glitch. Don’t clear the app’s data — it may contain your only copy of the server list.
 
 ## Messages on the home screen { #messages }
@@ -43,9 +52,10 @@ If Glitch shows an error, [look up the message](#messages).
 |---|---|
 | **No internet** | Connect to Wi-Fi or turn on mobile data. If the VPN is off, start it again. |
 | **Waiting for network** | Glitch will try to reconnect when the network is back. Wait for **Connected**. Pressing the button would turn the VPN off. |
-| **Reconnecting** | If the connection doesn’t come back, [switch servers](change-server.md). |
+| **Reconnecting** | If Android started the VPN while Glitch was closed, open Glitch so [Auto can check more servers](change-server.md#auto). If the connection doesn’t come back, [switch servers](change-server.md). |
+| **VPN is off, connecting** | On Windows with **Kill switch** off, apps can connect directly. Wait for **Connected** before using them. [How to block traffic outside the VPN](kill-switch.md) |
 | **VPN stopped by the system** | Connect again. If the VPN stops when you switch to another app, [check your startup and battery settings](keep-connected.md). |
-| **VPN failed to start** | If you see **RETRY**, press it. If the VPN still won’t start, [choose a different server](change-server.md). |
+| **VPN failed to start** | If you see **RETRY**, press it. On Android, this can happen if the system can’t check which [selected apps](only-selected.md) are installed, including apps your provider picked. If the VPN still won’t start, [choose a different server](change-server.md). |
 | **VPN permission denied** | Start the VPN again. When Android asks if Glitch can set up a VPN connection, approve the request. |
 | **Another VPN is active** | Disconnect the other VPN, then connect in Glitch. |
 | **Always-on VPN: another app** | Tap **VPN settings**. Open the settings for the other VPN app and turn off **Always-on VPN**. |

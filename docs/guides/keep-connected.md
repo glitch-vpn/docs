@@ -69,8 +69,14 @@ hide:
 
     <!-- /film -->
 
+??? question "Android started the VPN, but sites won’t load with Auto. What should I do?"
+    Open Glitch. With **Always-on VPN** and the app closed, **Auto** can’t [look for a working server outside its current list](change-server.md#auto) until you open the app.
+
 ??? question "Why did Glitch disconnect when I started another VPN?"
     Android allows only one VPN at a time. Disconnect in the other app, then reconnect in Glitch.
+
+??? question "What happens when I switch from Ethernet to Wi-Fi on Windows?"
+    Glitch reconnects to the VPN servers on the other network. If you see “**VPN is off, connecting**”, [wait for the VPN to come back](not-working.md#messages) before you resume browsing.
 
 ??? question "How do I close Glitch completely on Windows?"
     If **Minimize to tray on close** is on in **Settings** › **General**, the VPN keeps running when you close the window. To disconnect and exit, right-click the Glitch icon near the clock and choose *Quit Glitch*. The [kill switch](kill-switch.md) can still block internet access after you quit.

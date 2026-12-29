@@ -58,10 +58,13 @@ To install Glitch for the first time, open [Glitch releases](https://github.com/
 
     <!-- /film -->
 
+    ??? question "What if Windows can’t reach GitHub?"
+        Connect to the VPN. If the automatic check failed outside the VPN, Glitch tries once more through it. You can also click **Check now** under **About**.
+
     ??? question "Can I run Glitch without installing it?"
         Yes. Download the file ending in `-portable.zip` and extract the whole archive to a folder you can save files to. Leave the `portable` file next to `glitch.exe` and run `glitch.exe`. You’ll need administrator rights to connect to the VPN, even if the service is installed.
 
-        The portable copy stores its data without encryption. Anyone who can open its `userdata` folder can read your server keys. Keep that folder private. The installed copy encrypts its database.
+        The portable copy stores its data without encryption. Anyone who can open its `userdata` folder can read your server keys. Keep that folder private. Glitch overwrites deleted rows in the portable database. The installed copy encrypts its database.
 
     ??? question "How do I update the portable copy without losing my servers?"
         Disconnect the VPN. Look for the Glitch icon next to the clock. If it’s hidden, click the arrow there. Right-click the icon and choose *Quit Glitch*.
@@ -92,6 +95,9 @@ To install Glitch for the first time, open [Glitch releases](https://github.com/
         On the TV open Settings › Device Preferences › Security & restrictions › Unknown sources. Enable Glitch. The names vary by TV.
 
     <!-- /film -->
+
+??? question "What if Glitch can’t open my saved data?"
+    [Check which recovery options you have](not-working.md#saved) before choosing **Start over**. Confirming with **Delete data** removes your subscriptions, servers, rules and settings from this device.
 
 ??? question "Will updating Glitch interrupt my VPN connection?"
     Yes. The VPN disconnects during installation. If you need to stay connected, select **Later** when Glitch offers the update.

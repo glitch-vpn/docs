@@ -89,6 +89,9 @@ hide:
 
     Once the button says **DISCONNECT**, open the website you want to visit.
 
+    ??? question "What happens to a call or download already in progress?"
+        With **Kill switch** off, the call or download may stop while the app reconnects. [Some connections can continue outside the VPN](kill-switch.md#open).
+
     ??? question "How do I get back to Glitch after closing the window?"
         By default, Glitch stays in the system tray. Click the Glitch icon next to the clock. If it’s hidden, click the up arrow to see the other icons.
 
@@ -143,6 +146,9 @@ hide:
 
 ## Trouble connecting?
 
+??? question "Why is Glitch checking servers when I press Connect?"
+    [Auto](change-server.md#auto) can check which servers respond before connecting. Wait for the connection or choose a single server to skip this check.
+
 ??? question "Why won’t Glitch accept my link?"
     - **Only one link is allowed** — copy just the subscription link from the message.
     - **No link or config found** — check that you copied the entire link.
@@ -155,6 +161,7 @@ hide:
     |---|---|
     | **No internet** | Check that you’re online, then select **Try again**. |
     | **Address unreachable** | Check the address against your provider’s link and select **Try again**. |
+    | **Subscription is too large** | Ask your provider for a [smaller list](subscriptions.md#size), then select **Try again**. |
     | Server unavailable (503) or Too many requests (429) | Select **Try again**. If the error persists, select **Later**. Glitch will request the list again automatically. |
     | Not found (404), Rejected by the provider (403) or **No subscription at this link** | Get a fresh link from your provider. Copy it, select **Paste link**, check the address and select **Add**. |
     | **Device limit reached** | Select **Account** to [remove an old device](subscriptions.md#hwid). If you see **Support** instead, ask your provider to remove it for you. |

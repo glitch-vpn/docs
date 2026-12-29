@@ -69,6 +69,17 @@ If the VPN disconnects, the kill switch blocks internet access. You can get back
 
     <!-- /film -->
 
+## What happens to open connections on Windows with Kill switch off? { #open }
+
+When the VPN starts, Glitch tries to close outgoing TCP connections over IPv4 that would use the tunnel. Programs can then reconnect through the VPN. Even a download you’ve set to bypass the VPN may stop once. Local network connections stay open.
+
+For UDP and for TCP over IPv6, Glitch blocks existing internet connections for 40 seconds. A program can then continue outside the VPN if it keeps the same UDP socket or its IPv6 connection was idle for all 40 seconds. Restart the program after you see **Connected** to make it open a fresh connection.
+
+If the VPN goes down, **VPN is off, connecting** means programs can go online directly while Glitch restores the VPN. The message appears on Home and in the system tray. If the window is hidden, Glitch also shows a notification.
+
+??? question "Can Auto check servers while Kill switch blocks internet access on Windows?"
+    Yes. The VPN service checks only servers whose settings it recognizes as safe. It uses your device’s DNS to look up their names.
+
 ## Download a subscription on Windows { #download }
 
 With **Kill switch** on and the VPN disconnected, click **Update**. If [**Download updates**](downloads.md) is set to **Direct**, Glitch first tries the subscription’s own servers. If none returns the list, Glitch asks **Update "Example VPN" bypassing Kill switch?**

@@ -92,6 +92,18 @@ On a tablet with a wide screen, tap your provider’s tile at the top of the hom
 ??? question "Can I limit Auto to one provider?"
     Yes. Select **Auto** inside that provider’s server list. If you select **Auto** in the list of providers, Glitch can switch between providers. By default, Glitch picks a server with a low ping and switches if it stops responding.
 
+### Why does Auto take a few seconds to connect? { #auto }
+
+**Auto** uses up to 50 servers on [one engine](compatibility.md). If some eligible servers are left out, Glitch pings the list first. It skips this check if at least ten servers answered in the last six hours, or every eligible server if there are fewer than ten.
+
+Glitch waits up to six seconds for replies. If none arrive, it keeps the saved pings and still tries to connect. If you disconnect while the servers aren’t responding, Glitch checks again whenever it has to leave servers out, even with recent pings. This continues until a server answers. Pick a single server to skip the check.
+
+??? question "Why does Auto say Reconnecting?"
+    If the device is online but the connection hasn’t responded for ten seconds, Glitch checks other servers from your list that it isn’t using. It waits up to 30 seconds for a reply. It can switch to those that answer if the connection is still down and your routing groups and geo rules can stay in effect. If the problem continues, Glitch waits five minutes before checking again.
+
+??? question "Why does the first page take longer to open?"
+    After connecting or switching networks, **Auto** can wait for a server to answer before sending the first request. With the default settings, this can take up to three seconds on Mihomo or one second on Xray.
+
 ## Run a manual ping test { #ping }
 
 - On a phone, touch and hold the server. On Windows, right-click it. Choose **Check ping**.
@@ -101,6 +113,9 @@ On a tablet with a wide screen, tap your provider’s tile at the top of the hom
 Ping tells you how long a server took to respond, in milliseconds. Lower numbers mean faster responses. With the default ping address, a manual test can also detect connections that drop partway through a download. This extra check doesn’t run for WireGuard or AmneziaWG.
 
 **n/a** means there’s no result yet or the check failed. If it’s still there after the check, choose another server.
+
+??? question "Why do I see a ping even when pages won’t finish loading?"
+    The checks **Auto** runs before connecting and while reconnecting skip the extra download test. Run a manual test or try another server.
 
 ??? question "My internet works, but every ping test fails. Can I test a different address?"
     Yes. Open **Settings** and turn on **Advanced settings**. On Windows, the switch is under **General**. Go to **Connection** › **Ping address** › **Custom**. Enter the HTTPS address of a page you can reach, select **Save** and run the test again.
